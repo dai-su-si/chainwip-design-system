@@ -3,6 +3,7 @@
 // 各画面は種類を指定するだけにし、画面ごとにpxを書かない
 import { Grid, theme } from "antd";
 import type { Breakpoint } from "antd";
+import type { GlobalToken } from "antd/es/theme/interface";
 import { useMemo } from "react";
 import { useDesignValues } from "../theme/designValues";
 
@@ -11,6 +12,14 @@ import { useDesignValues } from "../theme/designValues";
  */
 export const ACTIONS_COLUMN_PRIORITY: { responsive: Breakpoint[] } = { responsive: ["md"] };
 export const MANAGED_ROW_ACTIONS_KEY = "__chainwip_row_actions";
+
+/**
+ * 行の操作のボタン（「︙」「＞」）を上下へ出す量。表のセルは上寄せのため、ボタンが文字1行より高い分を上下へ出し、
+ * ボタンの中心を1行目の文字の中心にそろえ、行の高さを文字1行のままにする（HeadedCard の見出しの右の操作と同じ）
+ */
+export function rowButtonOverhang(token: GlobalToken): number {
+  return (token.fontSize * token.lineHeight - token.controlHeight) / 2;
+}
 
 /**
  * 列の種類ごとの、antdの列に足す設定。

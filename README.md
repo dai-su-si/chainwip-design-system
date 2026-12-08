@@ -107,7 +107,7 @@ const menus: MenuItem[] = [
 
 ## サンプルと開発
 
-標準の一覧画面は [一覧管理画面の公開 API](MANAGED_LIST.md) を参照してください。v0.18.0 から更新する場合は [移行ガイド](MIGRATION.md)、各版の変更内容は [リリースノート](CHANGELOG.md) を参照してください。
+表の本文のセルは、すべての表で上寄せです（`ThemeProvider` が antd の `ConfigProvider` の `table.styles.body.cell` で指定します）。標準の一覧画面は [一覧管理画面の公開 API](MANAGED_LIST.md) を参照してください。v0.18.0 から更新する場合は [移行ガイド](MIGRATION.md)、各版の変更内容は [リリースノート](CHANGELOG.md) を参照してください。
 
 ```sh
 npm ci

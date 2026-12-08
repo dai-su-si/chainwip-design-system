@@ -1,5 +1,6 @@
 import { Button, theme } from "antd";
 import { ChevronRight } from "lucide-react";
+import { rowButtonOverhang } from "./columnKinds";
 
 const openColumns = new WeakSet<object>();
 
@@ -10,6 +11,7 @@ function RowOpenButton({ label, onClick }: { label: string; onClick: () => void 
       type="text"
       aria-label={label}
       icon={<ChevronRight size={token.fontSize} />}
+      style={{ marginBlock: rowButtonOverhang(token), verticalAlign: "top" }}
       onClick={(event) => {
         event.stopPropagation();
         onClick();

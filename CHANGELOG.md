@@ -1,5 +1,10 @@
 # リリースノート
 
+## v0.25.0
+
+- 表の本文のセルを上寄せにしました（v0.24.0 までは中央寄せ）。`ThemeProvider` が antd の `ConfigProvider` の `table.styles.body.cell` に `verticalAlign: "top"` を渡し、chainwip の表と利用側の antd の `Table` のすべてに効きます。見出しの行は変わりません。
+- 行の操作のボタン（`ManagedListPage` の「︙」、`rowOpenColumn` の「＞」）は、文字1行より高い分を上下へ出し、ボタンの中心を1行目の文字の中心にそろえました。このため、操作の列がある表の1行の高さは、ボタンの高さ（`controlHeight`）でなく文字1行で決まり、低くなります。読み込み中の仮の行も同じ高さにしました。
+
 ## v0.24.0
 
 - `PillTag`・`PillTagList` の見た目を、入力欄（`TagCloudField`・`WordListField`）で選んだタグと同じにしました。antd の `Tag` の `variant="filled"`（薄い背景・枠線なし・角は `borderRadiusSM`）にし、背景（色なしのとき `colorFillSecondary`）と文字の大きさ（`fontSize`）を入力欄の選んだ項目と同じトークンにそろえました。違いは×の有無だけです。色を付けた札（例: 「進行中」）は filled の色のままです。

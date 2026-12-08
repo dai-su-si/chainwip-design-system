@@ -9,6 +9,7 @@ import { useDesignValues } from "../theme/designValues";
 import { AddButton } from "./AddButton";
 import { ACTIONS_COLUMN_PRIORITY, MANAGED_ROW_ACTIONS_KEY, useColumnKinds } from "./columnKinds";
 import { DataTable } from "./DataTable";
+import { rowButtonOverhang } from "./columnKinds";
 import { FilterToolbar } from "./FilterToolbar";
 import "./ManagedListPage.css";
 
@@ -222,6 +223,7 @@ function RowActionButton({ items, rowLabel }: { items: ActionMenu; rowLabel: str
         aria-expanded={open}
         aria-haspopup="menu"
         icon={<MoreVertical size={token.fontSize} />}
+        style={{ marginBlock: rowButtonOverhang(token), verticalAlign: "top" }}
       />
     </Dropdown>
   );

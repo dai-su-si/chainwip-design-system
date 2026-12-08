@@ -15,6 +15,8 @@ import type { LayoutTokens } from "./layoutTokens";
 import { requiredMark } from "../fields/RequiredMark";
 import "./global.css";
 
+const tableConfig: ConfigProviderProps["table"] = { styles: { body: { cell: { verticalAlign: "top" } } } };
+
 export type ThemeProviderProps = {
   darkMode: boolean;
   /** ブランドの主色。省略時は Ant Design の既定色を使う */
@@ -62,12 +64,14 @@ export function ThemeProvider({
   return (
     <DesignValuesContext.Provider value={values}>
       {/* autoInsertSpace: 2文字の漢字のボタン（出勤・保存など）に空白が入らないようにする。
-          requiredMark: 必須の印を項目名の後ろに出す */}
+          requiredMark: 必須の印を項目名の後ろに出す
+          table: 表の本文のセルは上寄せにする。行の高さが違っても1行目がそろい、行の始まりを目で追えるため */}
       <ConfigProvider
         {...configProviderProps}
         locale={locale}
         button={{ autoInsertSpace: false }}
         form={{ requiredMark }}
+        table={tableConfig}
       >
         <PanelSaveButtonTypeContext.Provider value={panelSaveButtonType}>
           <App>{children}</App>

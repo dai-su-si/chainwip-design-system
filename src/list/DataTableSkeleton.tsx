@@ -1,10 +1,10 @@
-import { Grid, Skeleton, Table, theme } from "antd";
+import { Skeleton, Table, theme } from "antd";
 import type { TableProps } from "antd";
-import type { ColumnGroupType, ColumnsType, ColumnType } from "antd/es/table";
+import type { ColumnGroupType, ColumnType } from "antd/es/table";
 import type { GlobalToken } from "antd/es/theme/interface";
 import type { ComponentPropsWithoutRef, CSSProperties } from "react";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
-import { MANAGED_ROW_ACTIONS_KEY } from "./columnKinds";
+import { MANAGED_ROW_ACTIONS_KEY, rowButtonOverhang } from "./columnKinds";
 
 /** 文字1行の高さ（表のセルの行の高さ） */
 function lineHeightPx(token: GlobalToken): number {
@@ -19,11 +19,10 @@ function cellPaddingBlock(size: TableProps["size"], token: GlobalToken): number 
 }
 
 /**
- * 本物の行の高さ。操作の列があれば「︙」のButton（controlHeight）、なければ文字1行で決まる
+ * 本物の行の高さ。文字1行で決まる（操作の列の「︙」のButtonは、文字1行より高い分を上下へ出す。rowButtonOverhang）
  */
-function rowHeight(size: TableProps["size"], token: GlobalToken, hasActions: boolean): number {
-  const content = hasActions ? Math.max(token.controlHeight, lineHeightPx(token)) : lineHeightPx(token);
-  return content + cellPaddingBlock(size, token) * 2 + token.lineWidth;
+function rowHeight(size: TableProps["size"], token: GlobalToken): number {
+  return lineHeightPx(token) + cellPaddingBlock(size, token) * 2 + token.lineWidth;
 }
 
 function numericScrollY(scroll: TableProps<object>["scroll"]): number | undefined {
@@ -70,17 +69,6 @@ function isColumnGroup<RecordType extends object>(
   return "children" in col && Array.isArray(col.children) && col.children.length > 0;
 }
 
-function hasVisibleActionColumn<RecordType extends object>(
-  columns: ColumnsType<RecordType> | undefined,
-  screens: ReturnType<typeof Grid.useBreakpoint>,
-): boolean {
-  return (columns ?? []).some((column) => {
-    if (column.hidden) return false;
-    if (column.responsive && !column.responsive.some((breakpoint) => screens[breakpoint])) return false;
-    return isColumnGroup(column) ? hasVisibleActionColumn(column.children, screens) : isActionColumn(column);
-  });
-}
-
 function cellJustify(align: ColumnType<object>["align"]): CSSProperties["justifyContent"] {
   if (align === "right") return "flex-end";
   if (align === "center") return "center";
@@ -101,7 +89,7 @@ function mapSkeletonColumn<RecordType extends object>(
   const c = col;
   // 並べ替えの印は、読み終えた後と同じに出す（押しても何も起きない。比べる関数は灰色の行に使わない）
   const sortable = Boolean(c.sorter);
-  // セルの中身の高さを、本物の行と同じにする（文字1行。操作の列は「︙」のButtonの高さ）
+  // セルの中身の高さを、本物の行と同じにする（文字1行。操作の列は「︙」のButtonの高さを上下へ出す）
   const lineH = lineHeightPx(token);
   return {
     ...c,
@@ -117,6 +105,7 @@ function mapSkeletonColumn<RecordType extends object>(
               alignItems: "center",
               width: "100%",
               height: token.controlHeight,
+              marginBlock: rowButtonOverhang(token),
               justifyContent: cellJustify(c.align),
               lineHeight: 1,
             }}
@@ -192,9 +181,8 @@ export function DataTableSkeleton<RecordType extends object = object>({
   rowCount,
 }: DataTableSkeletonProps<RecordType>) {
   const { token } = theme.useToken();
-  const screens = Grid.useBreakpoint();
   const frameRef = useRef<HTMLDivElement>(null);
-  const rowH = rowHeight(size, token, hasVisibleActionColumn(columns, screens));
+  const rowH = rowHeight(size, token);
   const [measuredRows, setMeasuredRows] = useState(() => initialRowCount(scroll, rowH));
 
   useLayoutEffect(() => {
