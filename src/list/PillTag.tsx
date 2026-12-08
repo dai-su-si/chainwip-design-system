@@ -1,11 +1,11 @@
 import { Flex, Tag, theme } from "antd";
 import type { TagProps } from "antd";
 import type { ReactNode } from "react";
-import { useDesignValues } from "../theme/designValues";
 
 /**
- * 一覧の中の区分・状態の札。雛形のデモのUsersの「Roles」列の Tag と同じ見た目（枠線・角丸・背景なし）。
- * 色は区別に要るときだけ付ける（例: 「進行中」の状態だけに色を付ける）。角の丸みは共通設定に従う。
+ * 一覧の中の区分・状態の札。入力欄（TagCloudField・WordListField）で選んだタグと同じ見た目（antd の Tag の filled。薄い背景・枠線なし）で、×だけがない。
+ * antd の Tag と Select の選んだ項目で違う、色なしの背景（colorFillSecondary）と文字の大きさ（fontSize）だけを、Select と同じトークンにそろえる。
+ * 色は区別に要るときだけ付ける（例: 「進行中」の状態だけに色を付ける）。色を付けた札は filled の色のまま。
  * wrap を付けると、長い文字を列の幅で折り返す（既定は1行のまま）。
  */
 export function PillTag({
@@ -17,16 +17,15 @@ export function PillTag({
   wrap?: boolean;
   children: ReactNode;
 }) {
-  const { pillRadius } = useDesignValues().list;
+  const { token } = theme.useToken();
   return (
     <Tag
-      variant="outlined"
+      variant="filled"
       color={color}
       styles={{
         root: {
-          borderRadius: pillRadius,
-          background: "transparent",
-          boxShadow: "none",
+          fontSize: token.fontSize,
+          ...(color === undefined ? { background: token.colorFillSecondary } : {}),
           ...(wrap ? { whiteSpace: "normal", maxWidth: "100%" } : {}),
         },
       }}

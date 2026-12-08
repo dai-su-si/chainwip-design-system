@@ -1,5 +1,10 @@
 # リリースノート
 
+## v0.24.0
+
+- `PillTag`・`PillTagList` の見た目を、入力欄（`TagCloudField`・`WordListField`）で選んだタグと同じにしました。antd の `Tag` の `variant="filled"`（薄い背景・枠線なし・角は `borderRadiusSM`）にし、背景（色なしのとき `colorFillSecondary`）と文字の大きさ（`fontSize`）を入力欄の選んだ項目と同じトークンにそろえました。違いは×の有無だけです。色を付けた札（例: 「進行中」）は filled の色のままです。
+- 設計値 `list.pillRadius` を削除しました。札の角は antd の Tag の既定（`borderRadiusSM`）に従います。`pillRadius` を渡していた利用側は、その指定を消してください。
+
 ## v0.23.0
 
 - `PanelPage` に `panels` を追加しました。列が多い表やタグの並びのように、幅が要る情報量の大きいパネルを持つ画面で `panels="wide"` を指定すると、本文列がコンテンツ幅を使います。省略した場合（`panels="standard"`）の表示は v0.22.0 と同じです。[パネル構成型](README.md#パネル構成型)

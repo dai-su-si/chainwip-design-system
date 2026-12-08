@@ -71,8 +71,6 @@ export type DesignValues = {
     filterPopoverMaxWidth: number;
     /** 「ほかの絞り込み」の吹き出しを、画面の幅からこの分（px）だけ狭くする */
     filterPopoverViewportGutter: number;
-    /** 区分・状態の札（PillTag）の角の丸み（px） */
-    pillRadius: number;
     /** 空の表の案内 */
     empty: {
       /** 案内の幅の上限（px） */

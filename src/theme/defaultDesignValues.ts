@@ -90,7 +90,6 @@ export const defaultDesignValues: DesignValues = {
     moreFiltersReserve: 40,
     filterPopoverMaxWidth: 360,
     filterPopoverViewportGutter: 32,
-    pillRadius: 9999,
     empty: { maxWidth: 360, iconBoxSize: 44, iconSize: 22, iconStrokeWidth: 1.75 },
   },
   panelLayout: { preferredMinWidth: 640 },
