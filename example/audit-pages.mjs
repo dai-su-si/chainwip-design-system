@@ -125,14 +125,15 @@ async function auditManagedList(page, main) {
   assert.match(await actions.getByRole("button", { name: "追加", exact: true }).getAttribute("class"), /ant-btn-primary/);
   await page.reload();
   await list.getByRole("cell", { name: "B1", exact: true }).waitFor();
-  // 取得失敗のときは、絞り込みの行と表を出さず、ページ全体を誤りの画面にする（v0.40.0から）
+  // 取得失敗のときは、メニューとヘッダーごとページ全体を誤りの画面にする（v0.41.0から）
   await page.goto(new URL("/managed-books?state=error", base).href);
-  const failed = main.getByText("図書一覧を読み込めませんでした", { exact: true });
+  const failed = page.getByText("情報を取得できませんでした", { exact: true });
   await failed.waitFor();
   assert.equal(await list.count(), 0, "取得失敗時は絞り込みの行と表を出さない");
-  await main.getByRole("button", { name: "再読み込み", exact: true }).waitFor();
-  await main.getByRole("button", { name: "ホーム", exact: true }).waitFor();
-  await openMenu(page, "標準一覧");
+  assert.equal(await page.getByRole("menu").count(), 0, "取得失敗時はメニューを出さない");
+  assert.equal(await page.getByRole("button").count(), 1, "誤りの画面の操作は「ホーム」だけ");
+  await page.getByRole("button", { name: "ホーム", exact: true }).waitFor();
+  await page.goto(new URL("/managed-books", base).href);
   await list.getByRole("cell", { name: "B1", exact: true }).waitFor();
   await page.goBack();
   await failed.waitFor();

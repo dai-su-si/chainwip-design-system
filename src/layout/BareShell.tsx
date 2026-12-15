@@ -1,5 +1,7 @@
 import { Flex, Layout, theme } from "antd";
+import { createContext, useContext } from "react";
 import type { ReactNode } from "react";
+import { PageErrorFrame } from "../feedback/pageError";
 
 export type BareShellProps = {
   children: ReactNode;
@@ -7,26 +9,38 @@ export type BareShellProps = {
   center?: boolean;
 };
 
+const InCenteredBareShellContext = createContext(false);
+
+/** 画面の高さの中央に置く BareShell の中か。中なら、結果の画面は外枠を重ねずに中身だけを出す */
+export function useInCenteredBareShell(): boolean {
+  return useContext(InCenteredBareShellContext);
+}
+
 /**
  * 外枠のない画面型の枠。サイドメニューとヘッダーを出さず、背景と外側の余白だけを持つ。
  * 利用者の登録の前の画面（初回登録など）や、AppShell を出せないときの結果の画面に使う。
+ * center でないときは、中の誤りの画面（ErrorView）が、中身ごと画面の高さの中央の画面に置き換える。
  */
 export function BareShell({ children, center }: BareShellProps) {
   const { token } = theme.useToken();
   if (center)
     return (
-      <Flex
-        data-screen-type="bare"
-        align="center"
-        justify="center"
-        style={{ height: "100dvh", padding: token.paddingXL, overflow: "hidden", boxSizing: "border-box", background: token.colorBgLayout }}
-      >
-        {children}
-      </Flex>
+      <InCenteredBareShellContext.Provider value>
+        <Flex
+          data-screen-type="bare"
+          align="center"
+          justify="center"
+          style={{ height: "100dvh", padding: token.paddingXL, overflow: "hidden", boxSizing: "border-box", background: token.colorBgLayout }}
+        >
+          {children}
+        </Flex>
+      </InCenteredBareShellContext.Provider>
     );
   return (
-    <Layout data-screen-type="bare" style={{ minHeight: "100vh" }}>
-      <Layout.Content style={{ padding: token.paddingLG }}>{children}</Layout.Content>
-    </Layout>
+    <PageErrorFrame>
+      <Layout data-screen-type="bare" style={{ minHeight: "100vh" }}>
+        <Layout.Content style={{ padding: token.paddingLG }}>{children}</Layout.Content>
+      </Layout>
+    </PageErrorFrame>
   );
 }

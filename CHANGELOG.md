@@ -1,5 +1,14 @@
 # リリースノート
 
+## v0.41.0
+
+- 誤りの系の画面（読み込めなかった・見つからない・続けられない）を、1つの部品 `ErrorView` にしました。口は題 `title` と補足 `description` の2つだけです。外枠・中央寄せ・文字の大きさと色・余白・操作「ホーム」は部品が持ちます。
+  - アイコンを出さず、メニューとヘッダーのない外枠（`BareShell` の `center`）の中央に、題・補足・操作「ホーム」（青。`/` へページごと移る）だけを出します。文字の大きさ・色・余白は antd の `Result` の既定（題 `fontSizeHeading3`・`colorTextHeading`、補足 `fontSize`・`colorTextDescription`、題と補足の間 `marginXS`、操作の上 `paddingLG`）です。
+  - `AppShell` や `BareShell`（`center` でないもの）の中で出すと、中身を描いたまま隠し、外枠ごと置き換えます。URL は変えません。`ErrorView` が消えれば元の画面に戻ります。外枠の外ではその場に外枠ごと出し、`BareShell` の `center` の中では中身だけを出します。
+- 破壊的変更: `ResultView` と型 `ResultAction`・`ResultViewProps` をなくしました。誤りの系（`warning`・`error`・`not-found`）は `ErrorView`（`title`・`description` だけ。操作は渡せません）に、`loading` は `LoadingView` にします。見た目の値 `resultView` は `loadingView.padding` にし、見つからない画面のアイコンの値（`iconFontSizeTimes`・`iconStrokeWidth`）はなくしました。
+- `LoadError`（と `ManagedListPage` の `status: "error"`）は、`ErrorView` に、題「情報を取得できませんでした」と補足「時間をおいて、開き直してください。」を渡すだけの包みにしました。どの画面でも文は同じで、`what` と理由は画面に出さず `console.error` に出します。「再読み込み」の操作と、v0.40.0 で足した `homeHref` はなくしました。口 `error`・`what` は前と同じです。
+- 大原則の画面型の表の「結果の画面」の行と、7を、この形（誤りの系は1つの部品、題と補足だけ、操作は「ホーム」1つ、アイコンなし、メニューなし、原因は出さない）に直しました。
+
 ## v0.40.0
 
 - データを読めなかったときは、ページ全体を結果の画面（誤り）にし、パネルの中に誤りを出さない形にしました。別のURLへ移らず、開こうとした画面のURLのまま中身だけを置き換えます。

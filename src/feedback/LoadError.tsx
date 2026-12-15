@@ -1,10 +1,11 @@
-// 読み込めなかったときの表示。空の表や0で「ない」と見せず、ページ全体を結果の画面（誤り）にし、何を読めなかったかと理由を出す。
-// パネルの中に誤りを出さない（DESIGN_PRINCIPLES.md の4「結果の画面」と7）。何を読んだか（what）は使う側が渡す。
-import { ResultView } from "./ResultView";
+// 読み込めなかったときの表示。空の表や0で「ない」と見せず、メニューのないページ全体の誤りの画面（ErrorView）にする。
+// 文はどの画面でも同じにし、何を読めなかったか（what）と理由は画面に出さず console.error に出す（DESIGN_PRINCIPLES.md の4「結果の画面」と7）。
+import { useEffect } from "react";
+import { ErrorView } from "./ErrorView";
 
-/** 読み込みの誤りの文「{what}を読み込めませんでした（理由）。再読み込みしてください。」 */
+/** 読み込みの誤りの文「{what}を読み込めませんでした（理由）。再読み込みしてください。」（知らせに出すとき） */
 export function loadErrorText(error: unknown, what: string): string {
-  const reason = errorReason(error);
+  const reason = error instanceof Error ? error.message.replace(/。$/, "") : "";
   return `${what}を読み込めませんでした${reason ? `（${reason}）` : ""}。再読み込みしてください。`;
 }
 
@@ -13,32 +14,19 @@ export function loadingText(what: string): string {
   return `${what}を読み込み中です。読み込み終えてから、もう一度押してください。`;
 }
 
-function errorReason(error: unknown): string {
-  return error instanceof Error ? error.message.replace(/。$/, "") : "";
-}
-
 export type LoadErrorProps = {
   /** null なら何も出さない（呼ぶ側が `a.error ?? b.error` を渡せるようにするため） */
   error: unknown;
-  /** 読もうとしたものの名前（例: 「図書」） */
+  /** 読もうとしたものの名前（例: 「図書」）。画面には出さず、console.error に出す */
   what: string;
-  /** 「ホーム」で移る先。ルーターに依らず、ページごと移る。既定は "/" */
-  homeHref?: string;
 };
 
-/** 読み込みの誤り。ページ全体の結果の画面（誤り）に、題・理由・「再読み込み」「ホーム」を出す */
-export function LoadError({ error, what, homeHref = "/" }: LoadErrorProps) {
-  if (error == null) return null;
-  const reason = errorReason(error);
-  return (
-    <ResultView
-      status="error"
-      title={`${what}を読み込めませんでした`}
-      subTitle={`${reason ? `${reason}。` : ""}時間をおいて再読み込みしてください。`}
-      actions={[
-        { key: "reload", label: "再読み込み", primary: true, onClick: () => window.location.reload() },
-        { key: "home", label: "ホーム", onClick: () => window.location.assign(homeHref) },
-      ]}
-    />
-  );
+/** 読み込みの誤り。誤りの画面（ErrorView）に固定の題と補足を渡すだけの包み */
+export function LoadError({ error, what }: LoadErrorProps) {
+  const failed = error != null;
+  useEffect(() => {
+    if (failed) console.error(`${what}を読み込めませんでした`, error);
+  }, [failed, error, what]);
+  if (!failed) return null;
+  return <ErrorView title="情報を取得できませんでした" description="時間をおいて、開き直してください。" />;
 }

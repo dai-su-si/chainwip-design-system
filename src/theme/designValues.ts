@@ -138,14 +138,10 @@ export type DesignValues = {
     /** 列の幅の上限（px） */
     width: number;
   };
-  /** 結果の画面（ResultView） */
-  resultView: {
-    /** 見つからない画面の主のアイコンの大きさ（文字の大きさの倍数） */
-    iconFontSizeTimes: number;
-    /** 同じアイコンの線の太さ */
-    iconStrokeWidth: number;
+  /** 読み込み中の画面（LoadingView） */
+  loadingView: {
     /** 読み込み中の印の周りの余白（px） */
-    loadingPadding: number;
+    padding: number;
   };
   /** 必須の欄の印（requiredMark。項目名の後ろに危険の色で出す） */
   requiredMark: {
