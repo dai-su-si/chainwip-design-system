@@ -7,7 +7,7 @@ TanStack Start と Cloudflare Workers を対象に、Ant Design で業務画面�
 React 19、Ant Design 6、TypeScript を使うコンポーネントライブラリです。GitHub のタグを指定してインストールします。依存バージョンは [package.json](package.json) の `peerDependencies` を参照してください。
 
 ```sh
-npm install git+https://github.com/dai-su-si/chainwip-design-system.git#v0.43.2
+npm install git+https://github.com/dai-su-si/chainwip-design-system.git#v0.44.0
 ```
 
 ```tsx
@@ -61,6 +61,7 @@ export function App() {
 - 権限で出し分ける項目には、出すのに必要な権限を `permissions` に指定します。全員に出す項目は `null` にします。
 - 利用者が持つ権限は、利用側が判定して `Sidebar.grantedPermissions` に渡します。`permissions` のどれかを持つ項目だけを表示し、表示する項目が1つもない群は見出しごと表示しません。
 - `grantedPermissions` を省略した場合、`permissions` による絞り込みは行いません。`hidden: true` の項目は、権限にかかわらず表示しません。
+- 992px以上では、サイドメニューを画面の高さで上に貼りつけます。ページを送ってもメニューは画面に残ります。メニューの項目が画面に収まらないときは、メニューの部分だけがページと別にスクロールします。上のロゴと名前、下の利用者の欄は動きません。項目を押して別の画面へ移っても、メニューのスクロールの位置は保たれます。992px未満のDrawerは、この形の外です。
 
 ```tsx
 const menus: MenuItem[] = [

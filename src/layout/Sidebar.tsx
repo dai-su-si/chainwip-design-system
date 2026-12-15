@@ -349,6 +349,8 @@ export function Sidebar({
         style={{
           borderRight: "none",
           flex: 1,
+          // 中身が収まらないときは、メニューの部分だけをスクロールさせる（上のロゴと名前、下の利用者の欄は動かさない）
+          minHeight: 0,
           minWidth: 0,
           maxWidth: "100%",
           width: "100%",
@@ -410,8 +412,11 @@ export function Sidebar({
       style={{
         borderRight: `${token.lineWidth}px ${token.lineType} ${token.colorBorderSecondary}`,
         background: token.colorBgLayout,
-        alignSelf: "stretch",
-        minHeight: "100vh",
+        // 画面の高さで上に貼りつけ、ページを送ってもメニューを画面に残す。スクロールはメニューの部分だけが持つ
+        position: "sticky",
+        top: 0,
+        alignSelf: "flex-start",
+        height: "100vh",
         overflow: "visible",
       }}
     >
