@@ -57,7 +57,7 @@ export function ManagedBooksPage({ scenarioParam, onRetry }: { scenarioParam: st
     empty: { status: "ready", rows: [], total: 0 },
     loading: { status: "loading" },
     refreshing: { status: "refreshing", ...result },
-    error: { status: "error", previous: result, onRetry },
+    error: { status: "error", previous: result, onRetry, error: new Error("通信が切れました"), what: "図書一覧" },
     wide: { status: "ready", ...result },
   };
   const searchFields: ManagedListFilter[] = [

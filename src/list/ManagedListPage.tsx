@@ -6,6 +6,7 @@ import type { LucideIcon } from "lucide-react";
 import { cloneElement, isValidElement, useRef, useState } from "react";
 import type { HTMLAttributes, KeyboardEvent, MouseEvent, ReactNode } from "react";
 import { useDesignValues } from "../theme/designValues";
+import { loadErrorText } from "../feedback/LoadError";
 import { AddButton } from "./AddButton";
 import { ACTIONS_COLUMN_PRIORITY, MANAGED_ROW_ACTIONS_KEY, useColumnKinds } from "./columnKinds";
 import { DataTable } from "./DataTable";
@@ -41,7 +42,15 @@ type Result<Row> = {
 export type ManagedListData<Row> =
   | { status: "loading" }
   | (Result<Row> & { status: "ready" | "refreshing" })
-  | { status: "error"; previous?: Result<Row>; onRetry?: () => void };
+  | {
+      status: "error";
+      previous?: Result<Row>;
+      onRetry?: () => void;
+      /** 読み込めなかった理由。`what` と合わせて、`loadErrorText` の文（何を読めなかったかと理由）で出す */
+      error?: unknown;
+      /** 読もうとしたものの名前（例: 「図書一覧」）。省くと「一覧を読み込めませんでした」と出す */
+      what?: string;
+    };
 
 export type ManagedListSort = { key: string; direction: "asc" | "desc" };
 
@@ -352,7 +361,7 @@ export function ManagedListPage<Row extends object>({
         <Alert
           type="error"
           showIcon
-          title="一覧を読み込めませんでした"
+          title={data.what ? loadErrorText(data.error, data.what) : "一覧を読み込めませんでした"}
         />
       )}
       <div role="status" className="chainwip-managed-list__status">
