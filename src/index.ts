@@ -39,6 +39,8 @@ export { DataTableSkeleton } from "./list/DataTableSkeleton";
 export type { DataTableSkeletonProps } from "./list/DataTableSkeleton";
 export { ACTIONS_COLUMN_PRIORITY, useColumnKinds, useMinTableWidth } from "./list/columnKinds";
 export { rowOpenColumn } from "./list/rowOpenColumn";
+export { LinkList } from "./list/LinkList";
+export type { LinkListItem, LinkListProps } from "./list/LinkList";
 export { PillTag, PillTagList } from "./list/PillTag";
 export type { PillTagItem } from "./list/PillTag";
 export { AddButton } from "./list/AddButton";

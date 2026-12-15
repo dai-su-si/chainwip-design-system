@@ -1,16 +1,14 @@
 import { useState } from "react";
 import {
   ActionPanel,
-  DataTable,
   HeadedCard,
+  LinkList,
   PanelNote,
   ImageChoiceCards,
   PanelGroup,
   PanelPage,
   ProgressModal,
   atLeastMin,
-  rowOpenColumn,
-  useColumnKinds,
   useConfirmDanger,
   useGuideDialog,
   useNotice,
@@ -54,20 +52,12 @@ function BookListPanel({ title, books, empty, onOpenBooks }: {
   empty: string;
   onOpenBooks: () => void;
 }) {
-  const kind = useColumnKinds();
   return (
     <HeadedCard title={title}>
-      <DataTable<Book>
-        rowKey="id"
-        size="small"
-        pagination={false}
-        columns={[
-          { ...kind.long, title: "書名", key: "title", dataIndex: "title" },
-          rowOpenColumn<Book>(onOpenBooks, (book) => `図書一覧を開く（${book.title}）`),
-        ]}
-        dataSource={books}
-        locale={{ emptyText: empty }}
-        onRow={() => ({ onClick: onOpenBooks })}
+      <LinkList
+        items={books.map((book) => ({ key: book.id, text: book.title, onClick: onOpenBooks }))}
+        empty={empty}
+        openLabel="図書一覧"
       />
     </HeadedCard>
   );
