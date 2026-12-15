@@ -374,7 +374,9 @@ export function ManagedListPage<Row extends object>({
           dataSource={result?.rows}
           loading={loading}
           aria-busy={refreshing}
-          locale={emptyText === undefined ? undefined : { emptyText }}
+          // 読めなかったときは、空の文（データがありません）を出さず、列の見出しだけの表にする。読めなかったのに0件に見えるため
+          locale={data.status === "error" ? { emptyText: "" } : emptyText === undefined ? undefined : { emptyText }}
+          rootClassName={data.status === "error" ? "chainwip-managed-list__error-table" : undefined}
           pagination={result && (result.total > pagination.pageSize || pagination.page > 1) ? {
             total: result.total,
             current: pagination.page,
