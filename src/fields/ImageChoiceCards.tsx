@@ -1,5 +1,5 @@
 // 画像付きのカードを並べ、1つを選ぶ入力。Form.Item の子として value・onChange で使う。
-import { Card, Flex, Image, Typography, theme } from "antd";
+import { Button, Card, Flex, Image, Typography, theme } from "antd";
 import { Check, Plus, ZoomIn } from "lucide-react";
 import type { CSSProperties, KeyboardEvent, ReactNode } from "react";
 import { useId, useRef, useState } from "react";
@@ -17,10 +17,9 @@ export type ImageChoice<V extends string = string> = {
   image?: string;
 };
 
-export type ImageChoiceCardsProps<V extends string = string> = {
+type ImageChoiceCardsBaseProps<V extends string> = {
   options: readonly ImageChoice<V>[];
   value?: V;
-  onChange?: (value: V) => void;
   /** Form.Item が渡す id（欄の名前と結び付ける） */
   id?: string;
   /** 操作に必要な補足。選択肢の下に表示する */
@@ -29,14 +28,19 @@ export type ImageChoiceCardsProps<V extends string = string> = {
   descriptionRows?: number;
 };
 
-export function ImageChoiceCards<V extends string = string>({
-  options,
-  value,
-  onChange,
-  id,
-  hint,
-  descriptionRows: givenRows,
-}: ImageChoiceCardsProps<V>) {
+/**
+ * clearLabel を渡すと、選んだカードを外して未選択へ戻すボタンを、カードの下に白で出す（値は undefined になる）。
+ * ボタンは選んでいないときも出し、押しても何も変えない。省略すると、一度選んだ後は未選択に戻せない
+ */
+export type ImageChoiceCardsProps<V extends string = string> = ImageChoiceCardsBaseProps<V> &
+  (
+    | { clearLabel?: undefined; onChange?: (value: V) => void }
+    | { clearLabel: string; onChange?: (value: V | undefined) => void }
+  );
+
+export function ImageChoiceCards<V extends string = string>(props: ImageChoiceCardsProps<V>) {
+  const { options, value, id, hint, clearLabel, descriptionRows: givenRows } = props;
+  const onChange = props.onChange as ((value: V | undefined) => void) | undefined;
   const { token } = theme.useToken();
   const { imageChoiceCards: values, panel } = useDesignValues();
   const hintId = useId();
@@ -220,10 +224,15 @@ export function ImageChoiceCards<V extends string = string>({
       })}
     </div>
   );
-  return hint ? (
-    <Flex vertical gap={panel.relatedContent}>
-      {choices}
-      <Text id={hintId} type="secondary">{hint}</Text>
+  if (!hint && clearLabel === undefined) return choices;
+  // 未選択へ戻すボタンと補足は、カードの下に、操作とその補足の間隔（relatedContent）で並べる
+  return (
+    <Flex vertical gap={panel.relatedContent} align="start">
+      <div style={{ alignSelf: "stretch" }}>{choices}</div>
+      {clearLabel !== undefined ? (
+        <Button onClick={() => value != null && onChange?.(undefined)}>{clearLabel}</Button>
+      ) : null}
+      {hint ? <Text id={hintId} type="secondary">{hint}</Text> : null}
     </Flex>
-  ) : choices;
+  );
 }

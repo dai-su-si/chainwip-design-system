@@ -1,5 +1,10 @@
 # リリースノート
 
+## v0.26.0
+
+- `ImageChoiceField`・`ImageChoiceCards` に `clearLabel` を追加しました。渡すと、カードの下に白のボタンを出し、押すと選んだカードを外して値を `undefined`（未選択）へ戻します。ボタンは選んでいないときも同じ場所に出し、そのときは押しても何も変えません。省略した場合の表示と操作は v0.25.0 と同じです（一度選んだ後は未選択に戻せません）。[入力欄](README.md#入力欄)
+- `ImageChoiceCards` に `clearLabel` を渡すときの `onChange` は、`undefined` も受け取ります。
+
 ## v0.25.0
 
 - 表の本文のセルを上寄せにしました（v0.24.0 までは中央寄せ）。`ThemeProvider` が antd の `ConfigProvider` の `table.styles.body.cell` に `verticalAlign: "top"` を渡し、chainwip の表と利用側の antd の `Table` のすべてに効きます。見出しの行は変わりません。

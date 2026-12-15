@@ -80,17 +80,24 @@ export type ImageChoiceFieldProps<Values = Store, V extends string = string> = F
   options: readonly ImageChoice<V>[];
   /** 説明の最大の行数。既定は values.imageChoiceCards.descriptionRows */
   descriptionRows?: number;
+  /** 渡すと、選んだカードを外して未選択（undefined）へ戻すボタンをカードの下に出す。省略すると、一度選んだ後は未選択に戻せない */
+  clearLabel?: string;
 };
 
 /** 画像の選択の欄。画像付きのカードから1つを選ぶ */
 export function ImageChoiceField<Values = Store, V extends string = string>({
   options,
   descriptionRows,
+  clearLabel,
   ...base
 }: ImageChoiceFieldProps<Values, V>) {
   return (
     <Form.Item<Values> {...itemProps(base)}>
-      <ImageChoiceCards<V> options={options} descriptionRows={descriptionRows} />
+      {clearLabel === undefined ? (
+        <ImageChoiceCards<V> options={options} descriptionRows={descriptionRows} />
+      ) : (
+        <ImageChoiceCards<V> options={options} descriptionRows={descriptionRows} clearLabel={clearLabel} />
+      )}
     </Form.Item>
   );
 }

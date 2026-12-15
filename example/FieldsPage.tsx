@@ -211,7 +211,7 @@ export function FieldsPage() {
             assist={{ label: "分野推定", onClick: guessGenres }}
           />
           <WordListField<LoanValues> name="keywords" label="キーワード" extra="語を打って Enter で足します。" />
-          <ImageChoiceField<LoanValues, Slip> name="slip" label="貸出票の形" options={SLIPS} />
+          <ImageChoiceField<LoanValues, Slip> name="slip" label="貸出票の形" options={SLIPS} clearLabel="選択解除" />
           <CheckField<LoanValues> name="hidden" text="ほかの人に見せない" extra="付けると、作った人だけに見えます。" />
         </HeadedCard>
       </Form>
