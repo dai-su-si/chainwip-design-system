@@ -66,6 +66,10 @@ body {
   margin-bottom: 1em;
 }
 
+[data-panel-note] > :first-child {
+  margin-top: 0;
+}
+
 [data-panel-note] > :last-child {
   margin-bottom: 0;
 }
