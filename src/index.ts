@@ -48,7 +48,7 @@ export type { AddButtonProps } from "./list/AddButton";
 
 // パネル構成型の画面枠とパネル
 export { PanelPage } from "./edit/PanelPage";
-export type { PageSave, PanelPageContent, PanelPageProps } from "./edit/PanelPage";
+export type { PageAction, PageSave, PanelPageContent, PanelPageProps } from "./edit/PanelPage";
 export { PanelGroup } from "./edit/PanelGroup";
 export type { PanelGroupProps } from "./edit/PanelGroup";
 export { HeadedCard } from "./edit/HeadedCard";

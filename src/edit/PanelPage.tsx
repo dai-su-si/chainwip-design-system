@@ -15,15 +15,29 @@ export type PageSave = {
   onCancel?: () => void;
 };
 
+/** 画面全体に効く操作（例: 録音の開始・終了）。パネルの列の右上に、左から並べる */
+export type PageAction = {
+  /** 画面内で一意なキー */
+  key: string;
+  label: string;
+  onClick: () => void;
+  /** 画面の主の操作は青。ほかは白 */
+  primary?: boolean;
+  /** この操作だけを処理中とし、繰り返しの実行を止める */
+  loading?: boolean;
+};
+
 export type PanelPageProps = {
   children: ReactNode;
   panels?: PanelPageContent;
+  /** 画面全体に効く操作。どのパネルにも属さない操作だけに渡し、パネルの操作は `HeadedCard.actions` に渡す */
+  actions?: readonly PageAction[];
   /** 画面のすべてのパネルの値をまとめて保存する画面だけに渡す。パネルごとに保存する画面は `HeadedCard.extra` の `PanelSaveButton` を使う */
   save?: PageSave;
 };
 
-/** パネル構成型の画面枠。操作は各パネルが持ち、画面全体の保存だけを最後のパネルの下に置く。 */
-export function PanelPage({ children, panels = "standard", save }: PanelPageProps) {
+/** パネル構成型の画面枠。操作は各パネルが持ち、画面全体に効く操作だけを列の右上に、画面全体の保存だけを最後のパネルの下に置く。 */
+export function PanelPage({ children, panels = "standard", actions, save }: PanelPageProps) {
   const { token } = theme.useToken();
   const { panel: { pageGutter, betweenPanels }, panelLayout: { preferredMinWidth } } = useDesignValues();
   // Col の幅には左右の gutter が含まれるため、本文に確保する幅に加える。幅が要るパネルを持つ画面はコンテンツ幅を使う。
@@ -32,6 +46,21 @@ export function PanelPage({ children, panels = "standard", save }: PanelPageProp
     <Row data-screen-type="panels" data-panels={panels} gutter={[pageGutter, pageGutter]}>
       <Col style={{ flex: "0 0 auto", width: columnWidth }}>
         <Flex data-panel-column="" vertical gap={betweenPanels}>
+          {actions?.length ? (
+            <Flex data-page-actions="" justify="end" gap={token.marginSM}>
+              {actions.map((action) => (
+                <Button
+                  key={action.key}
+                  type={action.primary ? "primary" : "default"}
+                  loading={action.loading}
+                  aria-busy={action.loading || undefined}
+                  onClick={action.loading ? undefined : action.onClick}
+                >
+                  {action.label}
+                </Button>
+              ))}
+            </Flex>
+          ) : null}
           {children}
           {save ? (
             // 押したときだけ保存する。送信のボタンにすると、欄で Enter を押したときに途中のまま保存されるため

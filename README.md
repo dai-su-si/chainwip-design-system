@@ -99,6 +99,7 @@ const menus: MenuItem[] = [
 - 1行に1つの文を出し、行か右端の「＞」を押すと開く子リスト（お知らせなど）は `LinkList` で出します。行がないときは `empty` の文だけを薄い色で出します。列を並べる子リストは `DataTable` と `rowOpenColumn` を組み合わせます。
 - 条件があるときだけ出す知らせ（別の操作の続きで画面が開いた理由など）は `HeadedCard.notice` に渡します。本文の先頭に警告の帯で出し、値がないときは出しません。常に出す案内には使いません。
 - パネルのフォームを保存する `PanelSaveButton` は `HeadedCard.extra` に置きます。
+- どのパネルにも属さず画面全体に効く操作（録音の開始・終了など）は、`PanelPage.actions` に `key`・`label`・`onClick` を渡します。パネルの列の右上に左から並び、`primary` の操作は青、ほかは白で出します。
 - 画面のすべてのパネルの値をまとめて保存する画面（追加・編集の画面など）は、`PanelPage.save` に `onSave`・`onCancel`・`saving` を渡します。最後のパネルの下に、青の「保存」と白の「キャンセル」を左から並べます。既定は `primary` です。すべてのパネルの保存を通常の強調度で表示するアプリでは、ルートの `ThemeProvider` に `panelSaveButtonType="default"` を指定します。
 
 ## 入力欄
