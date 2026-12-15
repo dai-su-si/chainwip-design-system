@@ -1,6 +1,6 @@
 // テーマの入口。antdの ConfigProvider（明暗のテーマのtoken）と App（message・modal を使うため）を置き、
 // html の data-theme を明暗に合わせる（使う側のCSSの html[data-theme="dark"] のため）。
-// 共通の表示設定を使い、ブランドの主色は primaryColor で指定できる。
+// 共通の表示設定を使い、ブランドの主色は primaryColor、サイドメニューの背景色は sidebarBackground で指定できる。
 // 明暗の値の保存（どちらを選んだか）は使う側が持ち、darkMode で渡す。切り替えのボタンは Header にある。
 // 書体のファイルの読み込み（既定の書体なら @fontsource-variable/noto-sans-jp）は使う側が行う。読み込まなければ後ろの書体になる。
 import { App, ConfigProvider } from "antd";
@@ -15,12 +15,20 @@ import type { LayoutTokens } from "./layoutTokens";
 import { requiredMark } from "../fields/RequiredMark";
 import "./global.css";
 
+/** サイドメニューの背景色（CSSの色の文字）。明暗ごとに渡し、渡さなかった方はページ本体の地の色（colorBgLayout）と同じ */
+export type SidebarBackground = {
+  light?: string;
+  dark?: string;
+};
+
 const tableConfig: ConfigProviderProps["table"] = { styles: { body: { cell: { verticalAlign: "top" } } } };
 
 export type ThemeProviderProps = {
   darkMode: boolean;
   /** ブランドの主色。省略時は Ant Design の既定色を使う */
   primaryColor?: string;
+  /** サイドメニュー（Sidebar の Sider と992px未満の Drawer）の背景色。明暗ごとに指定し、省略した方はページ本体の地の色と同じ */
+  sidebarBackground?: SidebarBackground;
   /** アプリ共通の列幅と余白。未指定の項目は共通の既定値を使う。 */
   layoutTokens?: LayoutTokens;
   /** パネル内の保存ボタンの共通表示。省略時は primary。 */
@@ -35,6 +43,7 @@ export type ThemeProviderProps = {
 export function ThemeProvider({
   darkMode,
   primaryColor,
+  sidebarBackground,
   layoutTokens,
   panelSaveButtonType,
   locale,
@@ -44,8 +53,15 @@ export function ThemeProvider({
   const values = useMemo(() => resolveLayoutTokens(layoutTokens), [layoutTokens]);
   const { theme, form, scrollbar } = values;
   const configProviderProps = useMemo(
-    () => buildThemeConfig(darkMode ? theme.dark : theme.light, form, darkMode, primaryColor),
-    [theme, form, darkMode, primaryColor],
+    () =>
+      buildThemeConfig(
+        darkMode ? theme.dark : theme.light,
+        form,
+        darkMode,
+        primaryColor,
+        darkMode ? sidebarBackground?.dark : sidebarBackground?.light,
+      ),
+    [theme, form, darkMode, primaryColor, sidebarBackground?.light, sidebarBackground?.dark],
   );
 
   useEffect(() => {

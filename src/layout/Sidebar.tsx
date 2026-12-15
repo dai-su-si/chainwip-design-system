@@ -1,8 +1,8 @@
 // サイドメニュー（雛形antd-adminのSider。992px未満ではDrawer）。上にロゴと名前、中にメニュー、下に利用者の欄。
 // メニューの項目（menus）、利用者が持つ権限（grantedPermissions）、今のパス（pathname）、
 // 移る処理（onNavigate）、開閉の状態、アイコンの名前とlucideのアイコンの対応（iconFor）、利用者の欄（account）は使う側が渡す。
-import { Menu, Layout, theme, Flex, Grid, Drawer, Button } from "antd";
-import { useEffect, useMemo, useState } from "react";
+import { Menu, Layout, theme, Flex, Grid, Drawer, Button, ConfigProvider } from "antd";
+import { useContext, useEffect, useMemo, useState } from "react";
 import { CircleDashed, PanelLeft } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { MenuProps } from "antd";
@@ -166,6 +166,9 @@ export function Sidebar({
   account,
 }: SidebarProps) {
   const { token } = theme.useToken();
+  // 背景色は antdの Layout の lightSiderBg（ThemeProvider が決める）。Sider は antd がこの色で塗り、Drawer の本体はここで同じ色にする。
+  // ThemeProvider の外では antdの lightSiderBg の既定（colorBgContainer）
+  const siderBg = useContext(ConfigProvider.ConfigContext).theme?.components?.Layout?.lightSiderBg ?? token.colorBgContainer;
   const { frame } = useDesignValues();
   const screens = Grid.useBreakpoint();
   const isMobile = !screens.lg;
@@ -381,7 +384,7 @@ export function Sidebar({
         styles={{
           body: {
             padding: 0,
-            background: token.colorBgLayout,
+            background: siderBg,
             overflow: "hidden",
             maxWidth: "100%",
             boxSizing: "border-box",
@@ -412,7 +415,6 @@ export function Sidebar({
       }}
       style={{
         borderRight: `${token.lineWidth}px ${token.lineType} ${token.colorBorderSecondary}`,
-        background: token.colorBgLayout,
         // 画面の高さで上に貼りつけ、ページを送ってもメニューを画面に残す。スクロールはメニューの部分だけが持つ
         position: "sticky",
         top: 0,

@@ -1,5 +1,11 @@
 # リリースノート
 
+## v0.45.0
+
+- `ThemeProvider` に、サイドメニューの背景色を明暗ごとに受け取る口 `sidebarBackground`（`{ light?: string; dark?: string }`。型は `SidebarBackground`）を足しました。省略した方は、前と同じくページ本体の地の色（`colorBgLayout`）です。前は、サイドメニューとページ本体が同じ `colorBgLayout` で塗られ、サイドメニューだけの色を変えられませんでした。
+- サイドメニューの背景を、antd の `Layout` の部品トークン `lightSiderBg`（Sider は `theme="light"`）で塗る形にしました。`ThemeProvider` がこのトークンを決め、Sider は antd がこの色で塗り、992px未満の Drawer の本体も同じ色にします。Sider と Drawer の本体の `background: token.colorBgLayout` の指定は消しました。
+- 移行: 利用側の作業はありません。`sidebarBackground` を渡さなければ、見た目は v0.44.1 と同じです。
+
 ## v0.44.1
 
 - サイドメニュー（`Sidebar`）の群の見出しを太字にしました。太さは、上のロゴの横の名前とパネルの見出しと同じ `token.fontWeightStrong` です。前は普通の太さで、項目と見分けにくい状態でした。文字の色・大きさ・余白、畳んだときの点、992px未満の Drawer は変わりません。

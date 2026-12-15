@@ -14,12 +14,21 @@ function buildTableTokens(cfg: ThemeConfig) {
   };
 }
 
-/** 共通の設定、フォームの余白、ブランドの主色から Ant Design のテーマを作る */
+/**
+ * サイドメニューの背景色（antdの Layout の lightSiderBg。Sider は theme="light"）。
+ * 利用側が渡さなければ、ページ本体の地の色（colorBgLayout）と同じにする
+ */
+function buildLayoutTokens(cfg: ThemeConfig, sidebarBackground: string | undefined) {
+  return { lightSiderBg: sidebarBackground ?? theme.getDesignToken(cfg).colorBgLayout };
+}
+
+/** 共通の設定、フォームの余白、ブランドの主色、サイドメニューの背景色から Ant Design のテーマを作る */
 export function buildThemeConfig(
   values: ThemeValues,
   form: DesignValues["form"],
   darkMode: boolean,
   primaryColor?: string,
+  sidebarBackground?: string,
 ): ConfigProviderProps {
   const algorithm = darkMode ? theme.darkAlgorithm : theme.defaultAlgorithm;
   const token = primaryColor === undefined ? values.token : { ...values.token, colorPrimary: primaryColor };
@@ -37,6 +46,10 @@ export function buildThemeConfig(
         Table: {
           ...buildTableTokens({ algorithm, token }),
           ...values.components.Table,
+        },
+        Layout: {
+          ...values.components.Layout,
+          ...buildLayoutTokens({ algorithm, token }, sidebarBackground),
         },
       },
     },

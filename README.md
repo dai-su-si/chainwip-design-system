@@ -7,7 +7,7 @@ TanStack Start と Cloudflare Workers を対象に、Ant Design で業務画面�
 React 19、Ant Design 6、TypeScript を使うコンポーネントライブラリです。GitHub のタグを指定してインストールします。依存バージョンは [package.json](package.json) の `peerDependencies` を参照してください。
 
 ```sh
-npm install git+https://github.com/dai-su-si/chainwip-design-system.git#v0.44.1
+npm install git+https://github.com/dai-su-si/chainwip-design-system.git#v0.45.0
 ```
 
 ```tsx
@@ -23,6 +23,18 @@ export function App() {
 ```
 
 ブランドの設定には `ThemeProvider` の `primaryColor` と `Sidebar` の `brandName`・`logoSrc` を使います。データの取得、ルーティング、認証、業務ルールは利用側のアプリで実装します。
+
+## サイドメニューの背景色の設定
+
+`ThemeProvider` の `sidebarBackground` では、サイドメニュー（`Sidebar` の Sider と、992px未満の Drawer）の背景色を明暗ごとに設定できます。値はCSSの色の文字です。省略した方（明・暗）は、ページ本体の地の色（antd の `colorBgLayout`。明は `#ffffff`）と同じです。
+
+```tsx
+<ThemeProvider darkMode={false} sidebarBackground={{ light: "#fafafa" }}>
+  <App />
+</ThemeProvider>
+```
+
+色は antd の `Layout` の部品トークン `lightSiderBg` で渡し、Sider は antd がこの色で塗ります。ページ本体・上の帯・パネルの背景色、サイドメニューの右の線、メニューの項目の選んだとき・指したときの色（半透明の黒・白）は変わりません。
 
 ## 列幅と余白の設定
 
