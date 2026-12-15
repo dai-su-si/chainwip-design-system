@@ -59,6 +59,8 @@ export type DesignValues = {
   list: {
     /** 短い値の列の幅（文字の大きさの何倍か） */
     shortColumnEm: number;
+    /** パネルの群（PanelGroup）に並べたパネルの表の、短い値の列の幅（文字の大きさの何倍か）。長い値の名前を省かないため狭くする */
+    narrowShortColumnEm: number;
     /** 長い値の列の幅の下限（文字の大きさの何倍か） */
     longColumnMinEm: number;
     /** 操作の列の幅（px） */
