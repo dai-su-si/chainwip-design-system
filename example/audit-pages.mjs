@@ -267,7 +267,8 @@ async function auditRouting(page) {
   await assertRoute(page, "/fields", "入力の例", "基本情報");
   // 見つからない画面は、URL のまま、メニューとヘッダーのない誤りの画面（ErrorView）にする
   await page.goto(new URL("/books/missing", base).href);
-  await page.getByText("ページが見つかりませんでした", { exact: true }).waitFor();
+  // 隠したメニューとヘッダーのパンくずにも同じ題があるため、見えている題を待つ
+  await page.getByText("ページが見つかりませんでした", { exact: true }).filter({ visible: true }).waitFor();
   assert.equal(page.url(), new URL("/books/missing", base).href);
   assert.equal(await page.getByRole("menu").count(), 0, "見つからない画面はメニューを出さない");
   assert.equal(await page.getByRole("button").count(), 1, "見つからない画面の操作は「ホーム」だけ");
@@ -366,10 +367,12 @@ const pages = [
         assert.ok(Math.abs(within - 8) <= 1 && (before === null || Math.abs(before - 16) <= 1), "操作の補足はそのボタンに所属する");
       }
       const choices = panelWithTitle(main, "貸出票の形").getByRole("radiogroup");
-      assert.ok(await choices.evaluate((group) => (
-        group.nextElementSibling?.id === group.getAttribute("aria-describedby")
-        && Math.abs(group.nextElementSibling.getBoundingClientRect().top - group.getBoundingClientRect().bottom - 8) <= 1
-      )), "貸出票の補足は選択部品の直後に置く");
+      // カードの並びは幅いっぱいに広げる囲み（v0.26.0 から）の中にあり、補足はその囲みの直後に置く
+      assert.ok(await choices.evaluate((group) => {
+        const hint = group.parentElement?.nextElementSibling;
+        return hint?.id === group.getAttribute("aria-describedby")
+          && Math.abs(hint.getBoundingClientRect().top - group.getBoundingClientRect().bottom - 8) <= 1;
+      }), "貸出票の補足は選択部品の直後に置く");
       const actionPanel = panelWithTitle(main, "操作");
       const exportButton = actionPanel.getByRole("button", { name: "書き出し", exact: true });
       const helpButton = actionPanel.getByRole("button", { name: "使い方", exact: true });
@@ -409,12 +412,14 @@ const pages = [
         assert.notEqual(firstBox.height, secondBox.height);
       }
       await group.screenshot({ path: fileURLToPath(new URL(`panel-group-${page.viewportSize().width}.png`, output)) });
-      for (const panel of [recent, loans, reservations]) {
+      // 押せる行のリスト（LinkList。v0.31.0 から）は見出しのない表で、行がないときは表を出さずに文だけを出す
+      for (const panel of [recent, loans]) {
         const table = panel.getByRole("table");
-        await table.getByRole("columnheader", { name: "書名", exact: true }).waitFor();
-        assert.equal(await table.getByRole("columnheader", { name: "操作", exact: true }).count(), 0);
+        await table.getByRole("row").first().waitFor();
+        assert.equal(await table.getByRole("columnheader").count(), 0, "押せる行のリストは列の見出しを出さない");
       }
-      await reservations.getByRole("table").getByText("予約した図書はありません。", { exact: true }).waitFor();
+      await reservations.getByText("予約した図書はありません。", { exact: true }).waitFor();
+      assert.equal(await reservations.getByRole("table").count(), 0, "行がないときは表を出さない");
       await recent.getByRole("cell", { name: "はじめての園芸", exact: true }).click();
       await main.locator('[data-screen-type="list"]').waitFor();
       await openMenu(page, "この例について");
@@ -427,7 +432,8 @@ const pages = [
       await clearHistory.click();
       await clearDialog.getByRole("button", { name: "消去", exact: true }).click();
       await recent.getByText("最近見た図書はありません。", { exact: true }).waitFor();
-      const openLoan = loans.getByRole("button", { name: "図書一覧を開く（星の見つけ方）", exact: true });
+      // 右端の「＞」の名前は開く先の名前（LinkList の openLabel）
+      const openLoan = loans.getByRole("row").filter({ hasText: "星の見つけ方" }).getByRole("button", { name: "図書一覧", exact: true });
       await openLoan.focus();
       await page.keyboard.press("Enter");
       await main.locator('[data-screen-type="list"]').waitFor();
