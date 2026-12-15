@@ -13,8 +13,8 @@ export type ResultAction = {
 };
 
 export type ResultViewProps = {
-  /** warning: 続けられない理由。not-found: 開く画面がない。loading: 読み込み中の印だけ */
-  status: "warning" | "not-found" | "loading";
+  /** warning: 続けられない理由。error: 画面のデータを読み込めなかった。not-found: 開く画面がない。loading: 読み込み中の印だけ */
+  status: "warning" | "error" | "not-found" | "loading";
   title?: ReactNode;
   subTitle?: ReactNode;
   /** 次に取れる操作。左から並べる */
@@ -22,7 +22,7 @@ export type ResultViewProps = {
 };
 
 /**
- * 結果の画面。誤り・見つからない・読み込み中だけを出し、ほかのパネルを持たない。
+ * 結果の画面。誤り（続けられない理由・読み込みの誤り）・見つからない・読み込み中だけを出し、ほかのパネルを持たない。
  * AppShell の中でも、外枠のない画面（BareShell）の中でも使える。
  */
 export function ResultView({ status, title, subTitle, actions }: ResultViewProps) {
@@ -47,7 +47,7 @@ export function ResultView({ status, title, subTitle, actions }: ResultViewProps
     <Result
       data-result-view={status}
       // not-found は antd の組み込みの絵を出さず、文字の大きさの倍数のアイコンを出す
-      status={status === "warning" ? "warning" : undefined}
+      status={status === "warning" || status === "error" ? status : undefined}
       icon={
         status === "not-found" ? (
           <SearchX size={token.fontSize * iconFontSizeTimes} strokeWidth={iconStrokeWidth} color={token.colorTextTertiary} aria-hidden />
