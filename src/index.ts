@@ -60,6 +60,8 @@ export type { HeadedCardProps, PanelAction } from "./edit/HeadedCard";
 export { PanelNote } from "./edit/PanelNote";
 export type { PanelNoteProps } from "./edit/PanelNote";
 export { ActionPanel } from "./edit/ActionPanel";
+export { EntryPanel } from "./edit/EntryPanel";
+export type { EntryPanelProps } from "./edit/EntryPanel";
 export type { ActionPanelProps, ActionItem } from "./edit/ActionPanel";
 export { PanelSaveButton } from "./edit/PanelSaveButton";
 export { BaseFormModal } from "./edit/FormModal";
