@@ -37,7 +37,7 @@ v0.19 系では、標準の一覧とパネルを共通部品で組みます。�
 ## パネルと説明文
 
 - `EditPage` は `PanelPage` に置き換えます。`FormCard` は、内容を示す `title` を付けた `HeadedCard` に置き換えます。パネル全体の保存は、パネルごとのフォームで `HeadedCard.extra` に渡します。
-- `HeadedCard.description` がパネル全体の目的や対象を伝える場合は、本文の冒頭に移します。特定の入力欄の説明ならその欄の `extra`、操作ボタンの説明なら `ActionPanel` の対象項目の `description` に移します。
+- `HeadedCard.description` がパネル全体の目的や対象を伝える場合は、本文の冒頭の `PanelNote` に移します（v0.29.0。薄い色で出ます）。特定の入力欄の説明ならその欄の `extra`、操作ボタンの説明なら `ActionPanel` の対象項目の `description` に移します。
 - `PanelNotice` と `notice` の指定を外します。入力に必要な注意は対象欄の補足に置き、入力エラーは対象欄に表示します。
 - 見出しとパンくずは文字で示します。`HeadedCard.icon` と `Crumb.icon` の指定を取り除き、パネルの `style` による調整は整理します。
 - `ActionPanel` の項目は `action` 要素から `label` と `onClick` に移します。
@@ -45,7 +45,7 @@ v0.19 系では、標準の一覧とパネルを共通部品で組みます。�
 ```tsx
 <Form layout="vertical" onFinish={saveLoanSettings}>
   <HeadedCard title="貸し出し条件" extra={<PanelSaveButton />}>
-    <p>この館で扱う図書の貸出条件を設定します。</p>
+    <PanelNote>この館で扱う図書の貸出条件を設定します。</PanelNote>
     <TextField
       name="loanNote"
       label="貸出時の案内"

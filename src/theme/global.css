@@ -60,3 +60,12 @@ body {
 [data-headed-card-body] > :last-child {
   margin-bottom: 0;
 }
+
+/* パネルの説明と補足の文（PanelNote）は、本文の直下では段落と同じ下の余白を持ち、中の最後の段落の余白は重ねない */
+[data-headed-card-body] > [data-panel-note]:not(:last-child) {
+  margin-bottom: 1em;
+}
+
+[data-panel-note] > :last-child {
+  margin-bottom: 0;
+}

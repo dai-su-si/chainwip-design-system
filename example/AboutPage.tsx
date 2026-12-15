@@ -3,6 +3,7 @@ import {
   ActionPanel,
   DataTable,
   HeadedCard,
+  PanelNote,
   ImageChoiceCards,
   PanelGroup,
   PanelPage,
@@ -112,9 +113,9 @@ export function AboutPage({ onOpenBooks }: { onOpenBooks: () => void }) {
   return (
     <PanelPage>
       <HeadedCard title="この例について">
-        <p>
+        <PanelNote>
           chainwip-design-system の部品だけで組んだ例です。データは画面の中だけにあり、再読み込みで最初に戻ります。
-        </p>
+        </PanelNote>
       </HeadedCard>
       <ActionPanel
         title="操作"
