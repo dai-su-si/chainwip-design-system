@@ -13,8 +13,6 @@ const HOME_HREF = "/";
 /** 次の操作の種類。home は「ホーム」、logout は「ログアウト」（移る先は ThemeProvider の logoutHref） */
 export type ErrorViewNext = "home" | "logout";
 
-const NEXT_LABEL: Record<ErrorViewNext, string> = { home: "ホーム", logout: "ログアウト" };
-
 export type ErrorViewProps = {
   /** 題。「〜できませんでした」などの1文。具体的な原因（HTTP の番号など）は書かない */
   title: string;
@@ -40,8 +38,6 @@ export function ErrorView({ title, description, next = "home" }: ErrorViewProps)
   // 移る先のないログアウトは出さない（fail fast）
   if (next === "logout" && !logoutHref)
     throw new Error('ErrorView: next="logout" には、ThemeProvider の logoutHref を渡してください');
-  const href = next === "logout" ? logoutHref! : HOME_HREF;
-
   // 文字の大きさ・色・余白は antd の Result の既定（題 fontSizeHeading3・colorTextHeading、補足 fontSize・colorTextDescription、操作の上 paddingLG）
   const body = (
     <Result
@@ -49,10 +45,17 @@ export function ErrorView({ title, description, next = "home" }: ErrorViewProps)
       icon={null}
       title={title}
       subTitle={description}
+      // 名前は文字で書く（利用側が操作の名前を名前の表と照らせるように）
       extra={
-        <Button type="primary" onClick={() => window.location.assign(href)}>
-          {NEXT_LABEL[next]}
-        </Button>
+        next === "logout" ? (
+          <Button type="primary" onClick={() => window.location.assign(logoutHref!)}>
+            ログアウト
+          </Button>
+        ) : (
+          <Button type="primary" onClick={() => window.location.assign(HOME_HREF)}>
+            ホーム
+          </Button>
+        )
       }
     />
   );
