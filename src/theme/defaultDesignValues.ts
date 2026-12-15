@@ -84,8 +84,6 @@ export const defaultDesignValues: DesignValues = {
   },
   list: {
     shortColumnEm: 9,
-    // 「10年11ヶ月」がセルの余白を含めて収まる幅
-    narrowShortColumnEm: 7.5,
     longColumnMinEm: 7,
     actionsColumnWidth: 60,
     filterControlWidth: 220,

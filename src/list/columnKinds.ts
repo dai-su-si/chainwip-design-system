@@ -4,8 +4,7 @@
 import { Grid, theme } from "antd";
 import type { Breakpoint } from "antd";
 import type { GlobalToken } from "antd/es/theme/interface";
-import { useContext, useMemo } from "react";
-import { InPanelGroupContext } from "../edit/PanelGroup";
+import { useMemo } from "react";
 import { useDesignValues } from "../theme/designValues";
 
 /**
@@ -24,23 +23,20 @@ export function rowButtonOverhang(token: GlobalToken): number {
 
 /**
  * 列の種類ごとの、antdの列に足す設定。
- * - short: 日付・時刻・時間帯・数値・状態・対象月・期間など。幅は文字の大きさ×values.list.shortColumnEm。省かない。
- *   パネルの群（PanelGroup）に並べたパネルの表では、置き場で決まる狭い配分（values.list.narrowShortColumnEm）にする。画面の幅では切り替えない
+ * - short: 日付・時刻・時間帯・数値・状態・対象月・期間など。幅は文字の大きさ×values.list.shortColumnEm。省かない
  * - long: 名前・題名・内容など。幅を決めず、短い値と操作の列の残りを分け合う。
  *   1行に収まらない分は「…」で省き、全文はセルのtitle（マウスを載せると出る）で見る
  * 操作の列の幅は、共通設定の actionsColumnWidth に揃える。
  */
 export function useColumnKinds() {
   const { token } = theme.useToken();
-  const { shortColumnEm, narrowShortColumnEm } = useDesignValues().list;
-  const inPanelGroup = useContext(InPanelGroupContext);
-  const em = inPanelGroup ? narrowShortColumnEm : shortColumnEm;
+  const { shortColumnEm } = useDesignValues().list;
   return useMemo(
     () => ({
-      short: { width: token.fontSize * em },
+      short: { width: token.fontSize * shortColumnEm },
       long: { ellipsis: true },
     }),
-    [token.fontSize, em],
+    [token.fontSize, shortColumnEm],
   );
 }
 

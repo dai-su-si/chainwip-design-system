@@ -43,7 +43,6 @@ export function App() {
 | 設定 | 用途 | 既定値 |
 | --- | --- | --- |
 | `columns.shortColumnEm` | 短い値の列の幅 | 9em |
-| `list.narrowShortColumnEm`（`layoutTokens` では変えない） | パネルの群（`PanelGroup`）に並べたパネルの表の、短い値の列の幅 | 7.5em |
 | `columns.longColumnMinEm` | 表の最小幅を計算するときの、長い値の列の幅 | 7em |
 | `columns.actionsColumnWidth` | 操作列の幅 | 60px |
 | `spacing.pageGutter` | パネル構成型の段・列の間隔 | 16px |
