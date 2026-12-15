@@ -133,6 +133,20 @@ export type DesignValues = {
     /** ダイアログの幅（px） */
     width: number;
   };
+  /** 外枠のない画面型で、パネルを中央に並べる画面（BarePanelPage） */
+  barePanelPage: {
+    /** 列の幅の上限（px） */
+    width: number;
+  };
+  /** 結果の画面（ResultView） */
+  resultView: {
+    /** 見つからない画面の主のアイコンの大きさ（文字の大きさの倍数） */
+    iconFontSizeTimes: number;
+    /** 同じアイコンの線の太さ */
+    iconStrokeWidth: number;
+    /** 読み込み中の印の周りの余白（px） */
+    loadingPadding: number;
+  };
   /** 必須の欄の印（requiredMark。項目名の後ろに危険の色で出す） */
   requiredMark: {
     /** 印の文字 */

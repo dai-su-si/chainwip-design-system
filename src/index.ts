@@ -9,6 +9,8 @@ export { Theme as ThemeIcon } from "./icons/Theme";
 // 画面の枠
 export { AppShell } from "./layout/AppShell";
 export type { AppShellProps } from "./layout/AppShell";
+export { BareShell } from "./layout/BareShell";
+export type { BareShellProps } from "./layout/BareShell";
 export { Sidebar } from "./layout/Sidebar";
 export type { SidebarProps, MenuIconFor } from "./layout/Sidebar";
 export { Header } from "./layout/Header";
@@ -48,6 +50,8 @@ export type { AddButtonProps } from "./list/AddButton";
 
 // パネル構成型の画面枠とパネル
 export { PanelPage } from "./edit/PanelPage";
+export { BarePanelPage } from "./edit/BarePanelPage";
+export type { BarePanelPageProps } from "./edit/BarePanelPage";
 export type { PageAction, PageSave, PanelPageContent, PanelPageProps } from "./edit/PanelPage";
 export { PanelGroup } from "./edit/PanelGroup";
 export type { PanelGroupProps } from "./edit/PanelGroup";
@@ -100,6 +104,8 @@ export type { ImageChoiceCardsProps, ImageChoice } from "./fields/ImageChoiceCar
 // 知らせ
 export { errorText, notifyLifecycle, NOTICE_TEXT } from "./feedback/notify";
 export type { MutationLifecycle, NoticeTexts } from "./feedback/notify";
+export { ResultView } from "./feedback/ResultView";
+export type { ResultAction, ResultViewProps } from "./feedback/ResultView";
 export { LoadError, loadErrorText, loadingText } from "./feedback/LoadError";
 export type { LoadErrorProps } from "./feedback/LoadError";
 export { ProgressModal, atLeastMin, PROGRESS_MIN_MS } from "./feedback/ProgressModal";

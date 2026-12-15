@@ -116,6 +116,9 @@ export const defaultDesignValues: DesignValues = {
   },
   // antdの Modal の既定と同じ幅（modal.info の既定416pxでは狭いため）
   guideDialog: { width: 520 },
+  // ダイアログと同じ幅
+  barePanelPage: { width: 520 },
+  resultView: { iconFontSizeTimes: 4, iconStrokeWidth: 1.25, loadingPadding: 48 },
   // antdの既定の「*」と同じ印と間（4px）で、項目名の後ろに出す
   requiredMark: { text: "*", gapToken: "marginXXS", fontSizeToken: "fontSize" },
 };

@@ -98,9 +98,15 @@ const menus: MenuItem[] = [
 - パネルの本文の説明（パネル全体の目的や対象）と補足の文（値がないときの案内など）は `PanelNote` で出します。薄い色で、本文の値と見分けます。
 - 1行に1つの文を出し、行か右端の「＞」を押すと開く子リスト（お知らせなど）は `LinkList` で出します。行がないときは `empty` の文だけを薄い色で出します。列を並べる子リストは `DataTable` と `rowOpenColumn` を組み合わせます。
 - 条件があるときだけ出す知らせ（別の操作の続きで画面が開いた理由など）は `HeadedCard.notice` に渡します。本文の先頭に警告の帯で出し、値がないときは出しません。常に出す案内には使いません。
-- パネルのフォームを保存する `PanelSaveButton` は `HeadedCard.extra` に置きます。
+- パネルのフォームを保存する `PanelSaveButton` は `HeadedCard.extra` に置きます。既定は `primary` です。すべてのパネルの保存を通常の強調度で表示するアプリでは、ルートの `ThemeProvider` に `panelSaveButtonType="default"` を指定します。
 - どのパネルにも属さず画面全体に効く操作（録音の開始・終了など）は、`PanelPage.actions` に `key`・`label`・`onClick` を渡します。パネルの列の右上に左から並び、`primary` の操作は青、ほかは白で出します。
-- 画面のすべてのパネルの値をまとめて保存する画面（追加・編集の画面など）は、`PanelPage.save` に `onSave`・`onCancel`・`saving` を渡します。最後のパネルの下に、青の「保存」と白の「キャンセル」を左から並べます。既定は `primary` です。すべてのパネルの保存を通常の強調度で表示するアプリでは、ルートの `ThemeProvider` に `panelSaveButtonType="default"` を指定します。
+- 画面のすべてのパネルの値をまとめて保存する画面（追加・編集の画面など）は、`PanelPage.save` に `onSave`・`onCancel`・`saving` を渡します。最後のパネルの下に、青の「保存」と白の「キャンセル」を左から並べます。
+
+## 外枠のない画面型と結果の画面
+
+- サイドメニューとヘッダーを出さない画面（利用者の登録の前の初回登録など）は、`AppShell` の代わりに `BareShell` で包みます。
+- 外枠のない画面でパネルを並べ、まとめて保存する画面は `BarePanelPage` を使います。中央の狭い列（`barePanelPage.width`、既定520px）に、上の中央の見出し、パネル、下の中央の「保存」を縦に並べます。
+- 誤り・見つからない・読み込み中だけを出す画面は `ResultView` を使います。`status` は `warning`（続けられない理由）・`not-found`（開く画面がない）・`loading`（読み込み中の印だけ）です。次に取れる操作は `actions` に渡します。`AppShell` の中でも `BareShell` の中でも使えます。画面の高さの中央に置くときは `BareShell` の `center` を指定します。
 
 ## 入力欄
 
