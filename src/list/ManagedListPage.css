@@ -22,8 +22,3 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
-
-/* 読めなかったときの表は、空の行を出さず列の見出しだけにする */
-.chainwip-managed-list__error-table .ant-table-placeholder {
-  display: none;
-}

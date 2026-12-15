@@ -107,7 +107,7 @@ const menus: MenuItem[] = [
 
 - サイドメニューとヘッダーを出さない画面（利用者の登録の前の初回登録など）は、`AppShell` の代わりに `BareShell` で包みます。
 - 外枠のない画面でパネルを並べ、まとめて保存する画面は `BarePanelPage` を使います。中央の狭い列（`barePanelPage.width`、既定520px）に、上の中央の見出し、パネル、下の中央の「保存」を縦に並べます。
-- 誤り・見つからない・読み込み中だけを出す画面は `ResultView` を使います。`status` は `warning`（続けられない理由）・`error`（画面のデータを読み込めなかった）・`not-found`（開く画面がない）・`loading`（読み込み中の印だけ）です。次に取れる操作は `actions` に渡します。`AppShell` の中でも `BareShell` の中でも使えます。画面の高さの中央に置くときは `BareShell` の `center` を指定します。
+- 誤り・見つからない・読み込み中だけを出す画面は `ResultView` を使います。`status` は `warning`（続けられない理由）・`error`（画面のデータを読み込めなかった）・`not-found`（開く画面がない）・`loading`（読み込み中の印だけ）です。次に取れる操作は `actions` に渡します。データを読めなかったときは `LoadError`（`error`・`what`、任意で「ホーム」の移る先 `homeHref`、既定 `"/"`）を画面の先頭で返し、ページ全体を `status: "error"` の結果の画面にします。パネルの中に誤りを出しません。`AppShell` の中でも `BareShell` の中でも使えます。画面の高さの中央に置くときは `BareShell` の `center` を指定します。
 
 ## 入力欄
 

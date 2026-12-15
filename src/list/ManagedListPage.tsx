@@ -1,4 +1,4 @@
-import { Alert, Button, DatePicker, Dropdown, Grid, Input, Select, theme } from "antd";
+import { Button, DatePicker, Dropdown, Grid, Input, Select, theme } from "antd";
 import type { MenuProps, TableColumnsType, TableProps } from "antd";
 import dayjs from "dayjs";
 import { MoreVertical } from "lucide-react";
@@ -6,7 +6,7 @@ import type { LucideIcon } from "lucide-react";
 import { cloneElement, isValidElement, useRef, useState } from "react";
 import type { HTMLAttributes, KeyboardEvent, MouseEvent, ReactNode } from "react";
 import { useDesignValues } from "../theme/designValues";
-import { loadErrorText } from "../feedback/LoadError";
+import { LoadError } from "../feedback/LoadError";
 import { AddButton } from "./AddButton";
 import { ACTIONS_COLUMN_PRIORITY, MANAGED_ROW_ACTIONS_KEY, useColumnKinds } from "./columnKinds";
 import { DataTable } from "./DataTable";
@@ -44,9 +44,11 @@ export type ManagedListData<Row> =
   | (Result<Row> & { status: "ready" | "refreshing" })
   | {
       status: "error";
+      /** v0.40.0 から使わない（読めなかったときはページ全体を誤りの画面にし、前の行を出さない）。渡しても無視する */
       previous?: Result<Row>;
+      /** v0.40.0 から使わない（誤りの画面の「再読み込み」でページを読み直す）。渡しても無視する */
       onRetry?: () => void;
-      /** 読み込めなかった理由。`what` と合わせて、`loadErrorText` の文（何を読めなかったかと理由）で出す */
+      /** 読み込めなかった理由。`what` と合わせて、ページ全体の誤りの画面（`LoadError`）に出す */
       error?: unknown;
       /** 読もうとしたものの名前（例: 「図書一覧」）。省くと「一覧を読み込めませんでした」と出す */
       what?: string;
@@ -149,12 +151,10 @@ function ListToolbar({
   filters,
   onSearch,
   onAdd,
-  onRetry,
 }: {
   filters: readonly ManagedListFilter[];
   onSearch?: (values: Record<string, string>) => void;
   onAdd?: () => void;
-  onRetry?: () => void;
 }) {
   const [drafts, setDrafts] = useState<TextFilters>({});
   const retainedDrafts = Object.entries(drafts).filter(([key, draft]) =>
@@ -164,7 +164,7 @@ function ListToolbar({
     setDrafts(Object.fromEntries(retainedDrafts));
   }
 
-  if (filters.length === 0 && !onAdd && !onRetry) return null;
+  if (filters.length === 0 && !onAdd) return null;
 
   return (
     <FilterToolbar
@@ -187,10 +187,7 @@ function ListToolbar({
           ),
         };
       })}
-      actions={<>
-        {onRetry && <Button onClick={onRetry}>再試行</Button>}
-        {onAdd && <AddButton onClick={onAdd} />}
-      </>}
+      actions={onAdd && <AddButton onClick={onAdd} />}
     />
   );
 }
@@ -310,7 +307,7 @@ export function ManagedListPage<Row extends object>({
   const { actionsColumnWidth } = useDesignValues().list;
   const kinds = useColumnKinds();
   const loading = data.status === "loading";
-  const result = data.status === "error" ? data.previous : data.status === "loading" ? undefined : data;
+  const result = data.status === "error" || data.status === "loading" ? undefined : data;
   const rowMenus = new Map(result?.rows.map((row) => {
     const key = rowKey(row);
     const first = columns[0]?.value(row);
@@ -353,30 +350,22 @@ export function ManagedListPage<Row extends object>({
       : null);
   };
   const refreshing = data.status === "refreshing";
+  // 読めなかったときは、絞り込みの行と表を出さず、ページ全体を誤りの画面にする（DESIGN_PRINCIPLES.md の7）
+  if (data.status === "error") return <LoadError error={data.error ?? new Error("")} what={data.what ?? "一覧"} />;
 
   return (
     <section aria-label="一覧管理" className="chainwip-managed-list" data-screen-type="list">
-      <ListToolbar filters={filters} onSearch={onSearch} onAdd={onAdd} onRetry={data.status === "error" ? data.onRetry : undefined} />
-      {data.status === "error" && (
-        <Alert
-          type="error"
-          showIcon
-          title={data.what ? loadErrorText(data.error, data.what) : "一覧を読み込めませんでした"}
-        />
-      )}
+      <ListToolbar filters={filters} onSearch={onSearch} onAdd={onAdd} />
       <div role="status" className="chainwip-managed-list__status">
         {loading ? "一覧を読み込み中です" : refreshing ? "一覧を更新中です" : ""}
       </div>
-      {(data.status !== "error" || result) && (
-        <DataTable<Row>
+      <DataTable<Row>
           rowKey={rowKey}
           columns={tableColumns}
           dataSource={result?.rows}
           loading={loading}
           aria-busy={refreshing}
-          // 読めなかったときは、空の文（データがありません）を出さず、列の見出しだけの表にする。読めなかったのに0件に見えるため
-          locale={data.status === "error" ? { emptyText: "" } : emptyText === undefined ? undefined : { emptyText }}
-          rootClassName={data.status === "error" ? "chainwip-managed-list__error-table" : undefined}
+          locale={emptyText === undefined ? undefined : { emptyText }}
           pagination={result && (result.total > pagination.pageSize || pagination.page > 1) ? {
             total: result.total,
             current: pagination.page,
@@ -399,7 +388,6 @@ export function ManagedListPage<Row extends object>({
           } : undefined}
           onChange={onTableChange}
         />
-      )}
     </section>
   );
 }
