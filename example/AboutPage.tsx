@@ -149,7 +149,7 @@ export function AboutPage({ onOpenBooks }: { onOpenBooks: () => void }) {
         <BookListPanel title="貸出中の図書" books={INITIAL_BOOKS.filter((b) => b.status === "貸出中")} empty="貸出中の図書はありません。" onOpenBooks={onOpenBooks} />
         <BookListPanel title="予約した図書" books={[]} empty="予約した図書はありません。" onOpenBooks={onOpenBooks} />
       </PanelGroup>
-      <HeadedCard title="貸出票の形">
+      <HeadedCard title="貸出票の形" actions={[{ key: "reset", label: "初期化", onClick: () => setSlip("simple") }]}>
         <ImageChoiceCards options={SLIP_CHOICES} value={slip} onChange={setSlip} hint="画像を押すと拡大し、カードの枠を押すと選びます。" />
       </HeadedCard>
     </PanelPage>

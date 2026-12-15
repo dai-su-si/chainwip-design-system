@@ -94,6 +94,7 @@ const menus: MenuItem[] = [
 - `PanelPage` に用途ごとのパネルを置きます。横並びにする場合は `PanelGroup` の直下に各パネルを置きます。既定は最大2列で、`columns={3}` では最大3列まで並びます。同じ行のパネルは同じ高さに揃い、幅が足りない場合は折り返します。
 - パネル全体の目的や対象の説明は、`HeadedCard` の本文の冒頭に `p` や `ul` で置きます。本文の最初と最後の要素の外側の余白は共通の枠が除くため、見出しから説明までは共通の24px、説明の後ろはパネルの下の余白だけになります。
 - `ActionPanel` には操作ごとの `label` と `onClick` を渡します。非同期の操作では実行中に該当項目の `loading` を設定します。取り消しの重い操作は `danger` を設定し、必要な確認は `useConfirmDanger` で行います。強調する主操作があるときだけ、その項目のキーを `primaryActionKey` に渡します。
+- 見出しの右に置く保存のほかの操作（子リストの「追加」、親の対象の「Excel出力」、欄を既定に戻す「初期化」など）は、`HeadedCard.actions` に `key`・`label`・`onClick` を渡します。白のボタンで左から並び、`extra`（保存）はその右に置きます。非同期の操作は実行中に `loading` を指定します。
 - パネルのフォームを保存する `PanelSaveButton` は `HeadedCard.extra` に置きます。既定は `primary` です。すべてのパネルの保存を通常の強調度で表示するアプリでは、ルートの `ThemeProvider` に `panelSaveButtonType="default"` を指定します。
 
 ## 入力欄

@@ -50,7 +50,7 @@ export type { PanelPageContent, PanelPageProps } from "./edit/PanelPage";
 export { PanelGroup } from "./edit/PanelGroup";
 export type { PanelGroupProps } from "./edit/PanelGroup";
 export { HeadedCard } from "./edit/HeadedCard";
-export type { HeadedCardProps } from "./edit/HeadedCard";
+export type { HeadedCardProps, PanelAction } from "./edit/HeadedCard";
 export { ActionPanel } from "./edit/ActionPanel";
 export type { ActionPanelProps, ActionItem } from "./edit/ActionPanel";
 export { PanelSaveButton } from "./edit/PanelSaveButton";
