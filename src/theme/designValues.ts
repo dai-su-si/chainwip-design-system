@@ -159,6 +159,9 @@ export const DesignValuesContext = createContext<DesignValues | null>(null);
 export type PanelSaveButtonType = "primary" | "default";
 export const PanelSaveButtonTypeContext = createContext<PanelSaveButtonType | undefined>(undefined);
 
+/** 誤りの画面の「ログアウト」で移る先。アプリ全体で1か所（ThemeProvider の logoutHref）から渡す */
+export const LogoutHrefContext = createContext<string | undefined>(undefined);
+
 /** ThemeProvider が設定した共通の表示設定を読む。 */
 export function useDesignValues(): DesignValues {
   const values = useContext(DesignValuesContext);

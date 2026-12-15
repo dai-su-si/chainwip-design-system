@@ -8,7 +8,7 @@ import type { ConfigProviderProps } from "antd";
 import { useEffect, useLayoutEffect, useMemo } from "react";
 import type { ReactNode } from "react";
 import { buildThemeConfig } from "./tokens";
-import { DesignValuesContext, PanelSaveButtonTypeContext } from "./designValues";
+import { DesignValuesContext, LogoutHrefContext, PanelSaveButtonTypeContext } from "./designValues";
 import type { PanelSaveButtonType } from "./designValues";
 import { resolveLayoutTokens } from "./layoutTokens";
 import type { LayoutTokens } from "./layoutTokens";
@@ -27,6 +27,8 @@ export type ThemeProviderProps = {
   panelSaveButtonType?: PanelSaveButtonType;
   /** antdのロケール（例: ja_JP）。画面の言葉は使う側が決めるため、渡してもらう */
   locale?: ConfigProviderProps["locale"];
+  /** 誤りの画面（ErrorView の next="logout"）の「ログアウト」で移る先。ログアウトの仕組みは使う側が持つため、アプリ全体でここだけで渡す */
+  logoutHref?: string;
   children: ReactNode;
 };
 
@@ -36,6 +38,7 @@ export function ThemeProvider({
   layoutTokens,
   panelSaveButtonType,
   locale,
+  logoutHref,
   children,
 }: ThemeProviderProps) {
   const values = useMemo(() => resolveLayoutTokens(layoutTokens), [layoutTokens]);
@@ -74,7 +77,9 @@ export function ThemeProvider({
         table={tableConfig}
       >
         <PanelSaveButtonTypeContext.Provider value={panelSaveButtonType}>
-          <App>{children}</App>
+          <LogoutHrefContext.Provider value={logoutHref}>
+            <App>{children}</App>
+          </LogoutHrefContext.Provider>
         </PanelSaveButtonTypeContext.Provider>
       </ConfigProvider>
     </DesignValuesContext.Provider>

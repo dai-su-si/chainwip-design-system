@@ -107,7 +107,7 @@ export type { ImageChoiceCardsProps, ImageChoice } from "./fields/ImageChoiceCar
 export { errorText, notifyLifecycle, NOTICE_TEXT } from "./feedback/notify";
 export type { MutationLifecycle, NoticeTexts } from "./feedback/notify";
 export { ErrorView } from "./feedback/ErrorView";
-export type { ErrorViewProps } from "./feedback/ErrorView";
+export type { ErrorViewNext, ErrorViewProps } from "./feedback/ErrorView";
 export { LoadingView } from "./feedback/LoadingView";
 export { LoadError, loadErrorText, loadingText } from "./feedback/LoadError";
 export type { LoadErrorProps } from "./feedback/LoadError";
