@@ -23,9 +23,7 @@ export const routes: readonly Route[] = [
     path: managedBooksPath,
     label: "標準一覧",
     icon: BookOpen,
-    render: ({ url, navigate }) => (
-      <ManagedBooksPage scenarioParam={url.searchParams.get("state")} onRetry={() => navigate(managedBooksPath, true)} />
-    ),
+    render: ({ url }) => <ManagedBooksPage scenarioParam={url.searchParams.get("state")} />,
   },
   { path: "/tag-samples", label: "タグの見本", icon: Tag, render: () => <TagSamplesPage /> },
 ];

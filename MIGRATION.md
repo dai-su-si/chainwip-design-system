@@ -59,6 +59,19 @@ v0.19 系では、標準の一覧とパネルを共通部品で組みます。�
 
 v0.21.1 から、`Sidebar.grantedPermissions` で項目の `permissions` による出し分けを共通の枠が行います。利用側で権限に応じて `hidden` を書き換えていた場合は、その処理を取り除きます。各項目に必要な権限を `permissions` に、利用者が持つ権限を `grantedPermissions` に渡します。使い方は [サイドメニュー](README.md#サイドメニュー) を参照してください。
 
+## 誤りの画面と読み込み中
+
+v0.41.0 から、誤りの系の画面は `ErrorView` 1つで出します。v0.43.0 で、そのとき使わなくなった口の残りも消しました。
+
+| 前に使っていたもの | 今の組み方 |
+| --- | --- |
+| `ResultView` の `status: "warning"`・`"error"`・`"not-found"` と `actions` | `ErrorView` に `title`・`description` と、必要なら `next`（`"home"` か `"logout"`）を渡します。ボタンは部品が1つだけ出します。 |
+| `ResultView` の `status: "loading"` | `LoadingView` を置きます。 |
+| `LoadError` の `homeHref` と「再読み込み」 | `LoadError` には `error`・`what` だけを渡します。「ホーム」は `/` へ移ります。 |
+| `ManagedListData` の `status: "error"` の `previous`・`onRetry` | 渡さずに消します。読めなかったときは、`error`・`what` だけを渡します（v0.43.0 で型から消しました）。 |
+
+使い方は [外枠のない画面型と結果の画面](README.md#外枠のない画面型と結果の画面) を参照してください。
+
 ## テーマ
 
 `ThemeProvider.values` と旧トークン API の参照を取り除きます。ブランド色は `ThemeProvider.primaryColor`、ロゴとアプリ名は `Sidebar.logoSrc` と `Sidebar.brandName` に渡します。対応版でアプリ共通の列幅や余白を変える場合は、[列幅と余白の設定](README.md#列幅と余白の設定) を参照してください。

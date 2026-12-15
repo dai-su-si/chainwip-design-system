@@ -28,7 +28,7 @@ const WIDE_BOOKS = INITIAL_BOOKS.map((book) => ({
 const SCENARIOS = ["ready", "empty", "loading", "refreshing", "error", "wide"] as const;
 type Scenario = (typeof SCENARIOS)[number];
 
-export function ManagedBooksPage({ scenarioParam, onRetry }: { scenarioParam: string | null; onRetry: () => void }) {
+export function ManagedBooksPage({ scenarioParam }: { scenarioParam: string | null }) {
   const scenario = SCENARIOS.find((choice) => choice === scenarioParam) ?? "ready";
   const [filters, setFilters] = useState({ title: "", status: "", month: "2026-11" });
   const [page, setPage] = useState(1);
@@ -57,7 +57,7 @@ export function ManagedBooksPage({ scenarioParam, onRetry }: { scenarioParam: st
     empty: { status: "ready", rows: [], total: 0 },
     loading: { status: "loading" },
     refreshing: { status: "refreshing", ...result },
-    error: { status: "error", previous: result, onRetry, error: new Error("通信が切れました"), what: "図書一覧" },
+    error: { status: "error", error: new Error("通信が切れました"), what: "図書一覧" },
     wide: { status: "ready", ...result },
   };
   const searchFields: ManagedListFilter[] = [

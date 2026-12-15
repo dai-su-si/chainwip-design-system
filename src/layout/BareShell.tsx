@@ -18,7 +18,7 @@ export function useInCenteredBareShell(): boolean {
 
 /**
  * 外枠のない画面型の枠。サイドメニューとヘッダーを出さず、背景と外側の余白だけを持つ。
- * 利用者の登録の前の画面（初回登録など）や、AppShell を出せないときの結果の画面に使う。
+ * 利用者の登録の前の画面（初回登録など）に使う。誤りの画面（ErrorView）は、中で center のものを使う。
  * center でないときは、中の誤りの画面（ErrorView）が、中身ごと画面の高さの中央の画面に置き換える。
  */
 export function BareShell({ children, center }: BareShellProps) {

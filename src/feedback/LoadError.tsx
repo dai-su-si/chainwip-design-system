@@ -3,10 +3,13 @@
 import { useEffect } from "react";
 import { ErrorView } from "./ErrorView";
 
-/** 読み込みの誤りの文「{what}を読み込めませんでした（理由）。再読み込みしてください。」（知らせに出すとき） */
+/** 読めなかったときの補足。誤りの画面と知らせの文で同じにする */
+const LOAD_ERROR_DESCRIPTION = "時間をおいて、開き直してください。";
+
+/** 読み込みの誤りの文「{what}を読み込めませんでした（理由）。時間をおいて、開き直してください。」（知らせに出すとき） */
 export function loadErrorText(error: unknown, what: string): string {
   const reason = error instanceof Error ? error.message.replace(/。$/, "") : "";
-  return `${what}を読み込めませんでした${reason ? `（${reason}）` : ""}。再読み込みしてください。`;
+  return `${what}を読み込めませんでした${reason ? `（${reason}）` : ""}。${LOAD_ERROR_DESCRIPTION}`;
 }
 
 /** 読み込み中に押されたときの理由。ボタンは読み込み中にせず、押したときにこの文をダイアログで出す */
@@ -28,5 +31,5 @@ export function LoadError({ error, what }: LoadErrorProps) {
     if (failed) console.error(`${what}を読み込めませんでした`, error);
   }, [failed, error, what]);
   if (!failed) return null;
-  return <ErrorView title="情報を取得できませんでした" description="時間をおいて、開き直してください。" />;
+  return <ErrorView title="情報を取得できませんでした" description={LOAD_ERROR_DESCRIPTION} />;
 }

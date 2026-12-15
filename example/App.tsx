@@ -1,15 +1,14 @@
-import { Button } from "antd";
 import { useState } from "react";
-import { AppShell, HeadedCard, PanelPage } from "chainwip-design-system";
+import { AppShell, ErrorView } from "chainwip-design-system";
 import { useDemoNavigation } from "./navigation";
-import { aboutPath, booksPath, iconFor, menus, routeFor } from "./routes";
+import { aboutPath, iconFor, menus, routeFor } from "./routes";
 
 export function ExampleApp({ onToggleDarkMode }: { onToggleDarkMode: () => void }) {
   const { url, navigate } = useDemoNavigation();
   const [collapsed, setCollapsed] = useState(false);
   const toggle = () => setCollapsed((value) => !value);
   const route = routeFor(url.pathname);
-  const notFoundTitle = "ページが見つかりません";
+  const notFoundTitle = "ページが見つかりませんでした";
 
   return (
     <AppShell
@@ -49,15 +48,7 @@ export function ExampleApp({ onToggleDarkMode }: { onToggleDarkMode: () => void 
         onToggleDarkMode,
       }}
     >
-      {route ? route.render({ url, navigate }) : (
-        <PanelPage>
-          <HeadedCard title={notFoundTitle} extra={
-            <Button type="primary" onClick={() => navigate(booksPath, true)}>図書一覧に戻る</Button>
-          }>
-            メニューから画面を選択できます。
-          </HeadedCard>
-        </PanelPage>
-      )}
+      {route ? route.render({ url, navigate }) : <ErrorView title={notFoundTitle} description="URLが正しいかを確かめてください。" />}
     </AppShell>
   );
 }

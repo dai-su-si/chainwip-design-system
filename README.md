@@ -7,7 +7,7 @@ TanStack Start と Cloudflare Workers を対象に、Ant Design で業務画面�
 React 19、Ant Design 6、TypeScript を使うコンポーネントライブラリです。GitHub のタグを指定してインストールします。依存バージョンは [package.json](package.json) の `peerDependencies` を参照してください。
 
 ```sh
-npm install git+https://github.com/dai-su-si/chainwip-design-system.git#v0.22.0
+npm install git+https://github.com/dai-su-si/chainwip-design-system.git#v0.43.0
 ```
 
 ```tsx
@@ -110,6 +110,8 @@ const menus: MenuItem[] = [
 - 誤りの系の画面（読み込めなかった・見つからない・続けられない）は `ErrorView` を使います。口は題 `title`（「〜できませんでした」などの1文）と補足 `description`（次に取れる操作の1文）と次の操作の種類 `next`（`"home"` か `"logout"`。既定 `"home"`）の3つだけです。アイコンを出さず、メニューとヘッダーのない外枠（`BareShell` の `center`）の中央に、題・補足・次の操作のボタン1つ（青）を出します。`"home"` は「ホーム」（`/` へページごと移る）、`"logout"` は「ログアウト」（ルートの `ThemeProvider` の `logoutHref` へページごと移る）です。ホームへ戻っても同じ画面になるとき（ログインできないなど）に `"logout"` を使います。`logoutHref` を渡さずに `"logout"` を使うと、誤りを投げます。文字の大きさ・色・余白は antd の `Result` の既定です。`AppShell` や `BareShell` の中で出すと、外枠ごと置き換えます（URL は変えません）。外枠の外ではその場に外枠ごと出します。具体的な原因（HTTP の番号など）は題と補足に書きません。
 - データを読めなかったときは `LoadError`（`error`・`what`）を画面の先頭で返します。`ErrorView` に、題「情報を取得できませんでした」と補足「時間をおいて、開き直してください。」を渡すだけの包みです。`what` と理由は画面に出さず `console.error` に出します。パネルの中に誤りを出しません。
 - 読み込み中の印だけを出す画面は `LoadingView` を使います。置いた場所に出し、外枠は置き換えません。
+
+## 入力欄
 
 - 固定の選択肢から複数のタグを選ぶ場合は `TagCloudField` を使います。利用者は表示名で検索し、フォームは選んだ選択肢の値の配列を受け取ります。選んだタグを詳細や表に表示する場合は `PillTagList` を使います（入力欄で選んだタグと同じ見た目で、×だけがありません）。利用者が任意の語を追加する場合は `WordListField` を使います。
 - 欄の値の候補を作るなど、入力欄の補助操作は、`TagCloudField` の `assist` に `label` と `onClick` を渡します。ボタンは欄の右に白で並びます。押しても保存せず、利用側が結果を欄の値へ入れ、利用者が確かめてからパネルの保存で確定します。処理中は `loading` を指定します。

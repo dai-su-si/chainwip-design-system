@@ -44,10 +44,6 @@ export type ManagedListData<Row> =
   | (Result<Row> & { status: "ready" | "refreshing" })
   | {
       status: "error";
-      /** v0.40.0 から使わない（読めなかったときはページ全体を誤りの画面にし、前の行を出さない）。渡しても無視する */
-      previous?: Result<Row>;
-      /** v0.40.0 から使わない（読み直しは、誤りの画面の「ホーム」から開き直すか、ブラウザーの再読み込みで行う）。渡しても無視する */
-      onRetry?: () => void;
       /** 読み込めなかった理由。`what` と合わせて console.error に出す。画面は固定の文のページ全体の誤りの画面（`LoadError`） */
       error?: unknown;
       /** 読もうとしたものの名前（例: 「図書一覧」）。console.error に出す。省くと「一覧」 */

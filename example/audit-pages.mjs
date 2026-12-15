@@ -66,7 +66,7 @@ async function auditActionPlacement(main, type, width) {
   }
   const outsideButtons = await main.getByRole("button").evaluateAll((buttons) =>
     buttons.filter((button) => !button.closest(
-      "[data-page-actions], [data-list-filters], .ant-card, .ant-table-wrapper, .ant-alert",
+      "[data-page-actions], [data-list-filters], .ant-card, .ant-table-wrapper",
     )).map((button) => button.getAttribute("aria-label") || button.textContent?.trim()),
   );
   assert.deepEqual(outsideButtons, [], "操作領域や操作対象の外側にボタンがある");
@@ -265,9 +265,13 @@ async function auditRouting(page) {
   await assertRoute(page, "/about", "この例について", "この例について");
   await page.goto(new URL("/fields/", base).href);
   await assertRoute(page, "/fields", "入力の例", "基本情報");
+  // 見つからない画面は、URL のまま、メニューとヘッダーのない誤りの画面（ErrorView）にする
   await page.goto(new URL("/books/missing", base).href);
-  await assertRoute(page, "/books/missing", "ページが見つかりません", "ページが見つかりません");
-  await page.getByRole("button", { name: "図書一覧に戻る" }).click();
+  await page.getByText("ページが見つかりませんでした", { exact: true }).waitFor();
+  assert.equal(page.url(), new URL("/books/missing", base).href);
+  assert.equal(await page.getByRole("menu").count(), 0, "見つからない画面はメニューを出さない");
+  assert.equal(await page.getByRole("button").count(), 1, "見つからない画面の操作は「ホーム」だけ");
+  await page.getByRole("button", { name: "ホーム", exact: true }).click();
   await assertRoute(page, "/books", "図書");
 }
 

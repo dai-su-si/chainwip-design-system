@@ -1,5 +1,5 @@
 // 誤りの系の結果の画面を、外枠（AppShell・BareShell）ごと置き換えて出すための口。
-// 外枠が PageErrorFrame で中身を包み、中の ResultView が誤りを知らせたら、中身を隠して誤りの画面だけを出す（URL は変えない）。
+// 外枠が PageErrorFrame で中身を包み、中の ErrorView が誤りを知らせたら、中身を隠して誤りの画面だけを出す（URL は変えない）。
 import { createContext, useCallback, useContext, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 
