@@ -96,6 +96,7 @@ const menus: MenuItem[] = [
 - `ActionPanel` には操作ごとの `label` と `onClick` を渡します。非同期の操作では実行中に該当項目の `loading` を設定します。取り消しの重い操作は `danger` を設定し、必要な確認は `useConfirmDanger` で行います。強調する主操作があるときだけ、その項目のキーを `primaryActionKey` に渡します。
 - 見出しの右に置く保存のほかの操作（子リストの「追加」、親の対象の「Excel出力」、欄を既定に戻す「初期化」など）は、`HeadedCard.actions` に `key`・`label`・`onClick` を渡します。白のボタンで左から並び、`extra`（保存）はその右に置きます。非同期の操作は実行中に `loading` を指定します。
 - パネルの本文の説明（パネル全体の目的や対象）と補足の文（値がないときの案内など）は `PanelNote` で出します。薄い色で、本文の値と見分けます。
+- 条件があるときだけ出す知らせ（別の操作の続きで画面が開いた理由など）は `HeadedCard.notice` に渡します。本文の先頭に警告の帯で出し、値がないときは出しません。常に出す案内には使いません。
 - パネルのフォームを保存する `PanelSaveButton` は `HeadedCard.extra` に置きます。既定は `primary` です。すべてのパネルの保存を通常の強調度で表示するアプリでは、ルートの `ThemeProvider` に `panelSaveButtonType="default"` を指定します。
 
 ## 入力欄

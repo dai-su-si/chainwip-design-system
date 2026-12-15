@@ -38,7 +38,7 @@ v0.19 系では、標準の一覧とパネルを共通部品で組みます。�
 
 - `EditPage` は `PanelPage` に置き換えます。`FormCard` は、内容を示す `title` を付けた `HeadedCard` に置き換えます。パネル全体の保存は、パネルごとのフォームで `HeadedCard.extra` に渡します。
 - `HeadedCard.description` がパネル全体の目的や対象を伝える場合は、本文の冒頭の `PanelNote` に移します（v0.29.0。薄い色で出ます）。特定の入力欄の説明ならその欄の `extra`、操作ボタンの説明なら `ActionPanel` の対象項目の `description` に移します。
-- `PanelNotice` と `notice` の指定を外します。入力に必要な注意は対象欄の補足に置き、入力エラーは対象欄に表示します。
+- `PanelNotice` は外します。条件があるときだけ出す知らせ（別の操作の続きで画面が開いた理由など）は、v0.30.0 から `HeadedCard.notice` に渡します。常に出す案内は帯にせず、入力に必要な注意は対象欄の補足に置き、入力エラーは対象欄に表示します。
 - 見出しとパンくずは文字で示します。`HeadedCard.icon` と `Crumb.icon` の指定を取り除き、パネルの `style` による調整は整理します。
 - `ActionPanel` の項目は `action` 要素から `label` と `onClick` に移します。
 
