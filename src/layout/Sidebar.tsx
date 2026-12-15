@@ -63,7 +63,7 @@ function buildMenuItems(
       Object.assign(keyToPath, built.keyToPath);
       Object.assign(pathToKeyChain, built.pathToKeyChain);
       if (built.items.length > 0) {
-        // 見出しの色: 25%は暗い背景で読めないため、antdのメニューの見出しの既定と同じ段にする
+        // 見出しの色: 25%は暗い背景で読めないため、antdのメニューの見出しの既定と同じ段にする。太さは項目と見分けるため太字にする
         items.push({
           type: "group",
           key,
@@ -90,6 +90,7 @@ function buildMenuItems(
             <span
               style={{
                 fontSize: token.fontSizeSM,
+                fontWeight: token.fontWeightStrong,
                 color: token.colorTextTertiary,
               }}
             >
