@@ -8,7 +8,7 @@ v0.19 系では、標準の一覧とパネルを共通部品で組みます。�
 | --- | --- |
 | `FilterToolbar`、`keywordSlot`、`selectSlot`、`monthSlot`、`yearSlot` | 検索条件を `ManagedListPage.filters` に定義し、変更を `onSearch` で受け取ります。キーワードは `text`、選択は `select`、対象月は `month` を使います。年だけの選択には、年の選択肢を用意して `select` を使えます。 |
 | `useListPage`、`ListSearchSchema`、`ListSearch`、`DEFAULT_LIST_SEARCH`、`withDefaultSort`、`listParams` | URL の検索条件の型、初期値、検証、API リクエストへの変換をルートやアプリ側の共通処理に移します。共通部品には取得結果と現在の `pagination`、`sort` を渡します。 |
-| `RowActions`、`rowActionsColumn`、`findRowMenu`、`MenuRow`、`useRowActions` | 各行で実行できる操作を `rowActions(row)` から返します。操作は `key`、`label`、`onSelect` で定義します。削除などに確認が必要な場合は、`onSelect` から共通確認ダイアログを呼び出します。 |
+| `RowActions`、`rowActionsColumn`、`findRowMenu`、`MenuRow`、`useRowActions` | 各行で実行できる操作を `rowActions(row)` から返します。操作は `key`、`label`、`onSelect` で定義します。「編集」と「削除」は `useStandardRowActions` で作ります（v0.27.0 から）。ほかの操作で確認が必要な場合は、`onSelect` から共通確認ダイアログを呼び出します。 |
 | `LinkList` | 行を開く子リストは `DataTable` と `rowOpenColumn` を組み合わせます。 |
 
 たとえば検索条件と並べ替えを URL に保存する画面では、ルートが URL を検証し、画面は次のように一覧へ渡します。検索や並べ替えが変わったら、先頭ページを指定して取り直します。データの取得処理には、条件に合う総件数と現在ページの行を返させます。

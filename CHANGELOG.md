@@ -1,5 +1,11 @@
 # リリースノート
 
+## v0.27.0
+
+- 行の「編集」と「削除」を作る `useStandardRowActions` を追加しました。`edit(onSelect)`、確認のダイアログを開く `remove(confirm, onOk)`、確認の前に利用側の判定が要る `removeAfterCheck(onSelect)` を返します。名前・アイコン（鉛筆・ごみ箱）・危険の色・確認の「削除」は共通部品が決めます。[一覧管理画面の公開 API](MANAGED_LIST.md#行の編集と削除)
+- `ManagedListRowAction.icon` は、アイコンの要素でなく lucide-react のアイコンの部品（`LucideIcon`）を受け取るように変えました。共通部品が文字の大きさ（`token.fontSize`）にそろえて表示します。
+  - 移行: `icon: <Copy size={token.fontSize} />` は `icon: Copy` に書き換えてください。
+
 ## v0.26.0
 
 - `ImageChoiceField`・`ImageChoiceCards` に `clearLabel` を追加しました。渡すと、カードの下に白のボタンを出し、押すと選んだカードを外して値を `undefined`（未選択）へ戻します。ボタンは選んでいないときも同じ場所に出し、そのときは押しても何も変えません。省略した場合の表示と操作は v0.25.0 と同じです（一度選んだ後は未選択に戻せません）。[入力欄](README.md#入力欄)

@@ -1,5 +1,5 @@
 import { App, Form } from "antd";
-import { CircleDot, Pencil, Trash2 } from "lucide-react";
+import { CircleDot } from "lucide-react";
 import { useState } from "react";
 import {
   BaseFormModal,
@@ -11,7 +11,7 @@ import {
   TagCloudField,
   TextAreaField,
   TextField,
-  useConfirmDanger,
+  useStandardRowActions,
   useFormDialog,
 } from "chainwip-design-system";
 import type { ManagedListColumn, ManagedListSort, MutationLifecycle } from "chainwip-design-system";
@@ -44,7 +44,7 @@ const COLUMNS: readonly ManagedListColumn<Book>[] = [
 
 export function BooksPage() {
   const { message } = App.useApp();
-  const confirmDanger = useConfirmDanger();
+  const rowAction = useStandardRowActions();
   const [books, setBooks] = useState<Book[]>(INITIAL_BOOKS);
   const [filters, setFilters] = useState({ title: "", status: "" });
   const [{ page, pageSize }, setPagination] = useState({ page: 1, pageSize: 100 });
@@ -86,13 +86,9 @@ export function BooksPage() {
   }
 
   function remove(book: Book) {
-    confirmDanger({
-      title: "この図書を削除しますか",
-      content: `「${book.title}」を削除します。元に戻せません。`,
-      okText: "削除",
-    }, () => run(notifyLifecycle<string>(message, "book-delete", "delete"), book.id, () =>
+    run(notifyLifecycle<string>(message, "book-delete", "delete"), book.id, () =>
       setBooks((current) => current.filter((item) => item.id !== book.id)),
-    ));
+    );
   }
 
   return (
@@ -114,8 +110,11 @@ export function BooksPage() {
         pagination={{ page: currentPage, pageSize, onChange: (page, pageSize) => setPagination({ page, pageSize }), showSizeChanger: true }}
         onAdd={() => dialog.openCreate(EMPTY_BOOK)}
         rowActions={(book) => [
-          { key: "edit", label: "編集", icon: <Pencil size="1em" />, onSelect: () => dialog.openEdit(book, book) },
-          { key: "delete", label: "削除", icon: <Trash2 size="1em" />, danger: true, onSelect: () => remove(book) },
+          rowAction.edit(() => dialog.openEdit(book, book)),
+          rowAction.remove({
+            title: "この図書を削除しますか",
+            content: `「${book.title}」を削除します。元に戻せません。`,
+          }, () => remove(book)),
         ]}
       />
       <BaseFormModal<BookInput>

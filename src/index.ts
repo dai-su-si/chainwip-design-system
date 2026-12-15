@@ -20,6 +20,8 @@ export type { MenuItem, Crumb } from "./layout/menu";
 
 // 標準の一覧管理画面
 export { ManagedListPage } from "./list/ManagedListPage";
+export { useStandardRowActions } from "./list/standardRowActions";
+export type { StandardRowActions } from "./list/standardRowActions";
 export type {
   ManagedListPageProps,
   ManagedListColumn,

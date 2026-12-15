@@ -49,7 +49,8 @@ export type ManagedListRowAction = {
   key: string;
   label: string;
   onSelect: () => void;
-  icon?: ReactNode;
+  /** 名前の左のアイコン。部品（lucide-react のアイコン）を渡すと、共通部品が文字の大きさにそろえて出す */
+  icon?: LucideIcon;
   danger?: boolean;
   disabled?: boolean;
 };
@@ -296,6 +297,7 @@ export function ManagedListPage<Row extends object>({
   sort,
 }: ManagedListPageProps<Row>) {
   const screens = Grid.useBreakpoint();
+  const { token } = theme.useToken();
   const { actionsColumnWidth } = useDesignValues().list;
   const kinds = useColumnKinds();
   const loading = data.status === "loading";
@@ -303,8 +305,8 @@ export function ManagedListPage<Row extends object>({
   const rowMenus = new Map(result?.rows.map((row) => {
     const key = rowKey(row);
     const first = columns[0]?.value(row);
-    const items: ActionMenu = rowActions?.(row).map(({ key: id, label, icon, danger, disabled, onSelect }) => ({
-      key: id, label, icon, danger, disabled, onClick: onSelect,
+    const items: ActionMenu = rowActions?.(row).map(({ key: id, label, icon: Icon, danger, disabled, onSelect }) => ({
+      key: id, label, icon: Icon && <Icon size={token.fontSize} />, danger, disabled, onClick: onSelect,
     })) ?? [];
     return [key, { items, rowLabel: first == null || first === "" ? key : String(first) }];
   }));
