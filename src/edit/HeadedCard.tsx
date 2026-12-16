@@ -31,7 +31,7 @@ export type HeadedCardProps = {
 /** 文字の見出しと本文を持つ、共通のパネル枠。 */
 export function HeadedCard({ title, loading, actions, extra, notice, children }: HeadedCardProps) {
   const { token } = theme.useToken();
-  const { headingToBody } = useDesignValues().panel;
+  const { panel: { headingToBody, betweenButtons }, form } = useDesignValues();
   // 見出しの右の操作は、ボタンが文より高い分だけ上下へ出し、見出しの行を文の高さのままにする
   const extraOverhang = (token.fontSize * token.lineHeight - token.controlHeight) / 2;
   return (
@@ -42,7 +42,7 @@ export function HeadedCard({ title, loading, actions, extra, notice, children }:
             {title}
           </h2>
           {actions?.length || extra ? (
-            <Flex data-panel-actions="" gap={token.marginXS} style={{ marginBlock: extraOverhang }}>
+            <Flex data-panel-actions="" gap={betweenButtons} style={{ marginBlock: extraOverhang }}>
               {actions?.map((action) => (
                 <Button
                   key={action.key}
@@ -64,7 +64,7 @@ export function HeadedCard({ title, loading, actions, extra, notice, children }:
             ) : (
               <>
                 {/* 帯の下は、欄と欄の間（Form.Item の下の余白）と同じにする */}
-                {notice ? <Alert data-panel-notice="" type="warning" showIcon title={notice} style={{ marginBottom: token.marginLG }} /> : null}
+                {notice ? <Alert data-panel-notice="" type="warning" showIcon title={notice} style={{ marginBottom: form.itemGap }} /> : null}
                 {children}
               </>
             )}

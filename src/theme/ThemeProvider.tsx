@@ -68,7 +68,7 @@ export function ThemeProvider({
     document.documentElement.setAttribute("data-theme", darkMode ? "dark" : "light");
   }, [darkMode]);
 
-  // スクロールバーの値をCSS変数にする（global.css が読む）。描く前に置くため useLayoutEffect にする
+  // スクロールバーとフォームの欄の間の値をCSS変数にする（global.css が読む）。描く前に置くため useLayoutEffect にする
   useLayoutEffect(() => {
     const colors = darkMode ? scrollbar.dark : scrollbar.light;
     const style = document.documentElement.style;
@@ -78,7 +78,8 @@ export function ThemeProvider({
     style.setProperty("--app-scrollbar-track", colors.track);
     style.setProperty("--app-scrollbar-thumb", colors.thumb);
     style.setProperty("--app-scrollbar-thumb-hover", colors.thumbHover);
-  }, [darkMode, scrollbar]);
+    style.setProperty("--app-form-item-gap", `${form.itemGap}px`);
+  }, [darkMode, scrollbar, form.itemGap]);
 
   return (
     <DesignValuesContext.Provider value={values}>

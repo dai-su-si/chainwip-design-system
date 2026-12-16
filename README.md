@@ -7,7 +7,7 @@ TanStack Start と Cloudflare Workers を対象に、Ant Design で業務画面�
 React 19、Ant Design 6、TypeScript を使うコンポーネントライブラリです。GitHub のタグを指定してインストールします。依存バージョンは [package.json](package.json) の `peerDependencies` を参照してください。
 
 ```sh
-npm install git+https://github.com/dai-su-si/chainwip-design-system.git#v0.45.0
+npm install git+https://github.com/dai-su-si/chainwip-design-system.git#v0.47.0
 ```
 
 ```tsx
@@ -62,6 +62,7 @@ export function App() {
 | `spacing.headingToBody` | パネルの見出しと本文の間隔 | 24px |
 | `spacing.betweenActions` | 各種操作パネルの操作同士の間隔 | 16px |
 | `spacing.relatedContent` | 操作や入力部品と対応する補足の間隔 | 8px |
+| `spacing.betweenButtons` | 横に並んだボタン同士の間隔（パネルの見出しの右、画面の右上、画面の下の保存） | 12px |
 | `spacing.formLabelGap` | フォームのラベルと入力欄の間隔 | 8px |
 | `spacing.formItemGap` | フォームの項目同士の間隔 | 20px |
 
@@ -105,12 +106,14 @@ const menus: MenuItem[] = [
 
 - `PanelPage` はパネルの本文列に使える幅を確保します。本文列の目安は640pxで、十分に広い場合は利用できる幅の約3分の2を使います。
 - 列が多い表やタグの並びのように、幅が要る情報量の大きいパネルを持つ画面では、`PanelPage` に `panels="wide"` を指定します。本文列はコンテンツ幅を使います。既定は `panels="standard"` で、上の幅のままです。画面ごとに幅を調整する指定ではないため、入力欄だけの画面には指定しません。
+- 左に約2/3、右に約1/3の2列にパネルを並べる画面（ホームなど）は、`SplitPanelPage` の `main`（左の列）と `side`（右の列）にパネルを渡します。列の中のパネルは上から並び、間は `betweenPanels`、列の間は `pageGutter` です（`PanelPage`・`PanelGroup` と同じ）。1200px未満は2列を縦に並べます。
+- 見出しを持たない特殊パネル（打刻など、固有の業務の操作と状態だけを出すもの）は、`SpecialPanel` で包みます。枠と内側の余白は `HeadedCard` と同じで、見出しだけがありません。中身の並べ方は利用側が持ちます。
 - `PanelPage` に用途ごとのパネルを置きます。横並びにする場合は `PanelGroup` の直下に各パネルを置きます。既定は最大2列で、`columns={3}` では最大3列まで並びます。同じ行のパネルは同じ高さに揃い、幅が足りない場合は折り返します。
 - パネル全体の目的や対象の説明は、`HeadedCard` の本文の冒頭に `p` や `ul` で置きます。本文の最初と最後の要素の外側の余白は共通の枠が除くため、見出しから説明までは共通の24px、説明の後ろはパネルの下の余白だけになります。
 - ほかの画面への入口を並べるときは、`EntryPanel` に `text`（開く先でできること）・`label`（開く先の題）・`onClick` を渡します。見出しを持たず、左に太字の文、右に名前と「＞」の白いボタンを1行に並べます。押せるのは右のボタンだけです。
 - `ActionPanel` には操作ごとの `label` と `onClick` を渡します。非同期の操作では実行中に該当項目の `loading` を設定します。取り消しの重い操作は `danger` を設定し、必要な確認は `useConfirmDanger` で行います。強調する主操作があるときだけ、その項目のキーを `primaryActionKey` に渡します。
 - 見出しの右に置く保存のほかの操作（子リストの「追加」、親の対象の「Excel出力」、欄を既定に戻す「初期化」など）は、`HeadedCard.actions` に `key`・`label`・`onClick` を渡します。白のボタンで左から並び、`extra`（保存）はその右に置きます。非同期の操作は実行中に `loading` を指定します。
-- パネルの本文の説明（パネル全体の目的や対象）と補足の文（値がないときの案内など）は `PanelNote` で出します。薄い色で、本文の値と見分けます。
+- パネルの本文の説明（パネル全体の目的や対象）と補足の文（値がないときの案内など）は `PanelNote` で出します。薄い色で、本文の値と見分けます。本文の直下で後ろに要素があるときは、欄と欄の間（`spacing.formItemGap`）だけ空けます。`HeadedCard.notice` の帯の下も同じ間です。
 - 1行に1つの文を出し、行か右端の「＞」を押すと開く子リスト（お知らせなど）は `LinkList` で出します。行がないときは `empty` の文だけを薄い色で出します。列を並べる子リストは `DataTable` と `rowOpenColumn` を組み合わせます。
 - 条件があるときだけ出す知らせ（別の操作の続きで画面が開いた理由など）は `HeadedCard.notice` に渡します。本文の先頭に警告の帯で出し、値がないときは出しません。常に出す案内には使いません。
 - パネルのフォームを保存する `PanelSaveButton` は `HeadedCard.extra` に置きます。既定は `primary` です。すべてのパネルの保存を通常の強調度で表示するアプリでは、ルートの `ThemeProvider` に `panelSaveButtonType="default"` を指定します。
@@ -124,12 +127,14 @@ const menus: MenuItem[] = [
 - 誤りの系の画面（読み込めなかった・見つからない・続けられない）は `ErrorView` を使います。口は題 `title`（「〜できませんでした」などの1文）と補足 `description`（次に取れる操作の1文）と次の操作の種類 `next`（`"home"` か `"logout"`。既定 `"home"`）の3つだけです。アイコンを出さず、メニューとヘッダーのない外枠（`BareShell` の `center`）の中央に、題・補足・次の操作のボタン1つ（青）を出します。`"home"` は「ホーム」（`/` へページごと移る）、`"logout"` は「ログアウト」（ルートの `ThemeProvider` の `logoutHref` へページごと移る）です。ホームへ戻っても同じ画面になるとき（ログインできないなど）に `"logout"` を使います。`logoutHref` を渡さずに `"logout"` を使うと、誤りを投げます。文字の大きさ・色・余白は antd の `Result` の既定です。`AppShell` や `BareShell` の中で出すと、外枠ごと置き換えます（URL は変えません）。外枠の外ではその場に外枠ごと出します。具体的な原因（HTTP の番号など）は題と補足に書きません。
 - データを読めなかったときは `LoadError`（`error`・`what`）を画面の先頭で返します。`ErrorView` に、題「情報を取得できませんでした」と補足「時間をおいて、開き直してください。」を渡すだけの包みです。`what` と理由は画面に出さず `console.error` に出します。パネルの中に誤りを出しません。
 - 読み込み中の印だけを出す画面は `LoadingView` を使います。置いた場所に出し、外枠は置き換えません。
+- 続けられない理由や読むだけの文（お知らせ・問い合わせの全文など）は、`useNotice` の `warning`・`info` に題と文を渡してダイアログで出します。文を文字で渡すと、改行をそのまま出します。利用側で `style` の `whiteSpace` を書いて包みません。
 
 ## 入力欄
 
 - 固定の選択肢から複数のタグを選ぶ場合は `TagCloudField` を使います。利用者は表示名で検索し、フォームは選んだ選択肢の値の配列を受け取ります。選んだタグを詳細や表に表示する場合は `PillTagList` を使います（入力欄で選んだタグと同じ見た目で、×だけがありません）。利用者が任意の語を追加する場合は `WordListField` を使います。
 - 欄の値の候補を作るなど、入力欄の補助操作は、`TagCloudField` の `assist` に `label` と `onClick` を渡します。ボタンは欄の右に白で並びます。押しても保存せず、利用側が結果を欄の値へ入れ、利用者が確かめてからパネルの保存で確定します。処理中は `loading` を指定します。
 - 画像付きのカードから1つを選ぶ場合は `ImageChoiceField` を使います。選んだ後に未選択へ戻せる欄（任意の欄）は、`clearLabel` に操作の名前を渡します。カードの下に白のボタンが出て、押すと値が `undefined` に戻ります。ボタンは選んでいないときも同じ場所に出ます。省略すると、一度選んだ後は別のカードへの選び直しだけができます。
+- 複数行の文の欄（`TextAreaField`）の高さは、`length` で2つの大きさから選びます。`"short"`（既定。2〜6行。作業内容・補足など）と `"long"`（6〜16行。募集要項・問い合わせの本文など、貼り付けや長い本文を書く欄）です。行数は文の長さで最小と最大の間を伸び縮みし、欄ごとに数を渡しません。
 - 選択肢や入力範囲で防げる誤りは、共通の入力欄を使って防ぎます。たとえば終了日に開始日より前の日を選べないようにする場合は、`RangeField` の終了側に `disabledDate` を渡します。
 - `RangeField` と `RangeListField` は、開始・終了・付随する操作の順序を共有します。入力欄には共通の最小幅を確保し、収まらない欄や操作は次の行へ折り返します。
 - 利用者が変えられない値は、変えられない表示にして防ぎます。`RangeField` の開始・終了の欄は `disabled`、3つ目の場所のチェックは `check.disabled` を指定します。

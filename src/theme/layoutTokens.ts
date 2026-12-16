@@ -39,6 +39,7 @@ export function resolveLayoutTokens(layoutTokens?: LayoutTokens): DesignValues {
       headingToBody: gap(spacing?.headingToBody, panel.headingToBody),
       betweenActions: gap(spacing?.betweenActions, panel.betweenActions),
       relatedContent: gap(spacing?.relatedContent, panel.relatedContent),
+      betweenButtons: gap(spacing?.betweenButtons, panel.betweenButtons),
     },
     form: {
       labelGap: gap(spacing?.formLabelGap, form.labelGap),

@@ -20,6 +20,9 @@ export type ScrollbarColors = {
 /** antdの token のうち、値が数のものの名前（例: marginXXS、fontSize） */
 export type NumericTokenName = { [K in keyof GlobalToken]-?: GlobalToken[K] extends number ? K : never }[keyof GlobalToken];
 
+/** 複数行の文の欄の大きさ。short は既定、long は長い本文を書く欄 */
+export type TextAreaLength = "short" | "long";
+
 export type DesignValues = {
   /** 明と暗のantdのテーマ */
   theme: { light: ThemeValues; dark: ThemeValues };
@@ -72,6 +75,19 @@ export type DesignValues = {
     /** 「ほかの絞り込み」の吹き出しを、画面の幅からこの分（px）だけ狭くする */
     filterPopoverViewportGutter: number;
     /** 空の表の案内 */
+    /** 初回読み込みの仮の行（DataTableSkeleton） */
+    skeleton: {
+      /** 識別の列（先頭の短い列）の灰色の棒の幅の下限（px） */
+      idBarMinWidth: number;
+      /** 識別の列の灰色の棒の幅の上限（px） */
+      idBarMaxWidth: number;
+      /** 列の幅が数でないときの、識別の列の灰色の棒の幅（px） */
+      idBarDefaultWidth: number;
+      /** 識別の列の灰色の棒を、列の幅からこの分（px）だけ狭くする */
+      idBarInset: number;
+      /** ページ送りの件数の位置に出す灰色の棒の幅（px） */
+      totalWidth: number;
+    };
     empty: {
       /** 案内の幅の上限（px） */
       maxWidth: number;
@@ -100,6 +116,8 @@ export type DesignValues = {
     betweenActions: number;
     /** 操作や入力部品とその補足の間隔（px） */
     relatedContent: number;
+    /** 横に並んだボタン同士の間隔（px）。パネルの見出しの右、画面の右上、画面の下の保存 */
+    betweenButtons: number;
   };
   /** フォームの縦方向の余白（px） */
   form: {
@@ -112,8 +130,11 @@ export type DesignValues = {
     pairMinWidth: { default: number; date: number };
     /** 開始と終了の組の欄の間（antdの token の名前） */
     pairGapToken: NumericTokenName;
-    /** 複数行の文の欄の既定の行数（最小と最大。間は文の長さで伸び縮みする） */
-    textAreaRows: { minRows: number; maxRows: number };
+    /**
+     * 複数行の文の欄の大きさごとの行数（最小と最大。間は文の長さで伸び縮みする）。
+     * short は既定（作業内容・補足など）、long は貼り付けや長い本文を書く欄（募集要項・問い合わせの本文など）
+     */
+    textAreaRows: Record<TextAreaLength, { minRows: number; maxRows: number }>;
     /** 日付・月・時刻の欄の表示の形（dayjs の書式） */
     formats: { date: string; month: string; time: string };
   };

@@ -55,6 +55,28 @@ async function auditActionPlacement(main, type, width) {
       assert.ok(layout.firstMargin === 0 && layout.lastMargin === 0, "本文の最初と最後の要素は外側の余白で見出しやパネルの下を広げない");
     }
     assert.equal(await content.locator("[data-page-actions]").count(), 0, "パネル構成型に画面単位のボタンを置かない");
+  } else if (type === "split-panels") {
+    // 2対1の段組み: 列の間は pageGutter、列の中のパネル同士は betweenPanels（どちらも既定16px）。1200px未満は縦に並べる
+    const layout = await content.evaluate((row) => {
+      const [main, side] = [row.querySelector("[data-split-main]"), row.querySelector("[data-split-side]")];
+      const [mainBox, sideBox] = [main.getBoundingClientRect(), side.getBoundingClientRect()];
+      const mainPanels = [...main.firstElementChild.children].map((panel) => panel.getBoundingClientRect());
+      return {
+        columnGap: sideBox.left + parseFloat(getComputedStyle(side).paddingLeft) - (mainBox.right - parseFloat(getComputedStyle(main).paddingRight)),
+        ratio: (mainBox.width) / (mainBox.width + sideBox.width),
+        stacked: sideBox.top >= mainBox.bottom,
+        panelGap: mainPanels[1].top - mainPanels[0].bottom,
+      };
+    });
+    if (width >= 1200) {
+      assert.ok(!layout.stacked && Math.abs(layout.columnGap - 16) <= 1 && Math.abs(layout.ratio - 2 / 3) < 0.01, "2対1の段組みは列の間を16pxにし、左を約2/3にする");
+    } else {
+      assert.ok(layout.stacked, "1200px未満は2列を縦に並べる");
+    }
+    assert.ok(Math.abs(layout.panelGap - 16) <= 1, "列の中のパネル同士は16pxで分ける");
+    const special = content.locator("[data-special-panel]");
+    assert.equal(await special.count(), 1);
+    assert.equal(await special.getByRole("heading").count(), 0, "特殊パネルの枠は見出しを持たない");
   } else {
     const actions = content.locator("[data-page-actions]");
     await actions.getByRole("button", { name: "追加", exact: true }).waitFor();
@@ -438,6 +460,22 @@ const pages = [
       await page.keyboard.press("Enter");
       await main.locator('[data-screen-type="list"]').waitFor();
       await openMenu(page, "この例について");
+    },
+  },
+  {
+    id: "home-sample",
+    route: "/home-sample",
+    label: "ホームの例",
+    type: "split-panels",
+    async check(page, main) {
+      // 読むだけの文のダイアログ（useNotice）は、文字の文の改行を保つ
+      await panelWithTitle(main, "お知らせ").getByRole("cell", { name: "年末年始は休館します。", exact: true }).click();
+      const dialog = page.getByRole("dialog");
+      const text = dialog.locator("[data-notice-text]");
+      await text.waitFor();
+      assert.equal(await text.evaluate((element) => getComputedStyle(element).whiteSpace), "pre-wrap", "知らせの文は改行を保つ");
+      await dialog.getByRole("button", { name: "閉じる", exact: true }).last().click();
+      await dialog.waitFor({ state: "hidden" });
     },
   },
   {

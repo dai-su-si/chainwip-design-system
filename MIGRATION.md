@@ -55,6 +55,17 @@ v0.19 系では、標準の一覧とパネルを共通部品で組みます。�
 </Form>
 ```
 
+## v0.47.0 で置き換えた口
+
+v0.47.0 から、見た目の値を画面ごとに書かず、共通の大きさと部品から選びます。
+
+| 前に使っていたもの | 今の組み方 |
+| --- | --- |
+| `TextAreaField` の `rows={{ minRows, maxRows }}` | `length` に `"short"`（既定。省ける）か `"long"` を渡します。行数は大きさごとの共通の値です。 |
+| ページ送りのない子リストの `ManagedListPage` に渡した `pagination={{ page: 1, pageSize: 件数, onChange: () => {} }}` | `pagination` を省きます。 |
+| antd の `Row`・`Col`（左16・右8）で組んだ2列の画面と、見出しのない antd の `Card` | `SplitPanelPage` の `main`・`side` と `SpecialPanel` に置き換えます。列の間とパネル同士の間は共通トークンです。 |
+| `useNotice` の文を `style={{ whiteSpace: "pre-wrap" }}` で包んだもの | 文を文字のまま渡します。改行は部品が保ちます。 |
+
 ## サイドメニューの権限
 
 v0.21.1 から、`Sidebar.grantedPermissions` で項目の `permissions` による出し分けを共通の枠が行います。利用側で権限に応じて `hidden` を書き換えていた場合は、その処理を取り除きます。各項目に必要な権限を `permissions` に、利用者が持つ権限を `grantedPermissions` に渡します。使い方は [サイドメニュー](README.md#サイドメニュー) を参照してください。

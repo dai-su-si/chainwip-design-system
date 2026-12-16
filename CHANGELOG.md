@@ -1,5 +1,21 @@
 # リリースノート
 
+## v0.47.0
+
+見た目の値を部品の中の直書きでなく共通トークンから読む形にそろえ、利用側が代わりの形を書いていたところに口と部品を足しました。
+
+- 横に並んだボタン同士の間を、共通トークン `panel.betweenButtons`（`layoutTokens.spacing.betweenButtons`。既定12px）にしました。パネルの見出しの右（`HeadedCard.actions`・`extra`）は 8px→12px に変わります。画面の右上（`PanelPage.actions`）と画面の下の保存（`PanelPage.save`・`BarePanelPage`）は 12px のままです。前は部品ごとに `marginXS` と `marginSM` に分かれていました。
+- `HeadedCard.notice` の帯の下を、コメントのとおり欄と欄の間（`form.itemGap`。既定20px）にしました（24px→20px）。`PanelNote` の下（本文の直下で後ろに要素があるとき）も同じ間にしました（16px→20px）。
+- `BarePanelPage`: パネル同士の間を `panel.betweenPanels` で読むようにしました（既定16pxのまま）。見出しの下の antd の余白（0.5em）を消し、見出しから最初のパネルまでを `betweenPanels` だけにしました（約26px→16px）。
+- `BaseFormModal`: 題から最初の欄までを、`panel.headingToBody` で読むようにしました（antd の題の下の余白を消し、本文の上の余白で取ります。既定24pxのまま）。
+- 直書きの値をトークンへ移しました（値は変わりません）: 一覧の絞り込みの行と表の間（`20px`→antd の `marginMD`）、空の表の補足の文の `fontWeight: 400`（指定を消し、親の太さを使う）、読み込み中の灰色の棒の幅（`list.skeleton`）、画像付きのカードの枠の線（`1px`→`lineWidth`）。
+- `useNotice`: 文を文字で渡すと、改行をそのまま出すようにしました。前は改行が1行につながり、利用側が `style` の `whiteSpace` で包んでいました。
+- `ManagedListPage`: `pagination` を省けるようにしました。省くとページ送りを出さず、渡した行をすべて出します。前は、ページ送りのない子リストでも空の `onChange` を渡していました。
+- `TextAreaField`: 欄の高さを、`rows`（数）でなく `length`（`"short"`・`"long"`）で選ぶようにしました。`"short"` は既定で2〜6行、`"long"` は6〜16行です（`field.textAreaRows`）。前は欄ごとに行数を渡し、利用側で値が分かれていました。
+- 部品を2つ足しました。`SplitPanelPage`（左に約2/3、右に約1/3の2列にパネルを並べる画面枠。1200px未満は縦に並べる。列の間は `pageGutter`、列の中のパネル同士は `betweenPanels`）と、`SpecialPanel`（見出しを持たない特殊パネルの枠）です。
+- 見本: 「ホームの例」（`/home-sample`）を足し、`SplitPanelPage`・`SpecialPanel` と、`useNotice` の改行を `example:audit` で確かめるようにしました。入力の例の「貸出の注意」は `length="long"`、図書のダイアログの「メモ」は既定の大きさにしました。
+- 移行: `TextAreaField` の `rows` を `length` に置き換えてください（互換性を破る変更）。ほかは利用側の作業はありません。ページ送りのない子リストの空の `pagination`、`useNotice` の文の `whiteSpace` の包み、antd の `Row`・`Col`・`Card` で組んだ2列の画面は、[移行ガイド](MIGRATION.md)のとおり消せます。
+
 ## v0.46.0
 
 - 一覧管理の選択肢の検索欄（`ManagedListFilter` の `kind: "select"`）に、`search` を足しました。`search: true` を渡すと、語を入れて表示名で候補を絞れます（入力欄の `SelectField` の `search` と同じ動き）。前は、選択肢が数百ある欄（業務の分類の辞書など）でも、一覧を送って探すしかありませんでした。省いたときは前と同じです。

@@ -4,6 +4,7 @@
 export { ThemeProvider } from "./theme/ThemeProvider";
 export type { ThemeProviderProps, SidebarBackground } from "./theme/ThemeProvider";
 export type { LayoutTokens } from "./theme/layoutTokens";
+export type { TextAreaLength } from "./theme/designValues";
 export { Theme as ThemeIcon } from "./icons/Theme";
 
 // 画面の枠
@@ -53,10 +54,14 @@ export { PanelPage } from "./edit/PanelPage";
 export { BarePanelPage } from "./edit/BarePanelPage";
 export type { BarePanelPageProps } from "./edit/BarePanelPage";
 export type { PageAction, PageSave, PanelPageContent, PanelPageProps } from "./edit/PanelPage";
+export { SplitPanelPage } from "./edit/SplitPanelPage";
+export type { SplitPanelPageProps } from "./edit/SplitPanelPage";
 export { PanelGroup } from "./edit/PanelGroup";
 export type { PanelGroupProps } from "./edit/PanelGroup";
 export { HeadedCard } from "./edit/HeadedCard";
 export type { HeadedCardProps, PanelAction } from "./edit/HeadedCard";
+export { SpecialPanel } from "./edit/SpecialPanel";
+export type { SpecialPanelProps } from "./edit/SpecialPanel";
 export { PanelNote } from "./edit/PanelNote";
 export type { PanelNoteProps } from "./edit/PanelNote";
 export { ActionPanel } from "./edit/ActionPanel";

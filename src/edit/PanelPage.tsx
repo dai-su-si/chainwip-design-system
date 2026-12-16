@@ -1,4 +1,4 @@
-import { Button, Col, Flex, Row, theme } from "antd";
+import { Button, Col, Flex, Row } from "antd";
 import type { ReactNode } from "react";
 import { useDesignValues } from "../theme/designValues";
 
@@ -38,8 +38,7 @@ export type PanelPageProps = {
 
 /** パネル構成型の画面枠。操作は各パネルが持ち、画面全体に効く操作だけを列の右上に、画面全体の保存だけを最後のパネルの下に置く。 */
 export function PanelPage({ children, panels = "standard", actions, save }: PanelPageProps) {
-  const { token } = theme.useToken();
-  const { panel: { pageGutter, betweenPanels }, panelLayout: { preferredMinWidth } } = useDesignValues();
+  const { panel: { pageGutter, betweenPanels, betweenButtons }, panelLayout: { preferredMinWidth } } = useDesignValues();
   // Col の幅には左右の gutter が含まれるため、本文に確保する幅に加える。幅が要るパネルを持つ画面はコンテンツ幅を使う。
   const columnWidth = panels === "wide" ? "100%" : `max(min(100%, ${preferredMinWidth + pageGutter}px), 66.6666667%)`;
   return (
@@ -47,7 +46,7 @@ export function PanelPage({ children, panels = "standard", actions, save }: Pane
       <Col style={{ flex: "0 0 auto", width: columnWidth }}>
         <Flex data-panel-column="" vertical gap={betweenPanels}>
           {actions?.length ? (
-            <Flex data-page-actions="" justify="end" gap={token.marginSM}>
+            <Flex data-page-actions="" justify="end" gap={betweenButtons}>
               {actions.map((action) => (
                 <Button
                   key={action.key}
@@ -64,7 +63,7 @@ export function PanelPage({ children, panels = "standard", actions, save }: Pane
           {children}
           {save ? (
             // 押したときだけ保存する。送信のボタンにすると、欄で Enter を押したときに途中のまま保存されるため
-            <Flex data-page-save="" gap={token.marginSM}>
+            <Flex data-page-save="" gap={betweenButtons}>
               <Button type="primary" loading={save.saving} aria-busy={save.saving || undefined} onClick={save.saving ? undefined : save.onSave}>
                 保存
               </Button>

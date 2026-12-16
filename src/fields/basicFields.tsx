@@ -6,6 +6,7 @@ import type { Dayjs } from "dayjs";
 import { useId } from "react";
 import type { ReactNode } from "react";
 import { useDesignValues } from "../theme/designValues";
+import type { TextAreaLength } from "../theme/designValues";
 import { controlElement, itemProps } from "./fieldBase";
 import type { ControlCommon, ControlOptions, FieldBaseProps } from "./fieldBase";
 
@@ -26,8 +27,11 @@ export function TextField<Values = Store>({ placeholder, disabled, maxLength, sh
 export type TextAreaFieldProps<Values = Store> = Omit<FieldBaseProps<Values>, "label"> &
   Omit<ControlCommon, "ariaLabel"> &
   ControlOptions["text"] & {
-    /** 行数（最小と最大）。既定は values.field.textAreaRows */
-    rows?: { minRows: number; maxRows: number };
+    /**
+     * 欄の大きさ。short（既定。作業内容・補足など）か long（募集要項・問い合わせの本文など、貼り付けや長い本文を書く欄）。
+     * 行数は大きさごとに共通の値（values.field.textAreaRows）を使い、欄ごとに数を渡さない
+     */
+    length?: TextAreaLength;
     /**
      * 検査のきっかけ（antd の Form.Item の validateTrigger）。[] を渡すと、打つたびには検査せず、保存を押したときだけ検査する。
      * 既定は antd のまま（打つたびに検査する）
@@ -52,7 +56,7 @@ export type TextAreaFieldProps<Values = Store> = Omit<FieldBaseProps<Values>, "l
 export function TextAreaField<Values = Store>({
   placeholder,
   disabled,
-  rows,
+  length = "short",
   maxLength,
   showCount,
   ariaLabel,
@@ -80,7 +84,7 @@ export function TextAreaField<Values = Store>({
         placeholder={placeholder}
         disabled={disabled}
         aria-label={ariaLabel}
-        autoSize={rows ?? values.textAreaRows}
+        autoSize={values.textAreaRows[length]}
         maxLength={maxLength}
         showCount={showCount}
         styles={countInside}

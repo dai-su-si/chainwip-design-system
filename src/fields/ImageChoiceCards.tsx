@@ -140,7 +140,7 @@ export function ImageChoiceCards<V extends string = string>(props: ImageChoiceCa
             style={{
               minWidth: 0,
               borderColor: selected ? token.colorPrimary : undefined,
-              boxShadow: selected ? `0 0 0 1px ${token.colorPrimary}` : undefined,
+              boxShadow: selected ? `0 0 0 ${token.lineWidth}px ${token.colorPrimary}` : undefined,
               outline:
                 focusVisible === i
                   ? `${token.lineWidthFocus}px solid ${token.colorPrimaryBorder}`
@@ -188,7 +188,7 @@ export function ImageChoiceCards<V extends string = string>(props: ImageChoiceCa
                           maxWidth: "100%",
                           objectFit: "contain",
                           background: token.colorBgContainer,
-                          boxShadow: `0 0 0 1px ${token.colorBorderSecondary}`,
+                          boxShadow: `0 0 0 ${token.lineWidth}px ${token.colorBorderSecondary}`,
                         },
                         cover: {
                           inset: "auto",

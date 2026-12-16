@@ -1,6 +1,7 @@
-import { Form, Modal, theme } from "antd";
+import { Form, Modal } from "antd";
 import type { FormInstance } from "antd/es/form";
 import type { ReactNode } from "react";
+import { useDesignValues } from "../theme/designValues";
 
 export type BaseFormModalProps<TValues> = {
   open: boolean;
@@ -28,7 +29,7 @@ export function BaseFormModal<TValues>({
   onFinish,
   children,
 }: BaseFormModalProps<TValues>) {
-  const { token } = theme.useToken();
+  const { headingToBody } = useDesignValues().panel;
 
   return (
     <Modal
@@ -41,10 +42,10 @@ export function BaseFormModal<TValues>({
       onOk={() => form.submit()}
       confirmLoading={confirmLoading}
       forceRender={forceRender}
+      // 題から最初の欄までは、パネルの見出しと本文の間（headingToBody）と同じにする。antd の題の下の余白は消し、本文の上の余白だけで取る
       styles={{
-        body: {
-          paddingTop: token.padding,
-        },
+        header: { marginBottom: 0 },
+        body: { paddingTop: headingToBody },
       }}
     >
       <Form form={form} layout="vertical" scrollToFirstError onFinish={onFinish}>

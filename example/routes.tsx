@@ -1,10 +1,11 @@
-import { BookOpen, Info, SquarePen, Tag } from "lucide-react";
+import { BookOpen, House, Info, SquarePen, Tag } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import type { MenuItem } from "chainwip-design-system";
 import { AboutPage } from "./AboutPage";
 import { BooksPage } from "./BooksPage";
 import { FieldsPage } from "./FieldsPage";
+import { HomeSamplePage } from "./HomeSamplePage";
 import { ManagedBooksPage } from "./ManagedBooksPage";
 import { TagSamplesPage } from "./TagSamplesPage";
 
@@ -26,6 +27,7 @@ export const routes: readonly Route[] = [
     render: ({ url }) => <ManagedBooksPage scenarioParam={url.searchParams.get("state")} />,
   },
   { path: "/tag-samples", label: "タグの見本", icon: Tag, render: () => <TagSamplesPage /> },
+  { path: "/home-sample", label: "ホームの例", icon: House, render: ({ navigate }) => <HomeSamplePage onOpenBooks={() => navigate(booksPath)} /> },
 ];
 
 export const menus: MenuItem[] = routes.map(({ path, label }, index) => ({

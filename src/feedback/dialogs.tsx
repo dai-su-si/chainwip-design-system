@@ -47,12 +47,16 @@ export function useConfirmDanger() {
   };
 }
 
-/** 続けられない理由・読むだけの文のダイアログを開く関数。「閉じる」はここだけに書く */
+/**
+ * 続けられない理由・読むだけの文のダイアログを開く関数。「閉じる」はここだけに書く。
+ * 文字の content は改行を保って出す（利用者が書いた問い合わせやお知らせの全文を、書いたとおりの行で読めるようにする）
+ */
 export function useNotice() {
   const dialog = useDialog();
   return useMemo(() => {
     const open = (kind: "warning" | "info") => (title: ReactNode, content: ReactNode) => {
-      dialog[kind]({ title, content, okText: "閉じる" });
+      const body = typeof content === "string" ? <div data-notice-text="" style={{ whiteSpace: "pre-wrap" }}>{content}</div> : content;
+      dialog[kind]({ title, content: body, okText: "閉じる" });
     };
     return { warning: open("warning"), info: open("info") };
   }, [dialog]);

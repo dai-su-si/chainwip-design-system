@@ -221,7 +221,7 @@ export function FieldsPage() {
           <TextAreaField<LoanValues>
             name="caution"
             ariaLabel="貸出の注意"
-            rows={{ minRows: 6, maxRows: 24 }}
+            length="long"
             maxLength={2000}
             validateTrigger={[]}
             rules={[{ max: 2000, message: "2000文字以内で書いてください。" }]}

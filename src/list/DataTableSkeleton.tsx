@@ -5,6 +5,10 @@ import type { GlobalToken } from "antd/es/theme/interface";
 import type { ComponentPropsWithoutRef, CSSProperties } from "react";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { MANAGED_ROW_ACTIONS_KEY, rowButtonOverhang } from "./columnKinds";
+import { useDesignValues } from "../theme/designValues";
+import type { DesignValues } from "../theme/designValues";
+
+type SkeletonValues = DesignValues["list"]["skeleton"];
 
 /** 文字1行の高さ（表のセルの行の高さ） */
 function lineHeightPx(token: GlobalToken): number {
@@ -78,11 +82,12 @@ function cellJustify(align: ColumnType<object>["align"]): CSSProperties["justify
 function mapSkeletonColumn<RecordType extends object>(
   col: ColumnType<RecordType> | ColumnGroupType<RecordType>,
   token: GlobalToken,
+  values: SkeletonValues,
 ): ColumnType<RecordType> | ColumnGroupType<RecordType> {
   if (isColumnGroup(col)) {
     return {
       ...col,
-      children: col.children.map((child) => mapSkeletonColumn(child, token)),
+      children: col.children.map((child) => mapSkeletonColumn(child, token, values)),
     };
   }
 
@@ -121,7 +126,9 @@ function mapSkeletonColumn<RecordType extends object>(
       }
 
       const id = isIdColumn(c);
-      const idBarMax = typeof c.width === "number" ? Math.max(28, Math.min(c.width - 10, 52)) : 40;
+      const idBarMax = typeof c.width === "number"
+        ? Math.max(values.idBarMinWidth, Math.min(c.width - values.idBarInset, values.idBarMaxWidth))
+        : values.idBarDefaultWidth;
       return (
         <div
           style={{
@@ -139,7 +146,7 @@ function mapSkeletonColumn<RecordType extends object>(
             block={!id}
             styles={{
               root: {
-                minWidth: id ? "min(28px, 100%)" : 0,
+                minWidth: id ? `min(${values.idBarMinWidth}px, 100%)` : 0,
                 maxWidth: id ? `min(${idBarMax}px, 100%)` : "100%",
               },
               content: {
@@ -181,6 +188,7 @@ export function DataTableSkeleton<RecordType extends object = object>({
   rowCount,
 }: DataTableSkeletonProps<RecordType>) {
   const { token } = theme.useToken();
+  const skeletonValues = useDesignValues().list.skeleton;
   const frameRef = useRef<HTMLDivElement>(null);
   const rowH = rowHeight(size, token);
   const [measuredRows, setMeasuredRows] = useState(() => initialRowCount(scroll, rowH));
@@ -234,8 +242,8 @@ export function DataTableSkeleton<RecordType extends object = object>({
   const effectiveRowCount = rowCount ?? measuredRows;
 
   const skeletonColumns = useMemo(
-    () => columns?.map((col) => mapSkeletonColumn(col, token)) ?? [],
-    [columns, token],
+    () => columns?.map((col) => mapSkeletonColumn(col, token, skeletonValues)) ?? [],
+    [columns, token, skeletonValues],
   );
 
   const skeletonData = useMemo(
@@ -263,10 +271,10 @@ export function DataTableSkeleton<RecordType extends object = object>({
       disabled: true,
       showSizeChanger: true,
       showTotal: () => (
-        <Skeleton.Input active size="small" style={{ width: 88, height: token.fontSize }} />
+        <Skeleton.Input active size="small" style={{ width: skeletonValues.totalWidth, height: token.fontSize }} />
       ),
     };
-  }, [pagination, token.fontSize]);
+  }, [pagination, token.fontSize, skeletonValues.totalWidth]);
 
   const selection =
     rowSelection != null

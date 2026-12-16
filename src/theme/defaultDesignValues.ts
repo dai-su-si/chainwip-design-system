@@ -90,6 +90,7 @@ export const defaultDesignValues: DesignValues = {
     moreFiltersReserve: 40,
     filterPopoverMaxWidth: 360,
     filterPopoverViewportGutter: 32,
+    skeleton: { idBarMinWidth: 28, idBarMaxWidth: 52, idBarDefaultWidth: 40, idBarInset: 10, totalWidth: 88 },
     empty: { maxWidth: 360, iconBoxSize: 44, iconSize: 22, iconStrokeWidth: 1.75 },
   },
   panelLayout: { preferredMinWidth: 640 },
@@ -99,13 +100,14 @@ export const defaultDesignValues: DesignValues = {
     headingToBody: 24,
     betweenActions: 16,
     relatedContent: 8,
+    betweenButtons: 12,
   },
   form: { labelGap: 8, itemGap: 20 },
-  // 開始・終了の組の幅と余白、複数行の文の行数、日付・月・時刻の表示書式
+  // 開始・終了の組の幅と余白、複数行の文の大きさごとの行数、日付・月・時刻の表示書式
   field: {
     pairMinWidth: { default: 136, date: 160 },
     pairGapToken: "margin",
-    textAreaRows: { minRows: 2, maxRows: 6 },
+    textAreaRows: { short: { minRows: 2, maxRows: 6 }, long: { minRows: 6, maxRows: 16 } },
     formats: { date: "YYYY-MM-DD（dd）", month: "YYYY年M月", time: "HH:mm" },
   },
   imageChoiceCards: {

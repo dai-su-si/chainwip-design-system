@@ -3,7 +3,7 @@ body {
   margin: 0;
 }
 
-/* スクロールバーの共通設定は ThemeProvider が CSS 変数として適用する。 */
+/* スクロールバーとフォームの欄の間の共通設定は ThemeProvider が CSS 変数として適用する。 */
 
 /* Firefox */
 * {
@@ -61,9 +61,10 @@ body {
   margin-bottom: 0;
 }
 
-/* パネルの説明と補足の文（PanelNote）は、本文の直下では段落と同じ下の余白を持ち、中の最後の段落の余白は重ねない */
+/* パネルの説明と補足の文（PanelNote）は、本文の直下では、欄と欄の間（フォームの itemGap。HeadedCard.notice の帯の下と同じ）の下の余白を持ち、
+   中の最後の段落の余白は重ねない */
 [data-headed-card-body] > [data-panel-note]:not(:last-child) {
-  margin-bottom: 1em;
+  margin-bottom: var(--app-form-item-gap);
 }
 
 [data-panel-note] > :first-child {

@@ -76,7 +76,8 @@ export type ManagedListPageProps<Row> = SearchProps & {
   rowKey: (row: Row) => string;
   columns: readonly ManagedListColumn<Row>[];
   data: ManagedListData<Row>;
-  pagination: { page: number; pageSize: number; onChange: (page: number, pageSize: number) => void; showSizeChanger?: boolean };
+  /** ページ送り。省くと、ページ送りを出さずにすべての行を出す（パネルの中の、件数の少ない子リストなど） */
+  pagination?: { page: number; pageSize: number; onChange: (page: number, pageSize: number) => void; showSizeChanger?: boolean };
   emptyText?: string;
   sort?: { value: ManagedListSort | null; onChange: (value: ManagedListSort | null) => void };
   onAdd?: () => void;
@@ -357,7 +358,8 @@ export function ManagedListPage<Row extends object>({
   if (data.status === "error") return <LoadError error={data.error ?? new Error("")} what={data.what ?? "一覧"} />;
 
   return (
-    <section aria-label="一覧管理" className="chainwip-managed-list" data-screen-type="list">
+    // 絞り込みの行と表の間は antd の marginMD
+    <section aria-label="一覧管理" className="chainwip-managed-list" data-screen-type="list" style={{ gap: token.marginMD }}>
       <ListToolbar filters={filters} onSearch={onSearch} onAdd={onAdd} />
       <div role="status" className="chainwip-managed-list__status">
         {loading ? "一覧を読み込み中です" : refreshing ? "一覧を更新中です" : ""}
@@ -369,7 +371,7 @@ export function ManagedListPage<Row extends object>({
           loading={loading}
           aria-busy={refreshing}
           locale={emptyText === undefined ? undefined : { emptyText }}
-          pagination={result && (result.total > pagination.pageSize || pagination.page > 1) ? {
+          pagination={result && pagination && (result.total > pagination.pageSize || pagination.page > 1) ? {
             total: result.total,
             current: pagination.page,
             pageSize: pagination.pageSize,

@@ -52,7 +52,6 @@ export function DataTableEmpty(): ReactElement {
         <span
           style={{
             fontSize: token.fontSize,
-            fontWeight: 400,
             color: token.colorTextSecondary,
             lineHeight: token.lineHeight,
           }}

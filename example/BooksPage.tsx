@@ -137,7 +137,7 @@ export function BooksPage() {
         <TextField<BookInput> name="title" label="書名" rules={[{ required: true, message: "書名を入れてください" }]} />
         <SelectField<BookInput, BookStatus> name="status" label="状態" options={OPTIONS} />
         <TagCloudField<BookInput, Genre> name="genres" label="分野" options={GENRE_GROUPS} placeholder="分野を検索して選ぶ" ariaLabel="分野" />
-        <TextAreaField<BookInput> name="note" label="メモ" rows={{ minRows: 3, maxRows: 3 }} />
+        <TextAreaField<BookInput> name="note" label="メモ" />
       </BaseFormModal>
     </>
   );
