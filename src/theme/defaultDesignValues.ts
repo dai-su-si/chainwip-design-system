@@ -86,7 +86,7 @@ export const defaultDesignValues: DesignValues = {
     shortColumnEm: 9,
     longColumnMinEm: 7,
     actionsColumnWidth: 60,
-    filterValueWidth: 220,
+    filterWidth: 220,
     moreFiltersReserve: 40,
     filterPopoverMaxWidth: 360,
     filterPopoverViewportGutter: 32,

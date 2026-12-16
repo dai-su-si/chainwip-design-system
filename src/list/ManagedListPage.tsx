@@ -94,11 +94,15 @@ function filterLabelWidth(label: string, fontSize: number): number {
   return Array.from(label).length * fontSize;
 }
 
-/** 絞り込みの欄の幅。値の部分の共通の幅に、前に出す名前の幅を足す */
+/** 絞り込みの欄の幅。共通の幅にそろえ、名前（placeholder）が収まらないときだけ、名前・左右の余白・右端のボタン・消すボタン・アイコンの分まで広げる */
 function useFilterWidth(): (filter: ManagedListFilter) => number {
   const { token } = theme.useToken();
-  const valueWidth = useDesignValues().list.filterValueWidth;
-  return (filter) => valueWidth + filterLabelWidth(filter.label, token.fontSize) + token.paddingXS;
+  const width = useDesignValues().list.filterWidth;
+  return (filter) => {
+    const icon = filter.kind === "select" && filter.icon ? token.fontSize + token.paddingXS : 0;
+    const needed = filterLabelWidth(filter.label, token.fontSize) + token.paddingSM * 2 + token.controlHeight + token.fontSize + token.paddingXS + icon;
+    return Math.max(width, needed);
+  };
 }
 
 function FilterControl({
@@ -117,13 +121,8 @@ function FilterControl({
   const { token } = theme.useToken();
   const style = { width, maxWidth: "100%" };
   const Icon = filter.kind === "select" ? filter.icon : undefined;
-  // 選択肢・年月の欄は、選んだ後も何で絞っているかが分かるよう、名前を値の前に出し続ける。テキストの欄は、打った文字と名前がつながって読めないよう placeholder にする
-  const prefix = (
-    <span style={{ display: "inline-flex", alignItems: "center", gap: token.paddingXS, color: token.colorTextPlaceholder, whiteSpace: "nowrap" }}>
-      {Icon && <Icon size={token.fontSize} aria-hidden />}
-      {filter.label}
-    </span>
-  );
+  // 欄の名前は3種類とも placeholder で出す。値の前に出し続けると、打った文字・選んだ値が名前の続きに読めるため
+  const prefix = Icon ? <Icon size={token.fontSize} color={token.colorTextPlaceholder} aria-hidden /> : undefined;
 
   if (filter.kind === "select") {
     return (
@@ -134,6 +133,7 @@ function FilterControl({
         disabled={filter.disabled}
         allowClear={!filter.disabled}
         showSearch={filter.search ? { optionFilterProp: "label" } : undefined}
+        placeholder={filter.label}
         prefix={prefix}
         style={style}
         onChange={(next: string | undefined) => onApply(next ?? "")}
@@ -147,8 +147,7 @@ function FilterControl({
         aria-label={filter.label}
         picker="month"
         format="YYYY年M月"
-        placeholder=""
-        prefix={prefix}
+        placeholder={filter.label}
         value={selectedMonth?.format("YYYY-MM") === value ? selectedMonth : null}
         disabled={filter.disabled}
         allowClear={!filter.disabled}
