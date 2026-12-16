@@ -1,5 +1,18 @@
 # リリースノート
 
+## v0.51.0
+
+開発と見本に使う依存を最新にそろえました。部品の見た目・振る舞い・公開の口は変えていません。見本の Vite と TypeScript の世代を上げたため、版を v0.51.0 にしました。
+
+- 見本: Vite を 7.3.7 から 8.4.4 に、`@vitejs/plugin-react` を 5.2.0 から 6.3.1 に上げました。CEP v10 の vite-plus（中の Vite は 8.4 系）と同じ世代です。`example/vite.config.ts` は今の書き方のままで、直す所はありませんでした。
+- 型検査: TypeScript を 5.9.3 から 7.0.2 に上げました。CEP v10 と同じ版です。`tsconfig.json` と `example/tsconfig.json` は、TypeScript 7 で誤りも廃止の警告も出ないため、そのままです。
+- そのほかの開発用の依存: `lucide-react` 1.67.0→1.93.0、`playwright` 1.64.1→1.66.0、`@types/react` 19.3.0→19.3.4、`@fontsource-variable/noto-sans-jp` 5.3.1→5.3.2。`devDependencies` の下限も、入っている版に上げました（`react`・`react-dom` ^19.3.1、`@types/react-dom` ^19.3.0）。`antd` 6.7.4・`@ant-design/icons` 6.3.4・`dayjs` 1.11.23・`react` 19.3.1 は、もとから最新でした。
+- 使っていない依存: `package.json` の依存を1つずつ `src/`・`example/`・設定で調べ、すべて使っていたため、消したものはありません。
+- `peerDependencies`: 変えていません。利用側に求める版は v0.50.0 と同じです。
+- `npm audit`: 上げる前も後も0件です。
+- 確かめ: `npm run typecheck` と、`npm run example:audit`（1280px・390px のすべての画面と検索欄の状態22枚、コンソールの警告と誤り）が合格しました。
+- 移行: 利用側の作業はありません。見本を動かす人は、Playwright 1.66 のブラウザーを `npx playwright install --only-shell chromium` で入れてください。
+
 ## v0.50.0
 
 画面の上部に出す知らせの口 `useToast` を足し、上部の知らせをここから出す形にそろえました。見た目・出る位置・出ている時間は antd の `message` の既定のままで、変えていません。`notifyLifecycle` の1つ目の引数を変えたため、版を v0.50.0 にしました。
