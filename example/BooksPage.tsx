@@ -1,4 +1,4 @@
-import { App, Form } from "antd";
+import { Form } from "antd";
 import { CircleDot } from "lucide-react";
 import { useState } from "react";
 import {
@@ -13,6 +13,7 @@ import {
   TextField,
   useStandardRowActions,
   useFormDialog,
+  useToast,
 } from "chainwip-design-system";
 import type { ManagedListColumn, ManagedListSort, MutationLifecycle } from "chainwip-design-system";
 import { BOOK_STATUSES, EMPTY_BOOK, GENRE_GROUPS, INITIAL_BOOKS, genreLabel } from "./books";
@@ -44,7 +45,7 @@ const COLUMNS: readonly ManagedListColumn<Book>[] = [
 ];
 
 export function BooksPage() {
-  const { message } = App.useApp();
+  const toast = useToast();
   const rowAction = useStandardRowActions();
   const [books, setBooks] = useState<Book[]>(INITIAL_BOOKS);
   const [filters, setFilters] = useState({ title: "", status: "", genre: "" });
@@ -79,19 +80,19 @@ export function BooksPage() {
   function save(input: BookInput) {
     if (dialog.editing) {
       const id = dialog.editing.id;
-      run(notifyLifecycle<BookInput>(message, "book-update", "update", dialog.close), input, () =>
+      run(notifyLifecycle<BookInput>(toast, "book-update", "update", dialog.close), input, () =>
         setBooks((current) => current.map((book) => (book.id === id ? { ...book, ...input } : book))),
       );
     } else {
       const id = crypto.randomUUID();
-      run(notifyLifecycle<BookInput>(message, "book-create", "create", dialog.close), input, () =>
+      run(notifyLifecycle<BookInput>(toast, "book-create", "create", dialog.close), input, () =>
         setBooks((current) => [{ id, ...input }, ...current]),
       );
     }
   }
 
   function remove(book: Book) {
-    run(notifyLifecycle<string>(message, "book-delete", "delete"), book.id, () =>
+    run(notifyLifecycle<string>(toast, "book-delete", "delete"), book.id, () =>
       setBooks((current) => current.filter((item) => item.id !== book.id)),
     );
   }

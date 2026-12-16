@@ -66,6 +66,15 @@ v0.47.0 から、見た目の値を画面ごとに書かず、共通の大きさ
 | antd の `Row`・`Col`（左16・右8）で組んだ2列の画面と、見出しのない antd の `Card` | `SplitPanelPage` の `main`・`side` と `SpecialPanel` に置き換えます。列の間とパネル同士の間は共通トークンです。 |
 | `useNotice` の文を `style={{ whiteSpace: "pre-wrap" }}` で包んだもの | 文を文字のまま渡します。改行は部品が保ちます。 |
 
+## v0.50.0 で置き換えた口
+
+v0.50.0 から、上部の知らせを `useToast` 1つから出します。見た目・出る位置・出ている時間は前と同じです。
+
+| 前に使っていたもの | 今の組み方 |
+| --- | --- |
+| `App.useApp()` の `message`（`message.success(文)`・`message.error({ content, key })`・`message.open({ type, content, key, duration })` など） | `const toast = useToast();` で受け、`toast.success(文)`・`toast.error(文, { key })`・`toast[種類](文, { key, duration })` と書きます。`message.destroy(key)` は `toast.close(key)` です。返り値はありません。 |
+| `notifyLifecycle` の1つ目の引数の `message`（antd の `MessageInstance`） | `useToast` の返り値を渡します。ほかの引数と返り値は同じです。 |
+
 ## サイドメニューの権限
 
 v0.21.1 から、`Sidebar.grantedPermissions` で項目の `permissions` による出し分けを共通の枠が行います。利用側で権限に応じて `hidden` を書き換えていた場合は、その処理を取り除きます。各項目に必要な権限を `permissions` に、利用者が持つ権限を `grantedPermissions` に渡します。使い方は [サイドメニュー](README.md#サイドメニュー) を参照してください。

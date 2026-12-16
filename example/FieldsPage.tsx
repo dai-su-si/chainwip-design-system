@@ -1,7 +1,7 @@
 // 原子の欄の例。入力のパネルの中身を、12種類の原子の欄を上から並べるだけで作る（Form.Item・Row・Col・antd の入力の部品を書かない）。
 // 種類ごとの口（文字数の上限と表示、組全体の説明、複数日付、名前を出さない複数行の文）も見せる。
 // フォームの外で、改行を含む長い文を読むだけで出す表示だけの欄（DisplayField の multiline）も見せる。
-import { App, Form } from "antd";
+import { Form } from "antd";
 import dayjs from "dayjs";
 import type { Dayjs } from "dayjs";
 import {
@@ -20,6 +20,7 @@ import {
   TextAreaField,
   TextField,
   WordListField,
+  useToast,
 } from "chainwip-design-system";
 import type { ImageChoice, RangeRow } from "chainwip-design-system";
 import { GENRE_GROUPS } from "./books";
@@ -104,7 +105,7 @@ const afterStart = (start: Dayjs | null | undefined) => () =>
     : {};
 
 export function FieldsPage() {
-  const { message } = App.useApp();
+  const toast = useToast();
   const [form] = Form.useForm<LoanValues>();
   const openFrom = Form.useWatch("openFrom", form);
   const fromMonth = Form.useWatch("fromMonth", form);
@@ -115,7 +116,7 @@ export function FieldsPage() {
     const now = classForm.getFieldValue("genres") ?? [];
     classForm.setFieldValue("genres", now.includes("astro") ? now : [...now, "astro"]);
   };
-  const savePanel = (title: string) => void message.success(`${title}を保存しました`);
+  const savePanel = (title: string) => toast.success(`${title}を保存しました`);
   return (
     <PanelPage>
       <Form<LoanValues> name="loan" form={form} layout="vertical" initialValues={INITIAL} onFinish={() => savePanel("基本情報")}>

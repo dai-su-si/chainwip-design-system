@@ -1,6 +1,6 @@
 // 追加・保存・削除の知らせ。
 // データの書き方（どのライブラリで送るか）は知らず、使う側の onMutate・onSuccess・onError から呼ばれる形だけを持つ。
-import type { MessageInstance } from "antd/es/message/interface";
+import type { Toast } from "./toast";
 
 /** 誤りを利用者向けの文にする */
 export function errorText(error: unknown, fallback = "処理できませんでした。"): string {
@@ -41,11 +41,12 @@ export type NoticeTexts<TValues, TData = void> = {
 /**
  * 知らせを出すだけの MutationLifecycle。
  * 途中は消えない知らせ（duration 0）を出し、同じ key で終わりの知らせに置き換える。誤りは誤りの文を出す（errorText）。
+ * toast は useToast の返り値を渡す。
  * notice は、追加・保存・削除なら NOTICE_TEXT の種類（"create" など）、ほかの操作なら文（NoticeTexts）を渡す。
  * 画面ごとに同じ形を写していたため、1つにした。onSuccess は、知らせの後にダイアログを閉じるなどに使う
  */
 export function notifyLifecycle<TValues, TData = void>(
-  message: MessageInstance,
+  toast: Toast,
   key: string,
   notice: keyof typeof NOTICE_TEXT | NoticeTexts<TValues, TData>,
   onSuccess?: () => void,
@@ -53,23 +54,20 @@ export function notifyLifecycle<TValues, TData = void>(
   const texts: NoticeTexts<TValues, TData> = typeof notice === "string" ? NOTICE_TEXT[notice] : notice;
   return {
     onMutate: () => {
-      if (texts.loading) message.loading({ content: texts.loading, key, duration: 0 });
+      if (texts.loading) toast.loading(texts.loading, { key, duration: 0 });
     },
     onSuccess: (values, data) => {
       if (texts.success !== undefined) {
         const text = typeof texts.success === "string" ? texts.success : texts.success(data, values);
-        if (text === null) message.destroy(key);
-        else message.success({ content: text, key });
+        if (text === null) toast.close(key);
+        else toast.success(text, { key });
       }
       onSuccess?.();
     },
     onError: (values, e) => {
       const fallback = typeof texts.error === "string" ? texts.error : texts.error(e, values);
-      if (fallback === null) message.destroy(key);
-      else {
-        const duration = texts.errorDuration;
-        message.error({ content: errorText(e, fallback), key, ...(duration !== undefined ? { duration } : {}) });
-      }
+      if (fallback === null) toast.close(key);
+      else toast.error(errorText(e, fallback), { key, duration: texts.errorDuration });
     },
   };
 }

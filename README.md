@@ -7,7 +7,7 @@ TanStack Start と Cloudflare Workers を対象に、Ant Design で業務画面�
 React 19、Ant Design 6、TypeScript を使うコンポーネントライブラリです。GitHub のタグを指定してインストールします。依存バージョンは [package.json](package.json) の `peerDependencies` を参照してください。
 
 ```sh
-npm install git+https://github.com/dai-su-si/chainwip-design-system.git#v0.49.0
+npm install git+https://github.com/dai-su-si/chainwip-design-system.git#v0.50.0
 ```
 
 ```tsx
@@ -128,6 +128,16 @@ const menus: MenuItem[] = [
 - データを読めなかったときは `LoadError`（`error`・`what`）を画面の先頭で返します。`ErrorView` に、題「情報を取得できませんでした」と補足「時間をおいて、開き直してください。」を渡すだけの包みです。`what` と理由は画面に出さず `console.error` に出します。パネルの中に誤りを出しません。
 - 読み込み中の印だけを出す画面は `LoadingView` を使います。置いた場所に出し、外枠は置き換えません。
 - 続けられない理由や読むだけの文（お知らせ・問い合わせの全文など）は、`useNotice` の `warning`・`info` に題と文を渡してダイアログで出します。文を文字で渡すと、改行をそのまま出します。利用側で `style` の `whiteSpace` を書いて包みません。
+- 操作の結果や途中の知らせ（「保存しました」「保存しています…」など）は、`useToast` で画面の上部に出します。返り値の `success`・`error`・`info`・`warning`・`loading` に文と、必要なら `key`（同じ key の前の知らせを置き換える）・`duration`（出す秒数。0 は閉じるまで消えない）を渡します。`close(key)` で閉じます。見た目・出る位置・出ている時間は antd の `message` の既定です。利用側で `App.useApp()` の `message` を直接呼びません。
+- 追加・保存・削除など、途中と終わりと誤りの知らせを出す操作は、`notifyLifecycle` に `useToast` の返り値・key・文の種類（`"create"`・`"update"`・`"delete"`）か文（`NoticeTexts`）を渡し、返った `onMutate`・`onSuccess`・`onError` を送る処理から呼びます。
+
+```tsx
+const toast = useToast();
+
+toast.success("取り込みました");
+toast.error("取り込めませんでした", { key: "import", duration: 10 });
+const lifecycle = notifyLifecycle<BookInput>(toast, "book-update", "update", dialog.close);
+```
 
 ## 入力欄
 
