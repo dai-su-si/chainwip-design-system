@@ -2,7 +2,7 @@
 // アイコンは題の左に置き、文を左端から全幅で出す。ダイアログはすべてここから開く。
 import { App, Flex, theme } from "antd";
 import type { ModalFuncProps } from "antd";
-import { useMemo } from "react";
+import { useCallback, useMemo } from "react";
 import type { ReactNode } from "react";
 import { CircleAlert, Info } from "lucide-react";
 
@@ -42,9 +42,13 @@ export function useDialog() {
 /** 取り消せない操作の確認を開く関数。危険の色と「キャンセル」はここだけに書く */
 export function useConfirmDanger() {
   const dialog = useDialog();
-  return (confirm: DangerConfirm, onOk: () => void) => {
-    dialog.confirm({ ...confirm, okType: "danger", cancelText: "キャンセル", onOk });
-  };
+  // 描くたびに別の関数にしない（useStandardRowActions の useMemo がこの関数で決まるため）
+  return useCallback(
+    (confirm: DangerConfirm, onOk: () => void) => {
+      dialog.confirm({ ...confirm, okType: "danger", cancelText: "キャンセル", onOk });
+    },
+    [dialog],
+  );
 }
 
 /**
