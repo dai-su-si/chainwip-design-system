@@ -5,7 +5,6 @@ export { ThemeProvider } from "./theme/ThemeProvider";
 export type { ThemeProviderProps, SidebarBackground } from "./theme/ThemeProvider";
 export type { LayoutTokens } from "./theme/layoutTokens";
 export type { TextAreaLength } from "./theme/designValues";
-export { Theme as ThemeIcon } from "./icons/Theme";
 
 // 画面の枠
 export { AppShell } from "./layout/AppShell";
@@ -14,11 +13,9 @@ export { BareShell } from "./layout/BareShell";
 export type { BareShellProps } from "./layout/BareShell";
 export { Sidebar } from "./layout/Sidebar";
 export type { SidebarProps, MenuIconFor } from "./layout/Sidebar";
-export { Header } from "./layout/Header";
 export type { HeaderProps, RenderCrumbLink } from "./layout/Header";
-export { UserMenu } from "./layout/UserMenu";
-export type { UserMenuProps, UserMenuUser } from "./layout/UserMenu";
-export { normalizeAppPath, menuPathFor } from "./layout/menu";
+export type { UserMenuUser } from "./layout/UserMenu";
+export { normalizeAppPath } from "./layout/menu";
 export type { MenuItem, Crumb } from "./layout/menu";
 
 // 標準の一覧管理画面
@@ -34,20 +31,15 @@ export type {
   ManagedListSort,
 } from "./list/ManagedListPage";
 
-// 既存の一覧部品
+// 一覧の部品
 export { DataTable } from "./list/DataTable";
 export type { DataTableProps } from "./list/DataTable";
-export { DataTableEmpty } from "./list/DataTableEmpty";
-export { DataTableSkeleton } from "./list/DataTableSkeleton";
-export type { DataTableSkeletonProps } from "./list/DataTableSkeleton";
-export { ACTIONS_COLUMN_PRIORITY, useColumnKinds, useMinTableWidth } from "./list/columnKinds";
+export { useColumnKinds } from "./list/columnKinds";
 export { rowOpenColumn } from "./list/rowOpenColumn";
 export { LinkList } from "./list/LinkList";
 export type { LinkListItem, LinkListProps } from "./list/LinkList";
 export { PillTag, PillTagList } from "./list/PillTag";
 export type { PillTagItem } from "./list/PillTag";
-export { AddButton } from "./list/AddButton";
-export type { AddButtonProps } from "./list/AddButton";
 
 // パネル構成型の画面枠とパネル
 export { PanelPage } from "./edit/PanelPage";
@@ -105,7 +97,6 @@ export type { FieldBaseProps, FieldAssist, ControlKind, ControlOptions, PickerOp
 export { TagCloud } from "./fields/TagCloud";
 export type { TagCloudProps, TagOption, TagOptionGroup } from "./fields/TagCloud";
 export { ImageChoiceCards } from "./fields/ImageChoiceCards";
-export { requiredMark } from "./fields/RequiredMark";
 export type { ImageChoiceCardsProps, ImageChoice } from "./fields/ImageChoiceCards";
 
 // 知らせ
@@ -116,9 +107,9 @@ export type { ErrorViewNext, ErrorViewProps } from "./feedback/ErrorView";
 export { LoadingView } from "./feedback/LoadingView";
 export { LoadError, loadErrorText, loadingText } from "./feedback/LoadError";
 export type { LoadErrorProps } from "./feedback/LoadError";
-export { ProgressModal, atLeastMin, PROGRESS_MIN_MS } from "./feedback/ProgressModal";
+export { ProgressModal, atLeastMin } from "./feedback/ProgressModal";
 export type { ProgressModalProps, ProgressItem, ProgressStatus } from "./feedback/ProgressModal";
 export { useDialog, useConfirmDanger, useNotice } from "./feedback/dialogs";
 export type { DeleteConfirm, DangerConfirm } from "./feedback/dialogs";
-export { useGuideDialog, GuideContent } from "./feedback/GuideDialog";
+export { useGuideDialog } from "./feedback/GuideDialog";
 export type { Guide } from "./feedback/GuideDialog";

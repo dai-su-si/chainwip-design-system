@@ -1,9 +1,9 @@
 import { ConfigProvider, Flex, Table, theme } from "antd";
 import type { TableProps } from "antd";
-import type { CSSProperties, ReactElement, ReactNode, Ref } from "react";
+import type { CSSProperties, ReactElement, ReactNode } from "react";
 import { useEffect, useMemo } from "react";
 import { withOpenColumnWidth } from "./rowOpenColumn";
-import { defaultRowCountKey, readRowCount, writeRowCount } from "./rememberedRowCount";
+import { tableRowCountKey, readRowCount, writeRowCount } from "./rememberedRowCount";
 import { useDesignValues } from "../theme/designValues";
 import { useMinTableWidth } from "./columnKinds";
 import { DataTableEmpty } from "./DataTableEmpty";
@@ -17,26 +17,8 @@ const DATA_TABLE_ROOT_CLASS = "data-table__table";
 const DEFAULT_PAGE_SIZE = 10;
 
 export type DataTableProps<RecordType extends object = object> = {
-  /** Mark a background refresh as busy while keeping the supplied rows visible. */
+  /** 表示済みの行を出したまま、再取得の途中であることを枠の aria-busy で示す */
   "aria-busy"?: boolean;
-  /**
-   * When the table uses `scroll.y`, set true so the frame does not shrink in the flex column
-   * and optional `frameHeight` can pin the outer height.
-   */
-  lockScrollHeight?: boolean;
-  /** Outer `max-height` (px) */
-  maxHeight?: number;
-  /** When `lockScrollHeight`, optional fixed outer `height` (usually same as max height) */
-  frameHeight?: number;
-  /** Flex column wrapping frame */
-  layoutRef?: Ref<HTMLDivElement | null>;
-  /** Bordered box around the table (e.g. for `scrollHeight` vs `clientHeight` checks) */
-  frameRef?: Ref<HTMLDivElement | null>;
-  /**
-   * 前に読み終えたときの行数を覚えるキー。読み込み中は、その行数で灰色の行を出す。
-   * 既定は画面のパスと列の名前・題（defaultRowCountKey）。
-   */
-  rowCountKey?: string;
 } & TableProps<RecordType>;
 
 export function DataTable<RecordType extends object = object>(
@@ -44,12 +26,6 @@ export function DataTable<RecordType extends object = object>(
 ): ReactElement {
   const {
     "aria-busy": ariaBusy,
-    lockScrollHeight,
-    maxHeight,
-    frameHeight,
-    layoutRef,
-    frameRef,
-    rowCountKey,
     rootClassName,
     style: tableStyle,
     ...tableProps
@@ -67,11 +43,9 @@ export function DataTable<RecordType extends object = object>(
 
   const outerStyle: CSSProperties = {
     flexGrow: 0,
-    flexShrink: lockScrollHeight ? 0 : 1,
+    flexShrink: 1,
     flexBasis: "auto",
     minHeight: 0,
-    maxHeight,
-    ...(lockScrollHeight && frameHeight != null ? { height: frameHeight } : {}),
     alignSelf: "stretch",
     border: `${token.lineWidth}px ${token.lineType} ${token.colorBorderSecondary}`,
     borderRadius: token.borderRadiusLG,
@@ -101,8 +75,8 @@ export function DataTable<RecordType extends object = object>(
   const minTableWidth = useMinTableWidth(columns as { width?: unknown }[] | undefined);
   const scroll = minTableWidth ? { ...restTableProps.scroll, x: minTableWidth } : restTableProps.scroll;
 
-  // 読み終えたら、今のページに出た行数を覚え、次の読み込み中はその行数で灰色の行を出す
-  const countKey = rowCountKey ?? defaultRowCountKey(restTableProps.columns as { key?: unknown }[] | undefined);
+  // 読み終えたら、今のページに出た行数を覚え、次の読み込み中はその行数で灰色の行を出す。表は画面のパスと列の名前・題で見分ける
+  const countKey = tableRowCountKey(restTableProps.columns as { key?: unknown }[] | undefined);
   const { dataSource, pagination } = restTableProps;
   const shownRows =
     dataSource == null
@@ -133,7 +107,6 @@ export function DataTable<RecordType extends object = object>(
 
   return (
     <Flex
-      ref={layoutRef}
       vertical
       gap={token.marginSM}
       style={{
@@ -142,7 +115,7 @@ export function DataTable<RecordType extends object = object>(
         overflow: "hidden",
       }}
     >
-      <div ref={frameRef} style={outerStyle} data-chainwip-table="" aria-busy={spinLoading || ariaBusy === true}>
+      <div style={outerStyle} data-chainwip-table="" aria-busy={spinLoading || ariaBusy === true}>
         <div
           className="data-table__inner"
           style={{

@@ -11,10 +11,10 @@ function currentPathKey(): string {
 type KeyColumn = { key?: unknown; dataIndex?: unknown; title?: unknown };
 
 /**
- * DataTable の表を見分けるキーの既定。画面のパスと、列の名前・題をつなぐ。
+ * DataTable の表を見分けるキー。画面のパスと、列の名前・題をつなぐ。
  * 1つの画面に表が複数あっても、列の題が違えば別の表として覚える。
  */
-export function defaultRowCountKey(columns: readonly KeyColumn[] | undefined): string {
+export function tableRowCountKey(columns: readonly KeyColumn[] | undefined): string {
   const cols = (columns ?? [])
     .map((c) => `${String(c.key ?? c.dataIndex ?? "")}:${typeof c.title === "string" ? c.title : ""}`)
     .join(",");

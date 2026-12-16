@@ -19,7 +19,7 @@ export type Guide = Required<Pick<ModalFuncProps, "title" | "okText">> & {
 const STEP_MARKS = "①②③④⑤⑥⑦⑧⑨⑩";
 
 /** 案内の前置きの文・画像・番号つきの手順 */
-export function GuideContent({ lead, image, steps = [] }: Pick<Guide, "lead" | "image" | "steps">) {
+function GuideContent({ lead, image, steps = [] }: Pick<Guide, "lead" | "image" | "steps">) {
   const { token } = theme.useToken();
   if (steps.length > STEP_MARKS.length) throw new Error(`手順は${STEP_MARKS.length}個までです`);
   return (

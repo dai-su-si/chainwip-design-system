@@ -19,7 +19,7 @@ export type ProgressItem = {
 };
 
 /** 処理中の1行の最小表示時間。速く終わっても、処理したことが分かるようにする */
-export const PROGRESS_MIN_MS = 1000;
+const PROGRESS_MIN_MS = 1000;
 
 /** 処理を待ち、最小表示時間に満たなければ、満ちるまで待ってから結果を返す */
 export const atLeastMin = <T,>(work: Promise<T>, ms = PROGRESS_MIN_MS): Promise<T> =>
