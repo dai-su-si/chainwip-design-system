@@ -101,7 +101,7 @@ const rowAction = useStandardRowActions();
 ## 使用例
 
 ```tsx
-import { ManagedListPage } from "chainwip-design-system";
+import { ManagedListPage, useStandardRowActions } from "chainwip-design-system";
 
 type Book = { id: string; title: string; status: string };
 
@@ -110,6 +110,7 @@ export function BooksPage({ books, addBook, editBook }: {
   addBook: () => void;
   editBook: (id: string) => void;
 }) {
+  const rowAction = useStandardRowActions();
   return (
     <ManagedListPage
       rowKey={(book) => book.id}
@@ -119,9 +120,7 @@ export function BooksPage({ books, addBook, editBook }: {
       ]}
       data={{ status: "ready", rows: books, total: books.length }}
       onAdd={addBook}
-      rowActions={(book) => [
-        { key: "edit", label: "編集", onSelect: () => editBook(book.id) },
-      ]}
+      rowActions={(book) => [rowAction.edit(() => editBook(book.id))]}
     />
   );
 }
@@ -144,7 +143,7 @@ export function BooksPage({ books, addBook, editBook }: {
     pagination={pagination}
     filters={[
       { key: "month", label: "対象月", kind: "month", value: report.month, disabled: true },
-      { key: "title", label: "書名", kind: "text", value: search.title },
+      { key: "title", label: "書名を検索", kind: "text", value: search.title },
     ]}
     onSearch={({ title }) => updateLoanSearch({
       libraryId: report.libraryId,

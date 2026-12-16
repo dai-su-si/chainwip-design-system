@@ -1,7 +1,7 @@
 import { Form } from "antd";
 import { BookOpen } from "lucide-react";
 import { useState } from "react";
-import { BaseFormModal, ManagedListPage, TextField } from "chainwip-design-system";
+import { BaseFormModal, ManagedListPage, TextField, useStandardRowActions } from "chainwip-design-system";
 import type { ManagedListColumn, ManagedListData, ManagedListFilter, ManagedListSort } from "chainwip-design-system";
 import { BOOK_STATUSES, EMPTY_BOOK, genreLabel, INITIAL_BOOKS } from "./books";
 import type { Book, BookInput } from "./books";
@@ -51,6 +51,7 @@ export function ManagedBooksPage({ scenarioParam }: { scenarioParam: string | nu
   const scenario = SCENARIOS.find((choice) => choice === scenarioParam) ?? "ready";
   const [filters, setFilters] = useState({ title: "", status: "", month: "2026-11", subject: "", place: "" });
   const [page, setPage] = useState(1);
+  const rowAction = useStandardRowActions();
   const [sort, setSort] = useState<ManagedListSort | null>(null);
   const [catalog, setCatalog] = useState(INITIAL_BOOKS);
   const [editing, setEditing] = useState<Book | "new" | null>(null);
@@ -145,9 +146,7 @@ export function ManagedBooksPage({ scenarioParam }: { scenarioParam: string | nu
           setPage(1);
         }}
         onAdd={scenario === "wide" || filterScenario ? undefined : () => openForm("new")}
-        rowActions={scenario === "wide" || filterScenario ? undefined : (book) => [
-          { key: "edit", label: "編集", onSelect: () => openForm(book) },
-        ]}
+        rowActions={scenario === "wide" || filterScenario ? undefined : (book) => [rowAction.edit(() => openForm(book))]}
         data={scenarios[scenario]}
         pagination={{ page, pageSize: PAGE_SIZE, onChange: setPage }}
         sort={{

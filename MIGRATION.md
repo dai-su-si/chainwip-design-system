@@ -1,10 +1,10 @@
 # v0.18.0 からの移行ガイド
 
-v0.19 系では、標準の一覧とパネルを共通部品で組みます。アプリが管理するデータ、ルート、権限、保存処理は、新しい部品に必要な値やコールバックとして渡します。
+v0.19.0 から、標準の一覧とパネルを共通部品で組みます。アプリが管理するデータ、ルート、権限、保存処理は、新しい部品に必要な値やコールバックとして渡します。
 
 ## 一覧
 
-| v0.18.0 で使っていたもの | v0.19 系での組み方 |
+| v0.18.0 で使っていたもの | 今の組み方 |
 | --- | --- |
 | `FilterToolbar`、`keywordSlot`、`selectSlot`、`monthSlot`、`yearSlot` | 検索条件を `ManagedListPage.filters` に定義し、変更を `onSearch` で受け取ります。キーワードは `text`、選択は `select`、対象月は `month` を使います。年だけの選択には、年の選択肢を用意して `select` を使えます。 |
 | `useListPage`、`ListSearchSchema`、`ListSearch`、`DEFAULT_LIST_SEARCH`、`withDefaultSort`、`listParams` | URL の検索条件の型、初期値、検証、API リクエストへの変換をルートやアプリ側の共通処理に移します。共通部品には取得結果と現在の `pagination`、`sort` を渡します。 |
@@ -14,6 +14,8 @@ v0.19 系では、標準の一覧とパネルを共通部品で組みます。�
 たとえば検索条件と並べ替えを URL に保存する画面では、ルートが URL を検証し、画面は次のように一覧へ渡します。検索や並べ替えが変わったら、先頭ページを指定して取り直します。データの取得処理には、条件に合う総件数と現在ページの行を返させます。
 
 ```tsx
+const rowAction = useStandardRowActions();
+
 <ManagedListPage
   rowKey={(book) => book.id}
   columns={columns}
@@ -26,9 +28,7 @@ v0.19 系では、標準の一覧とパネルを共通部品で組みます。�
     onChange: (page, pageSize) => updateSearch({ page, pageSize }),
   }}
   sort={{ value: search.sort, onChange: (sort) => updateSearch({ sort, page: 1 }) }}
-  rowActions={(book) => [
-    { key: "edit", label: "編集", onSelect: () => openBook(book.id) },
-  ]}
+  rowActions={(book) => [rowAction.edit(() => openBook(book.id))]}
 />
 ```
 
