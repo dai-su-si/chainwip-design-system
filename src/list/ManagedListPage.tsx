@@ -89,33 +89,52 @@ const INTERACTIVE = "a, button, input, textarea, select, label, [role='button']"
 
 type TextFilters = Record<string, { applied: string; draft: string }>;
 
+/** 欄の名前の幅。全角1文字を文字の大きさ1つ分として数える（半角も同じに数えるため、名前は切れない） */
+function filterLabelWidth(label: string, fontSize: number): number {
+  return Array.from(label).length * fontSize;
+}
+
+/** 絞り込みの欄の幅。値の部分の共通の幅に、前に出す名前の幅を足す */
+function useFilterWidth(): (filter: ManagedListFilter) => number {
+  const { token } = theme.useToken();
+  const valueWidth = useDesignValues().list.filterValueWidth;
+  return (filter) => valueWidth + filterLabelWidth(filter.label, token.fontSize) + token.paddingXS;
+}
+
 function FilterControl({
   filter,
+  width,
   value,
   onDraft,
   onApply,
 }: {
   filter: ManagedListFilter;
+  width: number;
   value: string;
   onDraft: (draft: string) => void;
   onApply: (value: string) => void;
 }) {
   const { token } = theme.useToken();
-  const width = useDesignValues().list.filterControlWidth;
-  const style = { width };
+  const style = { width, maxWidth: "100%" };
+  const Icon = filter.kind === "select" ? filter.icon : undefined;
+  // 値を入れた後も何で絞っているかが分かるよう、欄の名前を値の前に出し続ける（placeholder は値を入れると消える）
+  const prefix = (
+    <span style={{ display: "inline-flex", alignItems: "center", gap: token.paddingXS, color: token.colorTextPlaceholder, whiteSpace: "nowrap" }}>
+      {Icon && <Icon size={token.fontSize} aria-hidden />}
+      {filter.label}
+    </span>
+  );
 
   if (filter.kind === "select") {
-    const Icon = filter.icon;
     return (
       <Select
         aria-label={filter.label}
         value={value || undefined}
         options={[...filter.options]}
         disabled={filter.disabled}
-        placeholder={filter.label}
         allowClear={!filter.disabled}
         showSearch={filter.search ? { optionFilterProp: "label" } : undefined}
-        prefix={Icon && <Icon size={token.fontSize} aria-hidden />}
+        prefix={prefix}
         style={style}
         onChange={(next: string | undefined) => onApply(next ?? "")}
       />
@@ -128,7 +147,8 @@ function FilterControl({
         aria-label={filter.label}
         picker="month"
         format="YYYY年M月"
-        placeholder={filter.label}
+        placeholder=""
+        prefix={prefix}
         value={selectedMonth?.format("YYYY-MM") === value ? selectedMonth : null}
         disabled={filter.disabled}
         allowClear={!filter.disabled}
@@ -140,7 +160,7 @@ function FilterControl({
   return (
     <Input.Search
       aria-label={filter.label}
-      placeholder={filter.label}
+      prefix={prefix}
       allowClear={!filter.disabled}
       value={value}
       disabled={filter.disabled}
@@ -161,6 +181,7 @@ function ListToolbar({
   onAdd?: () => void;
 }) {
   const [drafts, setDrafts] = useState<TextFilters>({});
+  const filterWidth = useFilterWidth();
   const retainedDrafts = Object.entries(drafts).filter(([key, draft]) =>
     filters.some((filter) => filter.kind === "text" && !filter.disabled && filter.key === key && filter.value === draft.applied),
   );
@@ -174,11 +195,14 @@ function ListToolbar({
     <FilterToolbar
       slots={filters.map((filter) => {
         const draft = Object.hasOwn(drafts, filter.key) ? drafts[filter.key] : undefined;
+        const width = filterWidth(filter);
         return {
           key: filter.key,
+          width,
           children: (
             <FilterControl
               filter={filter}
+              width={width}
               value={filter.kind === "text" && !filter.disabled && draft?.applied === filter.value ? draft.draft : filter.value}
               onDraft={(next) => setDrafts((current) => ({
                 ...current,

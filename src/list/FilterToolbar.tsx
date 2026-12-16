@@ -5,11 +5,8 @@ import { useDesignValues } from "../theme/designValues";
 
 type FilterToolbarSlot = {
   key: string;
-  /**
-   * Used to decide how many filters fit in one row before the rest go into the popover.
-   * 省いたときは共通の検索欄の幅を使う。
-   */
-  minWidth?: number;
+  /** 欄の幅（px）。1行に収まる欄の数を決め、収まらない欄を「ほかの絞り込み」へ回すのに使う */
+  width: number;
   children: React.ReactNode;
 };
 
@@ -54,17 +51,13 @@ export function FilterToolbar({ slots, actions }: FilterToolbarProps) {
   const { token } = theme.useToken();
   const values = useDesignValues().list;
   const collapseTriggerReserve = values.moreFiltersReserve;
-  const slotWidth = (slot: FilterToolbarSlot) => slot.minWidth ?? values.filterControlWidth;
   const gap = token.marginSM;
   const containerRef = useRef<HTMLDivElement>(null);
   const actionsRef = useRef<HTMLDivElement>(null);
   const [visibleCount, setVisibleCount] = useState(slots.length);
   const [popoverOpen, setPopoverOpen] = useState(false);
 
-  const widths = useMemo(
-    () => slots.map((s) => s.minWidth ?? values.filterControlWidth),
-    [slots, values.filterControlWidth],
-  );
+  const widths = useMemo(() => slots.map((s) => s.width), [slots]);
 
   const remeasure = useCallback(() => {
     const root = containerRef.current;
@@ -100,9 +93,7 @@ export function FilterToolbar({ slots, actions }: FilterToolbarProps) {
     overflowSlots.length > 0 ? (
       <Flex vertical gap={token.marginMD} style={{ width: "100%" }}>
         {overflowSlots.map((slot) => (
-          <div key={slot.key} style={{ minWidth: slotWidth(slot) }}>
-            {slot.children}
-          </div>
+          <div key={slot.key}>{slot.children}</div>
         ))}
       </Flex>
     ) : null;
@@ -126,11 +117,7 @@ export function FilterToolbar({ slots, actions }: FilterToolbarProps) {
         {inlineSlots.map((slot) => (
           <div
             key={slot.key}
-            style={{
-              flex: "0 0 auto",
-              minWidth: slotWidth(slot),
-              maxWidth: "100%",
-            }}
+            style={{ flex: "0 0 auto", maxWidth: "100%" }}
           >
             {slot.children}
           </div>

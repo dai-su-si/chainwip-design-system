@@ -66,8 +66,8 @@ export type DesignValues = {
     longColumnMinEm: number;
     /** 操作の列の幅（px） */
     actionsColumnWidth: number;
-    /** 絞り込みの欄（検索・選択・年月）の幅（px） */
-    filterControlWidth: number;
+    /** 絞り込みの欄（検索・選択・年月）のうち、前に出す欄の名前を除いた部分の幅（px）。欄の幅は、これに名前の幅を足したもの */
+    filterValueWidth: number;
     /** 「ほかの絞り込み」のボタンのために空けておく幅（px） */
     moreFiltersReserve: number;
     /** 「ほかの絞り込み」の吹き出しの幅の上限（px） */
