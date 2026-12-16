@@ -13,7 +13,7 @@ export function errorText(error: unknown, fallback = "処理できませんで�
 export type MutationLifecycle<TValues, TData = void> = {
   onMutate?: (values: TValues) => void;
   onSuccess?: (values: TValues, data: TData) => void;
-  /** 雛形にはなく、error を足した。送り先が返した誤りの文（例: 同じ日には1件だけ登録できます）を通知に出すため */
+  /** 送り先が返した誤りの文（例: 同じ日には1件だけ登録できます）を通知に出すために受け取る */
   onError?: (values: TValues, error: Error) => void;
 };
 

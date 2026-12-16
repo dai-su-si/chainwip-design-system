@@ -12,13 +12,13 @@ export type RangeSide<Values = Store, K extends ControlKind = ControlKind> = Fie
   Omit<ControlCommon, "ariaLabel"> &
   ControlOptions[K];
 
-/** 組の3つ目の場所に置く、組に付くチェック（例: 「参画中」） */
+/** 組の3つ目の場所に置く、組に付くチェック（例: 「貸出中」） */
 export type RangeCheck<Values = Store> = {
   name: NamePath<Values>;
   /** チェックの右の文 */
   text: ReactNode;
   rules?: FormRule[];
-  /** 付けたとき、終了の欄を直せなくする（例: 参画中なら終了の月はない） */
+  /** 付けたとき、終了の欄を直せなくする（例: 貸出中なら返却の日はない） */
   disablesEnd?: boolean;
   /** チェックを変えられない表示だけにする（開始・終了の欄の disabled と同じ書き方） */
   disabled?: boolean;
@@ -34,7 +34,7 @@ export type RangeFieldProps<Values = Store> = {
     check?: RangeCheck<Values>;
     /**
      * 組全体の説明の文。組の下に、全幅で出す（開始・終了それぞれの欄の下の説明は start・end の extra）。
-     * 例: 精算下限・上限の組の下の「月の稼働時間がこの幅を外れる見込みになると、…」
+     * 例: 貸出冊数の下限・上限の組の下の「この幅を外れると、貸出の前に確認を出します」
      */
     groupExtra?: ReactNode;
   };

@@ -76,7 +76,6 @@ export type DesignValues = {
     filterPopoverMaxWidth: number;
     /** 「ほかの絞り込み」の吹き出しを、画面の幅からこの分（px）だけ狭くする */
     filterPopoverViewportGutter: number;
-    /** 空の表の案内 */
     /** 初回読み込みの仮の行（DataTableSkeleton） */
     skeleton: {
       /** 識別の列（先頭の短い列）の灰色の棒の幅の下限（px） */
@@ -90,6 +89,7 @@ export type DesignValues = {
       /** ページ送りの件数の位置に出す灰色の棒の幅（px） */
       totalWidth: number;
     };
+    /** 空の表の案内（DataTableEmpty） */
     empty: {
       /** 案内の幅の上限（px） */
       maxWidth: number;
