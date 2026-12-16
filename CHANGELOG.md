@@ -1,5 +1,16 @@
 # リリースノート
 
+## v0.50.0
+
+画面の上部に出す知らせの口 `useToast` を足し、上部の知らせをここから出す形にそろえました。見た目・出る位置・出ている時間は antd の `message` の既定のままで、変えていません。`notifyLifecycle` の1つ目の引数を変えたため、版を v0.50.0 にしました。
+
+- `useToast`: 返り値の `success`・`error`・`info`・`warning`・`loading` に文と、必要なら `key`（同じ key の前の知らせを置き換える）・`duration`（出す秒数。0 は閉じるまで消えない）を渡します。`close(key)` で閉じます。どれも何も返しません。前は上部の知らせを出す口がなく、利用側が `App.useApp()` の `message` を直接呼んでいました。
+- `notifyLifecycle`: 1つ目の引数を、antd の `MessageInstance` から `useToast` の返り値（`Toast`）に変えました。途中・終わり・誤りの知らせの文と出し方は同じです。
+- 型: `Toast`・`ToastKind`・`ToastOptions` を入口から出しました。
+- 見本: 図書の画面と入力の例の画面の知らせを、`useToast` で出すようにしました。
+- 資料: `README.md` の「外枠のない画面型と結果の画面」に使い方を、`MIGRATION.md` に「v0.50.0 で置き換えた口」を足しました。
+- 移行: `App.useApp()` の `message` を `useToast` に置き換え、`notifyLifecycle` には `useToast` の返り値を渡してください（`MIGRATION.md` の「v0.50.0 で置き換えた口」）。CEP v10 は、知らせを出す4か所を置き換えます。
+
 ## v0.49.0
 
 古い書き方・使わない口・古い記述を監査して取り除きました。見え方と動きは変えていません。使わない公開の口を消したため、版を v0.49.0 にしました。
