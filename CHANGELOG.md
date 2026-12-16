@@ -1,5 +1,13 @@
 # リリースノート
 
+## v0.48.1
+
+一覧管理（`ManagedListPage`）の選択肢の検索欄で、antd 6.7 以降の開発時の警告（`suffixIcon` is deprecated）が出る不足を直しました。
+
+- 選択肢の検索欄の右端の「▽」を、廃止予定の `suffixIcon` でなく `suffix` で渡すようにしました。見え方は v0.48.0 と同じで、語で絞れる欄（`search: true`）を開いても「▽」のままです。前の版にあった `showSearch.searchIcon` の指定は、`suffix` を渡すと使われないため消しました。
+- `suffix` は antd 6.7 から使えるため、peerDependencies の antd を `^6.7.0` に上げました（見本の開発用の antd も 6.7 にしました）。
+- 移行: antd が 6.7 より前なら、6.7 以降に上げてください。ほかに利用側の作業はありません。
+
 ## v0.48.0
 
 一覧管理（`ManagedListPage`）の検索欄を、状態ごとの見え方の表（[MANAGED_LIST.md](MANAGED_LIST.md) の「検索欄の状態ごとの見え方」）で決め直し、1つの部品（`FilterField`。内部の部品で、公開 API は変えていません）で守るようにしました。見た目と操作が変わります。

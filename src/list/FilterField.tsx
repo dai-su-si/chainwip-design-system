@@ -56,7 +56,7 @@ function SelectFilter({ filter, style, onApply }: FieldProps<Extract<ManagedList
   const { token } = theme.useToken();
   const { filterOptionsMaxWidth } = useDesignValues().list;
   const Icon = filter.icon;
-  // 右端のアイコンは「▽」に固定する。antd の既定は、語で絞れる欄（showSearch）を開くと右端のアイコンを替える
+  // 右端のアイコンは「▽」に固定する。antd の既定は、語で絞れる欄（showSearch）を開くと右端のアイコンを替える。suffix を渡すと替えない
   const arrow = <DownOutlined />;
   return (
     <Select
@@ -66,8 +66,8 @@ function SelectFilter({ filter, style, onApply }: FieldProps<Extract<ManagedList
       options={[...filter.options]}
       disabled={filter.disabled}
       allowClear
-      showSearch={filter.search ? { optionFilterProp: "label", searchIcon: arrow } : undefined}
-      suffixIcon={arrow}
+      showSearch={filter.search ? { optionFilterProp: "label" } : undefined}
+      suffix={arrow}
       placeholder={filter.label}
       prefix={Icon ? <Icon size={token.fontSize} color={token.colorTextPlaceholder} aria-hidden /> : undefined}
       // 候補の一覧は、欄の幅を最小にして中身に合わせて広げ、上限を超える候補は折り返す（「…」で切らない）
