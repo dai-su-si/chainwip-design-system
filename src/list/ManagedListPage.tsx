@@ -32,7 +32,13 @@ type FilterBase = {
 
 export type ManagedListFilter =
   | (FilterBase & { kind: "text" | "month" })
-  | (FilterBase & { kind: "select"; options: readonly { label: string; value: string }[]; icon?: LucideIcon });
+  | (FilterBase & {
+      kind: "select";
+      options: readonly { label: string; value: string }[];
+      icon?: LucideIcon;
+      /** 語を入れて、表示名で候補を絞れるようにする（選択肢が多い欄に使う） */
+      search?: boolean;
+    });
 
 type Result<Row> = {
   rows: readonly Row[];
@@ -107,6 +113,7 @@ function FilterControl({
         disabled={filter.disabled}
         placeholder={filter.label}
         allowClear={!filter.disabled}
+        showSearch={filter.search ? { optionFilterProp: "label" } : undefined}
         prefix={Icon && <Icon size={token.fontSize} aria-hidden />}
         style={style}
         onChange={(next: string | undefined) => onApply(next ?? "")}

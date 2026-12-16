@@ -18,7 +18,7 @@ v0.19 系では、標準の一覧とパネルを共通部品で組みます。�
   rowKey={(book) => book.id}
   columns={columns}
   data={data}
-  filters={[{ key: "title", label: "書名", kind: "text", value: search.title }]}
+  filters={[{ key: "title", label: "書名を検索", kind: "text", value: search.title }]}
   onSearch={({ title }) => updateSearch({ title: title ?? "", page: 1 })}
   pagination={{
     page: search.page,

@@ -19,6 +19,7 @@ import { BOOK_STATUSES, EMPTY_BOOK, GENRE_GROUPS, INITIAL_BOOKS, genreLabel } fr
 import type { Book, BookInput, BookStatus, Genre } from "./books";
 
 const OPTIONS = BOOK_STATUSES.map((status) => ({ label: status, value: status }));
+const GENRE_OPTIONS = GENRE_GROUPS.flatMap((group) => group.options.map(({ label, value }) => ({ label, value })));
 const WAIT_MS = 300;
 const COLUMNS: readonly ManagedListColumn<Book>[] = [
   { key: "title", label: "書名", kind: "long", value: (book) => book.title, sortable: true },
@@ -46,14 +47,18 @@ export function BooksPage() {
   const { message } = App.useApp();
   const rowAction = useStandardRowActions();
   const [books, setBooks] = useState<Book[]>(INITIAL_BOOKS);
-  const [filters, setFilters] = useState({ title: "", status: "" });
+  const [filters, setFilters] = useState({ title: "", status: "", genre: "" });
   const [{ page, pageSize }, setPagination] = useState({ page: 1, pageSize: 100 });
   const [sort, setSort] = useState<ManagedListSort | null>(null);
   const [saving, setSaving] = useState(false);
   const [form] = Form.useForm<BookInput>();
   const dialog = useFormDialog<Book, BookInput>(form);
 
-  const filtered = books.filter((book) => book.title.includes(filters.title) && (!filters.status || book.status === filters.status));
+  const filtered = books.filter((book) =>
+    book.title.includes(filters.title) &&
+    (!filters.status || book.status === filters.status) &&
+    (!filters.genre || book.genres.some((genre) => genre === filters.genre)),
+  );
   const sortColumn = COLUMNS.find((column) => column.sortable && column.key === sort?.key);
   if (sortColumn && sort) {
     const direction = sort.direction === "asc" ? 1 : -1;
@@ -99,9 +104,10 @@ export function BooksPage() {
         filters={[
           { kind: "text", key: "title", label: "書名を検索", value: filters.title },
           { kind: "select", key: "status", label: "状態", value: filters.status, icon: CircleDot, options: OPTIONS },
+          { kind: "select", key: "genre", label: "分野", value: filters.genre, options: GENRE_OPTIONS, search: true },
         ]}
-        onSearch={({ title, status }) => {
-          setFilters({ title, status });
+        onSearch={({ title, status, genre }) => {
+          setFilters({ title, status, genre });
           setPagination({ page: 1, pageSize });
         }}
         sort={{ value: sort, onChange: setSort }}

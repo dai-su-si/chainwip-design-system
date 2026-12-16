@@ -72,7 +72,7 @@ export function ManagedBooksPage({ scenarioParam }: { scenarioParam: string | nu
     { kind: "month", key: "month", label: "対象月", value: filters.month },
   ];
   if (scenario === "wide") {
-    searchFields.push({ kind: "text", key: "title", label: "書名", value: filters.title });
+    searchFields.push({ kind: "text", key: "title", label: "書名を検索", value: filters.title });
   }
 
   function openForm(book: Book | "new") {
