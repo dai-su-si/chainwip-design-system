@@ -1,7 +1,7 @@
 // 画面の上の行（ヘッダー）: 左にサイドメニューの開閉（992px未満）とパンくず、右に表示の明暗の切り替え。
 // パンくずの項目（crumbs）とリンクの部品（renderLink。使う側のルーターの Link）、ボタンを押したときの処理は使う側が渡す。
 import { Layout, Button, Space, theme, Breadcrumb, Flex, Divider, Grid } from "antd";
-import type { ItemType } from "antd/es/breadcrumb/Breadcrumb";
+import type { BreadcrumbProps } from "antd";
 import type { CSSProperties, ReactNode } from "react";
 import { PanelLeft } from "lucide-react";
 import { Theme } from "../icons/Theme";
@@ -30,7 +30,7 @@ export function Header({ crumbs, renderLink, onToggleSidebar, onToggleDarkMode }
   const screens = Grid.useBreakpoint();
   const isMobile = !screens.lg;
 
-  const breadcrumbItems: ItemType[] = crumbs.map((crumb, index) => {
+  const breadcrumbItems: NonNullable<BreadcrumbProps["items"]> = crumbs.map((crumb, index) => {
     const label = <span title={crumb.label}>{crumb.label}</span>;
     return {
       title: crumb.to ? (

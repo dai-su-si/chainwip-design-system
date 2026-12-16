@@ -1,15 +1,14 @@
 import { Button, Dropdown, Grid, theme } from "antd";
 import type { MenuProps, TableColumnsType, TableProps } from "antd";
-import { MoreVertical } from "lucide-react";
+import { EllipsisVertical } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { cloneElement, isValidElement, useRef, useState } from "react";
 import type { HTMLAttributes, KeyboardEvent, MouseEvent, ReactNode } from "react";
 import { useDesignValues } from "../theme/designValues";
 import { LoadError } from "../feedback/LoadError";
 import { AddButton } from "./AddButton";
-import { ACTIONS_COLUMN_PRIORITY, MANAGED_ROW_ACTIONS_KEY, useColumnKinds } from "./columnKinds";
+import { ACTIONS_COLUMN_PRIORITY, MANAGED_ROW_ACTIONS_KEY, rowButtonOverhang, useColumnKinds } from "./columnKinds";
 import { DataTable } from "./DataTable";
-import { rowButtonOverhang } from "./columnKinds";
 import { FilterField } from "./FilterField";
 import type { ManagedListFilter } from "./FilterField";
 import { FilterToolbar } from "./FilterToolbar";
@@ -142,7 +141,7 @@ function RowActionButton({ items, rowLabel }: { items: ActionMenu; rowLabel: str
         aria-label={`操作: ${rowLabel}`}
         aria-expanded={open}
         aria-haspopup="menu"
-        icon={<MoreVertical size={token.fontSize} />}
+        icon={<EllipsisVertical size={token.fontSize} />}
         style={{ marginBlock: rowButtonOverhang(token), verticalAlign: "top" }}
       />
     </Dropdown>
@@ -274,34 +273,34 @@ export function ManagedListPage<Row extends object>({
         {loading ? "一覧を読み込み中です" : refreshing ? "一覧を更新中です" : ""}
       </div>
       <DataTable<Row>
-          rowKey={rowKey}
-          columns={tableColumns}
-          dataSource={result?.rows}
-          loading={loading}
-          aria-busy={refreshing}
-          locale={emptyText === undefined ? undefined : { emptyText }}
-          pagination={result && pagination && (result.total > pagination.pageSize || pagination.page > 1) ? {
-            total: result.total,
-            current: pagination.page,
-            pageSize: pagination.pageSize,
-            showSizeChanger: pagination.showSizeChanger ?? false,
-            showTotal: pagination.showSizeChanger ? (total) => `${total}件` : undefined,
-            onChange: pagination.onChange,
-          } : false}
-          size="small"
-          tableLayout="fixed"
-          components={rowActions ? { body: { row: ManagedRow } } : undefined}
-          onRow={rowMenus.size && rowActions ? (row) => {
-            const menu = rowMenus.get(rowKey(row));
-            const rowProps: ManagedRowProps = {
-              actionMenu: menu?.items,
-              actionLabel: menu && `操作: ${menu.rowLabel}`,
-              narrow: screens.md === false,
-            };
-            return rowProps;
-          } : undefined}
-          onChange={onTableChange}
-        />
+        rowKey={rowKey}
+        columns={tableColumns}
+        dataSource={result?.rows}
+        loading={loading}
+        aria-busy={refreshing}
+        locale={emptyText === undefined ? undefined : { emptyText }}
+        pagination={result && pagination && (result.total > pagination.pageSize || pagination.page > 1) ? {
+          total: result.total,
+          current: pagination.page,
+          pageSize: pagination.pageSize,
+          showSizeChanger: pagination.showSizeChanger ?? false,
+          showTotal: pagination.showSizeChanger ? (total) => `${total}件` : undefined,
+          onChange: pagination.onChange,
+        } : false}
+        size="small"
+        tableLayout="fixed"
+        components={rowActions ? { body: { row: ManagedRow } } : undefined}
+        onRow={rowMenus.size && rowActions ? (row) => {
+          const menu = rowMenus.get(rowKey(row));
+          const rowProps: ManagedRowProps = {
+            actionMenu: menu?.items,
+            actionLabel: menu && `操作: ${menu.rowLabel}`,
+            narrow: screens.md === false,
+          };
+          return rowProps;
+        } : undefined}
+        onChange={onTableChange}
+      />
     </section>
   );
 }

@@ -1,5 +1,5 @@
 import { Form, Modal } from "antd";
-import type { FormInstance } from "antd/es/form";
+import type { FormInstance } from "antd";
 import type { ReactNode } from "react";
 import { useDesignValues } from "../theme/designValues";
 

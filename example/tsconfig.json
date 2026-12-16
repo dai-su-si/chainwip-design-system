@@ -2,7 +2,6 @@
   "extends": "../tsconfig.json",
   "compilerOptions": {
     "types": ["vite/client"],
-    "baseUrl": ".",
     "paths": { "chainwip-design-system": ["../src/index.ts"] },
     "noEmit": true
   },

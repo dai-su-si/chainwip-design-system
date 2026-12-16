@@ -1,19 +1,20 @@
 import { Button, Flex, Popover, theme, Tooltip } from "antd";
 import { ListFilter } from "lucide-react";
 import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
+import type { ReactNode } from "react";
 import { useDesignValues } from "../theme/designValues";
 
 type FilterToolbarSlot = {
   key: string;
   /** 欄の幅（px）。1行に収まる欄の数を決め、収まらない欄を「ほかの絞り込み」へ回すのに使う */
   width: number;
-  children: React.ReactNode;
+  children: ReactNode;
 };
 
 type FilterToolbarProps = {
   slots: FilterToolbarSlot[];
-  /** Right side: primary actions (not collapsed) */
-  actions: React.ReactNode;
+  /** 右の主の操作（「ほかの絞り込み」へ回さない） */
+  actions: ReactNode;
 };
 
 const MORE_FILTERS_LABEL = "ほかの絞り込み";

@@ -1,7 +1,5 @@
 import { Skeleton, Table, theme } from "antd";
-import type { TableProps } from "antd";
-import type { ColumnGroupType, ColumnType } from "antd/es/table";
-import type { GlobalToken } from "antd/es/theme/interface";
+import type { GlobalToken, TableColumnGroupType as ColumnGroupType, TableColumnType as ColumnType, TableProps } from "antd";
 import type { ComponentPropsWithoutRef, CSSProperties } from "react";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { MANAGED_ROW_ACTIONS_KEY, rowButtonOverhang } from "./columnKinds";

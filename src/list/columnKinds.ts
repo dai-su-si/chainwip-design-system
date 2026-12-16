@@ -2,8 +2,7 @@
 // 列の幅は共通設定から取得する。
 // 各画面は種類を指定するだけにし、画面ごとにpxを書かない
 import { Grid, theme } from "antd";
-import type { Breakpoint } from "antd";
-import type { GlobalToken } from "antd/es/theme/interface";
+import type { Breakpoint, GlobalToken } from "antd";
 import { useMemo } from "react";
 import { useDesignValues } from "../theme/designValues";
 

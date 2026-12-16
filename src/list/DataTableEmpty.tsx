@@ -1,5 +1,5 @@
 import { Flex, theme } from "antd";
-import { BarChart3 } from "lucide-react";
+import { ChartColumn } from "lucide-react";
 import type { ReactElement } from "react";
 import { useDesignValues } from "../theme/designValues";
 
@@ -36,7 +36,7 @@ export function DataTableEmpty(): ReactElement {
           color: token.colorTextTertiary,
         }}
       >
-        <BarChart3 size={empty.iconSize} strokeWidth={empty.iconStrokeWidth} aria-hidden />
+        <ChartColumn size={empty.iconSize} strokeWidth={empty.iconStrokeWidth} aria-hidden />
       </Flex>
       <Flex vertical align="center" gap={token.marginXXS} style={{ textAlign: "center" }}>
         <span

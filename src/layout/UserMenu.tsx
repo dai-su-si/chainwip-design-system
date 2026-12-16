@@ -1,7 +1,7 @@
 // サイドバーの下の利用者の欄。押すと、利用者の基本情報の画面へ移る。移る処理（onOpen）と欄の名前（label）は使う側が渡す。
 // 畳んだときは名前とメールの代わりに人のアイコンを表示する。
 import { Button, Flex, Tooltip, Typography, theme } from "antd";
-import { MoreVertical, User as UserIcon } from "lucide-react";
+import { EllipsisVertical, User as UserIcon } from "lucide-react";
 import { useDesignValues } from "../theme/designValues";
 import "./UserMenu.css";
 
@@ -53,36 +53,36 @@ export function UserMenu({ collapsed, user, label, selected, onOpen }: UserMenuP
         <UserIcon size={token.size} />
       ) : (
         <>
-        <Flex
-          vertical
-          justify="center"
-          gap={frame.userMenuLineGap}
-          style={{ flex: "1 1 0%", minWidth: 0, maxWidth: "100%", overflow: "hidden" }}
-        >
-          <Text ellipsis style={{ lineHeight: 1, display: "block", maxWidth: "100%" }}>
-            {user?.username ?? "—"}
-          </Text>
-          <Text
-            ellipsis
-            style={{
-              lineHeight: 1,
-              display: "block",
-              maxWidth: "100%",
-              fontSize: token.fontSizeSM,
-              // 25%は暗い背景で読めないため、antdのメニューの見出しの既定と同じ段にする
-              color: token.colorTextTertiary,
-            }}
+          <Flex
+            vertical
+            justify="center"
+            gap={frame.userMenuLineGap}
+            style={{ flex: "1 1 0%", minWidth: 0, maxWidth: "100%", overflow: "hidden" }}
           >
-            {user?.email ?? "—"}
-          </Text>
-        </Flex>
-        <Button
-          type="text"
-          size="small"
-          tabIndex={-1}
-          aria-hidden
-          icon={<MoreVertical size={token.fontSize} />}
-        />
+            <Text ellipsis style={{ lineHeight: 1, display: "block", maxWidth: "100%" }}>
+              {user?.username ?? "—"}
+            </Text>
+            <Text
+              ellipsis
+              style={{
+                lineHeight: 1,
+                display: "block",
+                maxWidth: "100%",
+                fontSize: token.fontSizeSM,
+                // 25%は暗い背景で読めないため、antdのメニューの見出しの既定と同じ段にする
+                color: token.colorTextTertiary,
+              }}
+            >
+              {user?.email ?? "—"}
+            </Text>
+          </Flex>
+          <Button
+            type="text"
+            size="small"
+            tabIndex={-1}
+            aria-hidden
+            icon={<EllipsisVertical size={token.fontSize} />}
+          />
         </>
       )}
     </Flex>
