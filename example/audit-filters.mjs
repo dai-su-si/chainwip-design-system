@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "playwright";
+import { watchConsole } from "./audit-console.mjs";
 
 const base = "http://localhost:5120/managed-books";
 const FIELD_WIDTH = 220;
@@ -80,6 +81,7 @@ async function auditKind(browser, output, kind, label, steps, report) {
   for (const [index, state] of STATES.entries()) {
     const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
     page.on("pageerror", (error) => report({ id: `filter-${kind}-pageerror`, message: error.message }));
+    watchConsole(page, report);
     try {
       await page.goto(`${base}?state=${state === "disabled" ? "filters-disabled" : "filters"}`);
       const field = page.locator(".chainwip-filter-field").filter({ has: page.getByLabel(label, { exact: true }) }).first();
@@ -192,6 +194,7 @@ const monthSteps = {
 /** 狭い幅で「ほかの絞り込み」の中に回った欄も、同じ部品・同じ見え方か */
 async function auditMoreFilters(browser, output, report) {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  watchConsole(page, report);
   try {
     await page.goto(`${base}?state=filters`);
     await page.getByRole("button", { name: "ほかの絞り込み" }).click();
@@ -216,6 +219,7 @@ async function auditMoreFilters(browser, output, report) {
 /** 日本語の変換中（確定の前）は適用せず、確定して500msたったら適用する */
 async function auditComposition(browser, report) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+  watchConsole(page, report);
   try {
     await page.goto(`${base}?state=filters`);
     const input = page.getByRole("searchbox", { name: "書名を検索", exact: true });

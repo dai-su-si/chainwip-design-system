@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
+import { watchConsole } from "./audit-console.mjs";
 import { auditFields } from "./audit-fields.mjs";
 import { auditFilterStates } from "./audit-filters.mjs";
 
@@ -200,6 +201,7 @@ async function auditUniformSave(page, width) {
 
 async function auditPanelWidthContinuity(browser) {
   const page = await browser.newPage({ viewport: { width: 1199, height: 844 } });
+  watchConsole(page, (finding) => findings.push({ width: 1199, screen: "panel-width", ...finding }));
   try {
     await page.goto(new URL("/fields", base).href);
     const column = page.locator("[data-panel-column]");
@@ -500,6 +502,7 @@ try {
       page.setDefaultTimeout(8000);
       const reportFinding = (finding) => findings.push({ width, screen: screen.id, ...finding });
       page.on("pageerror", (error) => reportFinding({ id: "page-error", message: error.message }));
+      watchConsole(page, reportFinding);
       try {
         const response = await page.goto(new URL(screen.route, base).href);
         assert.equal(response?.status(), 200);
@@ -540,6 +543,7 @@ try {
   console.log(`検索欄の状態 ${filterShots.length}枚 ${filterFindings.length ? "不合格" : "検査項目は合格"}`);
   for (const failure of filterFindings) console.error(`  ${failure.id} ${failure.message}`);
   const widePage = await browser.newPage({ viewport: { width: 1680, height: 900 } });
+  watchConsole(widePage, (finding) => findings.push({ width: 1680, screen: "about", ...finding }));
   await widePage.goto(new URL("/about", base).href);
   const group = widePage.locator("[data-panel-group]");
   await group.waitFor();
@@ -555,5 +559,8 @@ try {
   await group.screenshot({ path: fileURLToPath(new URL("panel-group-1680.png", output)) });
 } finally {
   await browser.close();
+}
+for (const failure of findings.filter((finding) => finding.screen === "panel-width" || finding.screen === "about")) {
+  console.error(`  ${failure.width}px ${failure.screen} ${failure.id} ${failure.message}`);
 }
 process.exitCode = findings.length ? 1 : 0;

@@ -1,5 +1,16 @@
 # リリースノート
 
+## v0.48.2
+
+antd の廃止予定の口と、React の古い書き方を取り除きました。公開 API と見え方は変えていません。
+
+- `WordListField`: 右端のアイコンを消す指定を、廃止予定の `suffixIcon={null}` から `suffix={null}` に改めました。前は、欄を出すたびに開発時のコンソールへ antd の警告（`suffixIcon` is deprecated）が出ました。見え方は v0.48.1 と同じで、右端のアイコンは出しません。
+- コンテキストの値を渡す部品を、`<Context.Provider value>` から React 19 の `<Context value>` の書き方に改めました（`ThemeProvider`・`BareShell`・ページ全体の誤りの枠）。動きは変わりません。
+- 見本: `npm run example:audit` で、開いた画面のコンソールに出た警告と誤りを不合格にするようにしました（`example/audit-console.mjs`）。antd の廃止予定の口の警告は開発時のコンソールにだけ出て、画面の画像では気づけないためです。読み込めなかった画面の見本（`?state=error`）で `LoadError` が決まりどおりに出す誤りは除きます。
+- 見本: 入力の例の点検日の検査（`fields-weekday-context`）が、まれに曜日の見出しを `[]` と読んで不合格になる不足を直しました。antd は暦の窓を開く動きの最初に、全体の大きさで描いた後、一瞬大きさ0にしてから広げます。前の検査は、その全体の大きさの間に待ちを抜け、大きさ0の間に見出しを読んでいました。開く動きが終わってから読むようにしました。部品の不具合ではありません。
+- 確かめ: antd 6.7.4 の型定義の `@deprecated` を TypeScript の言語サービスで `src/`・`example/` に当て、使っている廃止予定の口が `WordListField` の `suffixIcon` だけであることを確かめました。直した後は0件です。
+- 移行: 利用側の作業はありません。
+
 ## v0.48.1
 
 一覧管理（`ManagedListPage`）の選択肢の検索欄で、antd 6.7 以降の開発時の警告（`suffixIcon` is deprecated）が出る不足を直しました。

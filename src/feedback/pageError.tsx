@@ -30,9 +30,9 @@ export function PageErrorFrame({ children }: { children: ReactNode }) {
   const active = ids[0];
   const value = useMemo(() => ({ report, active, slot }), [report, active, slot]);
   return (
-    <PageErrorFrameContext.Provider value={value}>
+    <PageErrorFrameContext value={value}>
       <div ref={setSlot} data-page-error="" style={active ? undefined : { display: "none" }} />
       <div style={{ display: active ? "none" : "contents" }}>{children}</div>
-    </PageErrorFrameContext.Provider>
+    </PageErrorFrameContext>
   );
 }

@@ -178,7 +178,9 @@ export async function auditFields(page, reportFinding) {
 
   await field.getByLabel("点検の日", { exact: true }).waitFor({ state: "attached" });
   await field.locator(".ant-picker-multiple").click();
-  const calendar = page.locator(".ant-picker-dropdown:visible").filter({ has: page.locator(".ant-picker-date-panel") });
+  // 開く動きが終わってから読む。antd は開く動きの最初に、全体の大きさで描いた後、一瞬大きさ0にしてから広げる。
+  // その間に読むと、窓が見えないものとして曜日の見出しが [] になる（390px と 1280px で1回ずつ起きた）
+  const calendar = page.locator('.ant-picker-dropdown:visible:not([class*="-appear"])').filter({ has: page.locator(".ant-picker-date-panel") });
   await calendar.getByRole("button", { name: "月を選択", exact: true }).waitFor();
   const weekdayHeaders = calendar.getByRole("columnheader");
   await weekdayHeaders.last().waitFor();

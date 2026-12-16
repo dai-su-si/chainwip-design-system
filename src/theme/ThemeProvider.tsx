@@ -82,7 +82,7 @@ export function ThemeProvider({
   }, [darkMode, scrollbar, form.itemGap]);
 
   return (
-    <DesignValuesContext.Provider value={values}>
+    <DesignValuesContext value={values}>
       {/* autoInsertSpace: 2文字の漢字のボタン（出勤・保存など）に空白が入らないようにする。
           requiredMark: 必須の印を項目名の後ろに出す
           table: 表の本文のセルは上寄せにする。行の高さが違っても1行目がそろい、行の始まりを目で追えるため */}
@@ -93,12 +93,12 @@ export function ThemeProvider({
         form={{ requiredMark }}
         table={tableConfig}
       >
-        <PanelSaveButtonTypeContext.Provider value={panelSaveButtonType}>
-          <LogoutHrefContext.Provider value={logoutHref}>
+        <PanelSaveButtonTypeContext value={panelSaveButtonType}>
+          <LogoutHrefContext value={logoutHref}>
             <App>{children}</App>
-          </LogoutHrefContext.Provider>
-        </PanelSaveButtonTypeContext.Provider>
+          </LogoutHrefContext>
+        </PanelSaveButtonTypeContext>
       </ConfigProvider>
-    </DesignValuesContext.Provider>
+    </DesignValuesContext>
   );
 }

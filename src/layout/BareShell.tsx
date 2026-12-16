@@ -25,7 +25,7 @@ export function BareShell({ children, center }: BareShellProps) {
   const { token } = theme.useToken();
   if (center)
     return (
-      <InCenteredBareShellContext.Provider value>
+      <InCenteredBareShellContext value>
         <Flex
           data-screen-type="bare"
           align="center"
@@ -34,7 +34,7 @@ export function BareShell({ children, center }: BareShellProps) {
         >
           {children}
         </Flex>
-      </InCenteredBareShellContext.Provider>
+      </InCenteredBareShellContext>
     );
   return (
     <PageErrorFrame>
