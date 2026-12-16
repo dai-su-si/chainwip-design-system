@@ -152,7 +152,7 @@ npm run example
 
 ブラウザーで [図書](http://localhost:5120/books) を開くと、架空の図書貸出データを使ったサンプルを試せます。[この例について](http://localhost:5120/about)、[入力の例](http://localhost:5120/fields)、[標準一覧](http://localhost:5120/managed-books) はそれぞれ URL から直接開けます。別のターミナルで `npx playwright install chromium` と `npm run example:screens` を実行すると、基本操作を検証してスクリーンショットを保存できます。
 
-デモ起動中に `npm run example:audit` を実行すると、型、並べ替え、通常画面のボタン、追加と編集、関連する日付入力などを検査します。通常画面の画像は `.data/ui-audit/` に保存され、自動検査の不合格は終了コードに反映します。この検査の対象はローカルの部品デモです。
+デモ起動中に `npm run example:audit` を実行すると、型、並べ替え、通常画面のボタン、追加と編集、関連する日付入力などを検査します。一覧の検索欄は3種類×7状態を撮り、[状態ごとの見え方の表](MANAGED_LIST.md#検索欄の状態ごとの見え方)どおりかを確かめます（画像は `.data/ui-audit/filters/`）。通常画面の画像は `.data/ui-audit/` に保存され、自動検査の不合格は終了コードに反映します。この検査の対象はローカルの部品デモです。
 
 ## ライセンス
 

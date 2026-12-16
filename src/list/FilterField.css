@@ -1,0 +1,53 @@
+/* 一覧の検索欄（FilterField）。MANAGED_LIST.md の「検索欄の状態ごとの見え方」の表のうち、antd の既定と違うところだけを上書きする */
+
+/* 欄の名前（placeholder）と値が欄に収まらないときは「…」で切る（幅は名前の長さで変えない） */
+.chainwip-filter-field input {
+  text-overflow: ellipsis;
+}
+
+.chainwip-filter-field.ant-select .ant-select-placeholder {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/*
+ * 消すボタンは、値があるときは常に出し、右端のアイコン（選択は「▽」、年月は暦）の左に並べる。
+ * antd の既定は、マウスを乗せたときだけ消すボタンを出し、右端のアイコンをその下に隠す
+ */
+.chainwip-filter-field.ant-select .ant-select-clear,
+.chainwip-filter-field.ant-picker .ant-picker-clear {
+  position: static;
+  order: 1;
+  align-self: center;
+  flex: none;
+  margin: 0 0 0 var(--chainwip-filter-icon-gap, 8px);
+  transform: none;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.chainwip-filter-field.ant-select .ant-select-suffix,
+.chainwip-filter-field.ant-select:hover .ant-select-suffix:not(:last-child),
+.chainwip-filter-field.ant-picker .ant-picker-suffix,
+.chainwip-filter-field.ant-picker:hover .ant-picker-suffix:not(:last-child),
+.chainwip-filter-field.ant-picker:focus-within .ant-picker-suffix:not(:last-child) {
+  order: 2;
+  margin-inline-start: var(--chainwip-filter-icon-gap, 8px);
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .chainwip-filter-field.ant-select .ant-select-suffix:not(:last-child) {
+    opacity: 1;
+  }
+}
+
+/* 候補の一覧は、上限の幅を超える候補を折り返し、「…」で切らない */
+.chainwip-filter-field__popup .ant-select-item-option-content {
+  overflow: visible;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+}

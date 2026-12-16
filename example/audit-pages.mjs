@@ -3,6 +3,7 @@ import { mkdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { auditFields } from "./audit-fields.mjs";
+import { auditFilterStates } from "./audit-filters.mjs";
 
 const base = "http://localhost:5120/";
 const output = new URL("../.data/ui-audit/", import.meta.url);
@@ -532,6 +533,12 @@ try {
     }
   }
   await auditPanelWidthContinuity(browser);
+  // 一覧の検索欄を3種類×7状態で撮り、MANAGED_LIST.md の「検索欄の状態ごとの見え方」の表どおりかを確かめる
+  const filterFindings = [];
+  const filterShots = await auditFilterStates(browser, output, (finding) => filterFindings.push({ width: 1280, screen: "filters", ...finding }));
+  findings.push(...filterFindings);
+  console.log(`検索欄の状態 ${filterShots.length}枚 ${filterFindings.length ? "不合格" : "検査項目は合格"}`);
+  for (const failure of filterFindings) console.error(`  ${failure.id} ${failure.message}`);
   const widePage = await browser.newPage({ viewport: { width: 1680, height: 900 } });
   await widePage.goto(new URL("/about", base).href);
   const group = widePage.locator("[data-panel-group]");

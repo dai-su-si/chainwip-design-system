@@ -1,6 +1,5 @@
-import { Button, DatePicker, Dropdown, Grid, Input, Select, theme } from "antd";
+import { Button, Dropdown, Grid, theme } from "antd";
 import type { MenuProps, TableColumnsType, TableProps } from "antd";
-import dayjs from "dayjs";
 import { MoreVertical } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { cloneElement, isValidElement, useRef, useState } from "react";
@@ -11,7 +10,11 @@ import { AddButton } from "./AddButton";
 import { ACTIONS_COLUMN_PRIORITY, MANAGED_ROW_ACTIONS_KEY, useColumnKinds } from "./columnKinds";
 import { DataTable } from "./DataTable";
 import { rowButtonOverhang } from "./columnKinds";
+import { FilterField } from "./FilterField";
+import type { ManagedListFilter } from "./FilterField";
 import { FilterToolbar } from "./FilterToolbar";
+
+export type { ManagedListFilter } from "./FilterField";
 import "./ManagedListPage.css";
 
 export type ManagedListColumn<Row> = {
@@ -22,23 +25,6 @@ export type ManagedListColumn<Row> = {
   render?: (row: Row) => ReactNode;
   sortable?: boolean;
 };
-
-type FilterBase = {
-  key: string;
-  label: string;
-  value: string;
-  disabled?: boolean;
-};
-
-export type ManagedListFilter =
-  | (FilterBase & { kind: "text" | "month" })
-  | (FilterBase & {
-      kind: "select";
-      options: readonly { label: string; value: string }[];
-      icon?: LucideIcon;
-      /** 語を入れて、表示名で候補を絞れるようにする（選択肢が多い欄に使う） */
-      search?: boolean;
-    });
 
 type Result<Row> = {
   rows: readonly Row[];
@@ -87,89 +73,6 @@ export type ManagedListPageProps<Row> = SearchProps & {
 const NO_FILTERS: readonly ManagedListFilter[] = [];
 const INTERACTIVE = "a, button, input, textarea, select, label, [role='button']";
 
-type TextFilters = Record<string, { applied: string; draft: string }>;
-
-/** 欄の名前の幅。全角1文字を文字の大きさ1つ分として数える（半角も同じに数えるため、名前は切れない） */
-function filterLabelWidth(label: string, fontSize: number): number {
-  return Array.from(label).length * fontSize;
-}
-
-/** 絞り込みの欄の幅。共通の幅にそろえ、名前（placeholder）が収まらないときだけ、名前・左右の余白・右端のボタン・消すボタン・アイコンの分まで広げる */
-function useFilterWidth(): (filter: ManagedListFilter) => number {
-  const { token } = theme.useToken();
-  const width = useDesignValues().list.filterWidth;
-  return (filter) => {
-    const icon = filter.kind === "select" && filter.icon ? token.fontSize + token.paddingXS : 0;
-    const needed = filterLabelWidth(filter.label, token.fontSize) + token.paddingSM * 2 + token.controlHeight + token.fontSize + token.paddingXS + icon;
-    return Math.max(width, needed);
-  };
-}
-
-function FilterControl({
-  filter,
-  width,
-  value,
-  onDraft,
-  onApply,
-}: {
-  filter: ManagedListFilter;
-  width: number;
-  value: string;
-  onDraft: (draft: string) => void;
-  onApply: (value: string) => void;
-}) {
-  const { token } = theme.useToken();
-  const style = { width, maxWidth: "100%" };
-  const Icon = filter.kind === "select" ? filter.icon : undefined;
-  // 欄の名前は3種類とも placeholder で出す。値の前に出し続けると、打った文字・選んだ値が名前の続きに読めるため
-  const prefix = Icon ? <Icon size={token.fontSize} color={token.colorTextPlaceholder} aria-hidden /> : undefined;
-
-  if (filter.kind === "select") {
-    return (
-      <Select
-        aria-label={filter.label}
-        value={value || undefined}
-        options={[...filter.options]}
-        disabled={filter.disabled}
-        allowClear={!filter.disabled}
-        showSearch={filter.search ? { optionFilterProp: "label" } : undefined}
-        placeholder={filter.label}
-        prefix={prefix}
-        style={style}
-        onChange={(next: string | undefined) => onApply(next ?? "")}
-      />
-    );
-  }
-  if (filter.kind === "month") {
-    const selectedMonth = /^\d{4}-(0[1-9]|1[0-2])$/.test(value) ? dayjs(`${value}-01`) : null;
-    return (
-      <DatePicker
-        aria-label={filter.label}
-        picker="month"
-        format="YYYY年M月"
-        placeholder={filter.label}
-        value={selectedMonth?.format("YYYY-MM") === value ? selectedMonth : null}
-        disabled={filter.disabled}
-        allowClear={!filter.disabled}
-        style={style}
-        onChange={(date) => onApply(date?.format("YYYY-MM") ?? "")}
-      />
-    );
-  }
-  return (
-    <Input.Search
-      aria-label={filter.label}
-      placeholder={filter.label}
-      allowClear={!filter.disabled}
-      value={value}
-      disabled={filter.disabled}
-      style={style}
-      onChange={(event) => onDraft(event.target.value)}
-      onSearch={(term) => onApply(term.trim())}
-    />
-  );
-}
-
 function ListToolbar({
   filters,
   onSearch,
@@ -179,41 +82,24 @@ function ListToolbar({
   onSearch?: (values: Record<string, string>) => void;
   onAdd?: () => void;
 }) {
-  const [drafts, setDrafts] = useState<TextFilters>({});
-  const filterWidth = useFilterWidth();
-  const retainedDrafts = Object.entries(drafts).filter(([key, draft]) =>
-    filters.some((filter) => filter.kind === "text" && !filter.disabled && filter.key === key && filter.value === draft.applied),
-  );
-  if (retainedDrafts.length !== Object.keys(drafts).length) {
-    setDrafts(Object.fromEntries(retainedDrafts));
-  }
-
+  // 欄の幅は名前の長さによらず共通の幅に固定する（MANAGED_LIST.md の「検索欄の状態ごとの見え方」）
+  const width = useDesignValues().list.filterWidth;
   if (filters.length === 0 && !onAdd) return null;
 
   return (
     <FilterToolbar
-      slots={filters.map((filter) => {
-        const draft = Object.hasOwn(drafts, filter.key) ? drafts[filter.key] : undefined;
-        const width = filterWidth(filter);
-        return {
-          key: filter.key,
-          width,
-          children: (
-            <FilterControl
-              filter={filter}
-              width={width}
-              value={filter.kind === "text" && !filter.disabled && draft?.applied === filter.value ? draft.draft : filter.value}
-              onDraft={(next) => setDrafts((current) => ({
-                ...current,
-                [filter.key]: { applied: filter.value, draft: next },
-              }))}
-              onApply={(value) => onSearch?.(
-                Object.fromEntries(filters.map((item) => [item.key, item === filter ? value : item.value])),
-              )}
-            />
-          ),
-        };
-      })}
+      slots={filters.map((filter) => ({
+        key: filter.key,
+        width,
+        children: (
+          <FilterField
+            filter={filter}
+            onApply={(value) => onSearch?.(
+              Object.fromEntries(filters.map((item) => [item.key, item === filter ? value : item.value])),
+            )}
+          />
+        ),
+      }))}
       actions={onAdd && <AddButton onClick={onAdd} />}
     />
   );

@@ -66,8 +66,10 @@ export type DesignValues = {
     longColumnMinEm: number;
     /** 操作の列の幅（px） */
     actionsColumnWidth: number;
-    /** 絞り込みの欄（検索・選択・年月）の幅（px）。欄の名前（placeholder）が収まらないときだけ、名前に合わせて広げる */
+    /** 絞り込みの欄（検索・選択・年月）の幅（px）。名前の長さによらずこの幅に固定し、名前（placeholder）が収まらなければ「…」で切る */
     filterWidth: number;
+    /** 選択の欄の候補の一覧の幅の上限（px）。一覧は欄の幅を最小にして中身に合わせて広げ、上限を超える候補は折り返す */
+    filterOptionsMaxWidth: number;
     /** 「ほかの絞り込み」のボタンのために空けておく幅（px） */
     moreFiltersReserve: number;
     /** 「ほかの絞り込み」の吹き出しの幅の上限（px） */
