@@ -117,7 +117,7 @@ function FilterControl({
   const { token } = theme.useToken();
   const style = { width, maxWidth: "100%" };
   const Icon = filter.kind === "select" ? filter.icon : undefined;
-  // 値を入れた後も何で絞っているかが分かるよう、欄の名前を値の前に出し続ける（placeholder は値を入れると消える）
+  // 選択肢・年月の欄は、選んだ後も何で絞っているかが分かるよう、名前を値の前に出し続ける。テキストの欄は、打った文字と名前がつながって読めないよう placeholder にする
   const prefix = (
     <span style={{ display: "inline-flex", alignItems: "center", gap: token.paddingXS, color: token.colorTextPlaceholder, whiteSpace: "nowrap" }}>
       {Icon && <Icon size={token.fontSize} aria-hidden />}
@@ -160,7 +160,7 @@ function FilterControl({
   return (
     <Input.Search
       aria-label={filter.label}
-      prefix={prefix}
+      placeholder={filter.label}
       allowClear={!filter.disabled}
       value={value}
       disabled={filter.disabled}
