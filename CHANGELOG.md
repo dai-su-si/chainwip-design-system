@@ -1,5 +1,19 @@
 # リリースノート
 
+## v0.49.0
+
+古い書き方・使わない口・古い記述を監査して取り除きました。見え方と動きは変えていません。使わない公開の口を消したため、版を v0.49.0 にしました。
+
+- 公開の口: どこからも使われていない口を入口（`src/index.ts`）から外しました。`ThemeIcon`、`Header`、`UserMenu`、`UserMenuProps`、`menuPathFor`、`DataTableEmpty`、`DataTableSkeleton`、`DataTableSkeletonProps`、`ACTIONS_COLUMN_PRIORITY`、`useMinTableWidth`、`AddButton`、`AddButtonProps`、`requiredMark`、`GuideContent`、`PROGRESS_MIN_MS` です。部品の中では今までどおり使い、空の表の案内・読み込み中の仮の行・必須の印・一覧の「追加」・ヘッダー・利用者の欄の出方は変わりません。
+- `DataTable`: 使う場所のなかった `lockScrollHeight`・`maxHeight`・`frameHeight`・`layoutRef`・`frameRef`・`rowCountKey` を消しました。読み込み中の行数を覚えるキーは、今までの既定（画面のパスと列の名前・題）だけになります。
+- `useConfirmDanger`: 描くたびに別の関数を返していたため、これに依る `useStandardRowActions` の `useMemo` が毎回作り直されていました。ダイアログが変わるまで同じ関数を返すようにしました。
+- 古い書き方: lucide-react の旧名（`BarChart3`・`MoreVertical`）を今の名前（`ChartColumn`・`EllipsisVertical`）にしました。同じ部品の別名のため、見た目は同じです。antd の入口にある型（`FormInstance`・`GlobalToken`・`TableColumnType`・`TableColumnGroupType`・`BreadcrumbProps`）を、内部の場所（`antd/es/...`）でなく入口から読むようにしました。`React.ReactNode`（大域の名前空間）を `ReactNode` の読み込みにしました。見本の `tsconfig.json` から、TypeScript 6 で廃止予定の `baseUrl` を外しました。
+- コメント: 置き場の違う説明（`designValues.ts` の空の表の案内）と、利用側の業務の例（`rangeFields.tsx`）を直しました。
+- 資料: `README.md` の取り込みの例の版、`MANAGED_LIST.md` の検索欄の名前と行の「編集」の例、`MIGRATION.md` の「v0.19 系」の書き方と行の「編集」の例を、今の決まりに合わせました。
+- 見本: 標準一覧の行の「編集」を `useStandardRowActions` で作るようにしました（図書の画面と同じく鉛筆のアイコンが付きます）。
+- 確かめ: 依存（antd 6.7.4 など）の型定義の `@deprecated` を TypeScript の言語サービスで `src/`・`example/` に当て、0件でした。lucide-react の旧名は、型定義の別名（`ChartColumn as BarChart3` など）で調べました。`npm run example:audit` は 1280px・390px のすべての画面と検索欄の3種類×7状態で合格し、コンソールの警告と誤りは0件でした。
+- 移行: 外した口を使っていた場合は、その口を使わない形にしてください（`Header`・`UserMenu` は `AppShell` が、`DataTableEmpty`・`DataTableSkeleton` は `DataTable` が、`requiredMark` は `ThemeProvider` が中で使います）。CEP v10 はどれも使っていないため、作業はありません。
+
 ## v0.48.2
 
 antd の廃止予定の口と、React の古い書き方を取り除きました。公開 API と見え方は変えていません。
